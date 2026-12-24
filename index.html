@@ -153,6 +153,11 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .authwrap{max-width:440px;margin:0 auto}
 .hero{width:min(60%,200px);display:block;margin:0 auto 8px}
 .codebox{font:600 28px Fredoka,sans-serif;letter-spacing:.18em;text-align:center;background:var(--field);border:2px dashed var(--line);border-radius:16px;padding:10px}
+.coats{display:flex;flex-wrap:wrap;gap:10px}
+.coat{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid var(--line);box-shadow:none}
+.coat.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.catpick{display:flex;gap:14px;align-items:center}
+.catpick .prev{width:96px;flex:none}.catpick .prev svg{width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -190,7 +195,7 @@ const friendly=e=>{const m=String(e?.message||e||"");
   return m||"Something went wrong. Please try again."};
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 
-const COATS={black:["#151012","#4b3628"]};
+const COATS={black:["#151012","#4b3628"],ginger:["#e58a3a","#9a4f1c"],grey:["#7d828e","#454955"],cream:["#ecd3ad","#a7855a"],white:["#f8f3ea","#b9a58a"]};
 function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={}){
   const [F,L]=COATS[coat]||COATS.black;
   const ring="#e3962f",ear=coat==="black"?"#3a2a22":L;
@@ -239,6 +244,17 @@ const me=()=>S.members.find(m=>m.user_id===S.user?.id);
 const partner=()=>S.members.find(m=>m.user_id!==S.user?.id);
 const nameOf=id=>id===S.user?.id?"you":(S.members.find(m=>m.user_id===id)?.display_name||"them");
 const pName=()=>partner()?.display_name||"your partner";
+const byJoin=()=>[...S.members].sort((a,b)=>a.joined_at<b.joined_at?-1:1);
+// the first person's cat is Jess; the second picks their own
+const catOf=m=>{if(!m)return null;const first=m.user_id===byJoin()[0]?.user_id;return {name:m.cat_name||(first?"Jess":""),coat:COATS[m.cat_coat]?m.cat_coat:(first?"black":"ginger"),picked:!!m.cat_name||first}};
+const coatChips=(sel,id)=>`<div class="coats" id="${id}" role="radiogroup" aria-label="Coat">${Object.entries(COATS).map(([k,c])=>`<button type="button" role="radio" aria-checked="${k===sel}" class="coat ${k===sel?"on":""}" data-coat="${k}" aria-label="${k}" title="${k}" style="background:${c[0]}"></button>`).join("")}</div>`;
+// a little "pick your cat" block: returns a getter for {name, coat}
+function catPicker(root,{name="",coat="ginger"}={}){
+  root.innerHTML=`<div class="catpick"><div class="prev" aria-hidden="true"></div><div class="grow"><label for="cpn" style="margin-top:0">Cat's name</label><input id="cpn" maxlength="20" value="${esc(name)}" placeholder="Mango" autocomplete="off"></div></div><span class="label">Coat</span>${coatChips(coat,"cpc")}`;
+  const prev=root.querySelector(".prev"),draw=()=>prev.innerHTML=cat({coat,mood:"happy"});draw();
+  root.querySelector("#cpc").onclick=e=>{const b=e.target.closest("[data-coat]");if(!b)return;coat=b.dataset.coat;root.querySelectorAll("[data-coat]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b)});draw()};
+  return ()=>({name:root.querySelector("#cpn").value.trim().slice(0,20),coat});
+}
 
 /* ---------- start ---------- */
 const joinFromLink=()=>{const m=location.hash.match(/join=([A-Za-z0-9]{6,12})/);if(m){LS.set("join",m[1].toUpperCase());history.replaceState(null,"",location.pathname+location.search)}};
@@ -311,15 +327,19 @@ function setupView(){
       ${code?`<p class="mute">Your partner invited you. Check the code and add your name.</p>`:`<p class="mute small">If your partner already started your home, enter the code they sent you.</p>`}
       <label for="cd">Home code</label><input id="cd" maxlength="12" autocapitalize="characters" autocomplete="off" value="${esc(code)}" style="text-transform:uppercase;letter-spacing:.12em" placeholder="AB12CD34">
       <label for="yn2">Your name</label><input id="yn2" maxlength="30" autocomplete="given-name" placeholder="Tom">
+      <h3 style="margin-top:18px">Pick your cat 🐈</h3><p class="mute small" style="margin-top:-4px">Your cat will live in the room next to your partner's cat.</p><div id="jcat"></div>
       <div class="err" id="e2"></div><div class="row" style="margin-top:14px"><button id="jn" class="${code?"grow":"soft grow"}">Join home</button></div></div>
     <p class="center"><button class="link" id="so">Sign out</button></p></div>`;
   $("so").onclick=()=>sb.auth.signOut();
+  const getCat=catPicker($("jcat"),{coat:"ginger"});
   const run=async(btn,err,fn)=>{btn.disabled=true;$(err).textContent="";try{const {error}=await fn();if(error)throw error;await enterHome()}catch(e){$(err).textContent=friendly(e);btn.disabled=false}};
   $("mk")&&($("mk").onclick=()=>{const yn=$("yn1").value.trim();if(!yn){$("e1").textContent="Add your name.";$("yn1").focus();return}
     run($("mk"),"e1",()=>sb.rpc("create_home",{home_name:$("hn").value.trim(),my_name:yn}))});
   $("jn").onclick=()=>{const c=$("cd").value.trim().toUpperCase(),yn=$("yn2").value.trim();
     if(!c){$("e2").textContent="Enter the home code.";$("cd").focus();return}if(!yn){$("e2").textContent="Add your name.";$("yn2").focus();return}
-    run($("jn"),"e2",()=>sb.rpc("join_home",{code:c,my_name:yn}))};
+    const kitty=getCat();if(!kitty.name){$("e2").textContent="Give your cat a name.";$("cpn").focus();return}
+    run($("jn"),"e2",async()=>{const r=await sb.rpc("join_home",{code:c,my_name:yn});if(r.error)return r;
+      await sb.from("members").update({cat_name:kitty.name,cat_coat:kitty.coat}).eq("user_id",S.user.id);return r})};
 }
 
 /* ---------- data ---------- */
@@ -402,14 +422,15 @@ const upcoming=()=>S.plans.filter(p=>!p.done&&(!p.plan_date||daysTo(p.plan_date)
 const byPlan=(a,b)=>(a.plan_date||"9999")<(b.plan_date||"9999")?-1:(a.plan_date||"9999")>(b.plan_date||"9999")?1:(a.plan_time||"99")<(b.plan_time||"99")?-1:(a.plan_time||"99")>(b.plan_time||"99")?1:a.created_at<b.created_at?-1:1;
 const onThisDay=()=>{const t=today().slice(5),y=+today().slice(0,4);return S.memories.filter(m=>m.happened_on.slice(5)===t&&+m.happened_on.slice(0,4)<y)};
 function roomView(){
-  $("view").innerHTML=`<div class="stack"><div id="otd"></div><div class="room" id="room"></div><div class="tiles" id="tiles"></div><p class="center mute small" style="margin:0">Tap the frame, calendar or fridge. Jess likes head pats.</p></div>`;
+  $("view").innerHTML=`<div class="stack"><div id="otd"></div><div class="room" id="room"></div><div class="tiles" id="tiles"></div><p class="center mute small" style="margin:0">Tap the frame, calendar or fridge. The cats like head pats.</p></div>`;
   drawRoom();
 }
 function drawRoom(){
   $("hname").textContent=S.home?.name||"Our home";
-  const otd=onThisDay();
-  $("otd").innerHTML=otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span>On this day ${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)} year${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)>1?"s":""} ago: ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
+  const otd=onThisDay(),mine=catOf(me());
+  $("otd").innerHTML=mine&&!mine.picked?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="pickB">🐈 <span>Pick your cat so it can move in next to ${esc(catOf(byJoin()[0])?.name||"Jess")}</span></button>`:otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span>On this day ${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)} year${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)>1?"s":""} ago: ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
   $("otdB")&&($("otdB").onclick=()=>go("memories"));
+  $("pickB")&&($("pickB").onclick=settings);
   const nxt=upcoming()[0],latest=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:-1).find(m=>m.photo_path&&S.urls[m.photo_path]);
   const groceries=S.items.filter(i=>i.kind==="grocery"&&!i.done).length,chores=S.items.filter(i=>i.kind==="chore"&&!i.done).length;
   $("room").innerHTML=roomSVG({nxt,photo:latest?S.urls[latest.photo_path]:null,notes:groceries+chores});
@@ -420,17 +441,22 @@ function drawRoom(){
   $("tiles").onclick=e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)};
   const room=$("room");
   room.onclick=e=>{const h=e.target.closest("[data-go]");if(h){go(h.dataset.go);return}
-    if(e.target.closest(".cat .head"))pat(e)};
+    if(e.target.closest(".cat .head"))pat(e,e.target.closest("[data-cat]"))};
   room.onkeydown=e=>{const h=e.target.closest("[data-go]");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(h.dataset.go)}};
 }
-let patT;
-function pat(e){
-  const room=$("room"),g=room.querySelector("#jess");if(!g)return;
-  g.innerHTML=catInner({eyes:"joy",blush:true});g.querySelector("svg")?.classList.add("headpat");
+const patT={};
+function pat(e,g){
+  const room=$("room");if(!g)return;const i=+g.dataset.cat;
+  g.innerHTML=catInner({eyes:"joy",blush:true},i);g.querySelector("svg")?.classList.add("headpat");
   if(!reduce()){const r=room.getBoundingClientRect(),el=document.createElement("span");el.className="fx";el.textContent=["mrrp!","prrr","mew!","♥"][Math.floor(Math.random()*4)];el.style.left=(e.clientX-r.left-14)+"px";el.style.top=(e.clientY-r.top-24)+"px";room.appendChild(el);setTimeout(()=>el.remove(),1200)}
-  clearTimeout(patT);patT=setTimeout(()=>{const g2=$("room")?.querySelector("#jess");if(g2)g2.innerHTML=catInner({})},1000);
+  clearTimeout(patT[i]);patT[i]=setTimeout(()=>{const g2=$("room")?.querySelector(`[data-cat="${i}"]`);if(g2)g2.innerHTML=catInner({},i)},1000);
 }
-const catInner=o=>cat({mood:"happy",...o}).replace('<svg class="cat"','<svg class="cat" x="285" y="262" width="220" height="258"');
+const roomCats=()=>byJoin().map(catOf).filter(c=>c&&c.picked);
+function catInner(o,i){
+  const cats=roomCats(),c=cats[i]||{coat:"black"},two=cats.length>1;
+  const w=two?180:220,h=Math.round(w*470/400),x=two?(i?395:215):285,y=520-h;
+  return cat({mood:"happy",coat:c.coat,...o}).replace('<svg class="cat"',`<svg class="cat" x="${x}" y="${y}" width="${w}" height="${h}"`);
+}
 function roomSVG({nxt,photo,notes}){
   const d=nxt?.plan_date?parseD(nxt.plan_date):new Date();
   const mon=d.toLocaleDateString([],{month:"short"}).toUpperCase(),day=d.getDate();
@@ -478,8 +504,9 @@ function roomSVG({nxt,photo,notes}){
   <ellipse class="rg" cx="395" cy="535" rx="210" ry="48"/><ellipse class="rgs" cx="395" cy="535" rx="184" ry="35" stroke-width="5" stroke-dasharray="14 12"/>
   <g transform="translate(205 500)"><circle class="yarn" r="22"/><path class="yl" stroke-width="3" d="M-16-11c13 6 24 16 27 29M-20 4c13 0 26 7 31 16M-5-21c9 9 18 24 20 36"/></g>
   <g transform="translate(110 476)"><path class="kib" d="M-24-6c7-9 41-9 48 0z"/><path class="bowl" d="M-33-6h66l-7 20h-52z"/></g>
-  <ellipse cx="400" cy="512" rx="100" ry="10" fill="#000" opacity=".12"/>
-  <g id="jess">${catInner({})}</g>
+  <ellipse cx="395" cy="512" rx="${roomCats().length>1?190:100}" ry="10" fill="#000" opacity=".12"/>
+  ${roomCats().map((c,i)=>{const two=roomCats().length>1,cx=two?(i?485:305):395,w=Math.max(70,c.name.length*13+34);
+    return `<g data-cat="${i}">${catInner({},i)}</g><g pointer-events="none"><rect x="${cx-w/2}" y="528" width="${w}" height="30" rx="15" fill="#fffaf0" opacity=".92"/><text x="${cx}" y="549" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#2b1c12">${esc(c.name)}</text></g>`}).join("")}
   </svg>`;
 }
 
@@ -686,15 +713,20 @@ function settings(){
       <div class="codebox">${esc(S.home.invite_code)}</div><div class="row" style="margin-top:10px"><button class="grow" id="share">Share invite link</button><button class="soft" id="copy">Copy</button></div></div>`}
     <label for="sn">Your name</label><input id="sn" maxlength="30" value="${esc(m?.display_name||"")}">
     <label for="sh">Home name</label><input id="sh" maxlength="40" value="${esc(S.home.name)}">
+    <h3 style="margin-top:18px">Your cat</h3><div id="scat"></div>
     <div class="row" style="margin-top:14px"><button class="grow" id="ss">Save</button><button class="soft" id="sx">Close</button></div>
     <p class="mute small" style="margin:18px 0 6px">Signed in as ${esc(S.user.email||"")}</p>
     <button class="soft small" id="out">Sign out</button>`,(bg,close)=>{
     const q=s=>bg.querySelector(s);
+    const mc=catOf(m)||{},getCat=catPicker(q("#scat"),{name:mc.name||"",coat:mc.coat||"ginger"});
+    if(mc&&!mc.picked)setTimeout(()=>q("#scat").scrollIntoView({block:"center"}),50);
     q("#sx").onclick=close;
     q("#share")&&(q("#share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Move in with me 🏡",text:`Join our home on Our Home. Code: ${S.home.invite_code}`,url:link})}catch{}}else q("#copy").click()});
     q("#copy")&&(q("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Invite link copied")}catch{toast("Code: "+S.home.invite_code)}});
-    q("#ss").onclick=async()=>{const n=q("#sn").value.trim(),h=q("#sh").value.trim();if(!n){q("#sn").focus();return}
-      const a=n!==m?.display_name?await act(sb.from("members").update({display_name:n}).eq("user_id",S.user.id)):true;
+    q("#ss").onclick=async()=>{const n=q("#sn").value.trim(),h=q("#sh").value.trim(),k=getCat();if(!n){q("#sn").focus();return}
+      if(!k.name){toast("Give your cat a name");q("#cpn").focus();return}
+      const ch={};if(n!==m?.display_name)ch.display_name=n;if(k.name!==m?.cat_name)ch.cat_name=k.name;if(k.coat!==m?.cat_coat)ch.cat_coat=k.coat;
+      const a=Object.keys(ch).length?await act(sb.from("members").update(ch).eq("user_id",S.user.id)):true;
       const b=h&&h!==S.home.name?await act(sb.from("homes").update({name:h}).eq("id",S.home.id)):true;
       if(a&&b){toast("Saved");close();await refresh("members");await refresh("homes")}};
     q("#out").onclick=async()=>{close();await sb.auth.signOut()};

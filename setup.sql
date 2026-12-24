@@ -161,4 +161,9 @@ create policy "home photos change" on storage.objects for update to authenticate
 drop policy if exists "home photos remove" on storage.objects;
 create policy "home photos remove" on storage.objects for delete to authenticated using (bucket_id = 'memories' and public.is_member_path(name));
 
+-- 6) A cat for each of you
+alter table public.members add column if not exists cat_name text not null default '' check (char_length(cat_name) <= 20);
+alter table public.members add column if not exists cat_coat text not null default '' check (cat_coat in ('', 'black', 'ginger', 'grey', 'cream', 'white'));
+grant update (display_name, cat_name, cat_coat) on public.members to authenticated;
+
 select 'All set! 🏡' as result;
