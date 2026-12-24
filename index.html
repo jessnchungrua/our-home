@@ -372,6 +372,11 @@ article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box
 .retro .tick.on i{background:var(--mint);border-color:var(--wood-d)}
 .retro .newpill,.retro .badge{font-family:var(--fh)}
 .retro .room svg{shape-rendering:crispEdges}
+.pxcat .peye{animation:pxblink 5s steps(1) infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes pxblink{0%,94%{transform:scaleY(1)}95%,98%{transform:scaleY(.5)}}
+.cat.headpat .pxcat .head{animation:pxhop .5s steps(2) 2}.pxcat .head{cursor:pointer}
+@keyframes pxhop{0%,100%{transform:none}50%{transform:translateY(-1.2px)}}
+.pxcat.closed .peye,.pxcat.joy .peye{animation:none}
 .retro .pnote,.retro .nlchip{background:light-dark(#efe0bf,#45372a)}
 .retro ::selection{background:var(--pop);color:var(--pop-ink)}
 </style>
@@ -417,6 +422,7 @@ const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-10
 
 const COATS={black:["#151012","#4b3628"],ginger:["#e58a3a","#9a4f1c"],grey:["#7d828e","#454955"],cream:["#ecd3ad","#a7855a"],white:["#f8f3ea","#b9a58a"]};
 function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={}){
+  if(document.documentElement.classList.contains("retro"))return pixelCat({coat,mood,eyes,letter,flip:arguments[0]?.flip});
   const [F,L]=COATS[coat]||COATS.black;
   const ring="#e3962f",ear=coat==="black"?"#3a2a22":L;
   const e=eyes||{happy:"open",loving:"heart",sleepy:"closed",hungry:"wide",grumpy:"flat"}[mood]||"open";
@@ -451,6 +457,36 @@ function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={
     ${mouth}
     <path d="M120 214 C96 210 74 210 52 212 M122 224 C98 226 78 232 60 242 M128 234 C110 242 96 254 84 266 M280 214 C304 210 326 210 348 212 M278 224 C302 226 322 232 340 242 M272 234 C290 242 304 254 316 266" fill="none" stroke="#1a1412" stroke-width="2.5" stroke-linecap="round"/>
   </g>${zzz}</svg>`;
+}
+
+/* 🐈 pixel cats for the retro look: a sitting cat in three-quarter view, two-tone shading, pink ears and cheeks
+   o outline · # fur · s shade · h highlight · e eye · p pink · n nose */
+const PXG=[
+"........................","..o......o..............",".opo....opo.............",".oppo..oppo.............",".o##oooo##o.............",
+"o#h#######so............","o#h########o............","o##e###e###so...........","o##e###e###so...........","opp##n##pp#so...........",
+".o#########so.......oo..","..oo######so.......o#so.","...o#h####sso......o#so.","..o#h######sso.....o#so.","..o#h#######sso...o#so..",
+"..o#h########sso..o#so..","..o###########ssoo#so...","..o####o#######ssss#o...","..o####o########sss#o...","..o####o#########sso....",
+"..o####o##########so....","...o##o.o##o######o.....","....oo...oo.oooooo......","........................"];
+// eyes for each face: [row, col] cells drawn in eye colour (rows 7–8 hold the eyes)
+const PXEYES={open:[[7,3],[8,3],[7,7],[8,7]],joy:[[7,3],[8,2],[8,4],[7,7],[8,6],[8,8]],closed:[[8,2],[8,3],[8,4],[8,6],[8,7],[8,8]]};
+const PXCOL={black:{o:"#0b090a","#":"#2b2529",s:"#1a1517",h:"#433b40",e:"#e8b830",p:"#b0606a",n:"#c07080"},
+  ginger:{o:"#7a3a12","#":"#f2a463",s:"#dc7d3c",h:"#ffd0a0",e:"#2b1c12",p:"#f7a0a8",n:"#e07a8a"},
+  grey:{o:"#2e3036","#":"#8d9099",s:"#6b6e78",h:"#b5b8c0",e:"#1a1412",p:"#f0a0aa",n:"#d98090"},
+  cream:{o:"#6e5436","#":"#f2dfc0",s:"#d9bf98",h:"#fff3e0",e:"#2b1c12",p:"#f7a8a8",n:"#e08a8a"},
+  white:{o:"#6e685c","#":"#faf6ee",s:"#ddd5c6",h:"#ffffff",e:"#2b1c12",p:"#f7b0b0",n:"#e89a9a"}};
+function pixelCat({coat="black",mood="happy",eyes=null,letter=false,flip=false}){
+  const c=PXCOL[coat]||PXCOL.black,night=(h=>h>=22||h<7)(new Date().getHours());
+  const face=eyes==="joy"?"joy":mood==="sleepy"||(mood==="happy"&&night)?"closed":"open";
+  const R=(x,y,f)=>`<rect x="${x}" y="${y}" width="1" height="1" fill="${f}"/>`;let body="",eye="";
+  PXG.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch===".")return;body+=R(x,y,c[ch==="e"?"#":ch])}));
+  for(const [y,x] of PXEYES[face])eye+=R(x,y,c.e);
+  const heart=mood==="loving"?`<g fill="#e8556d"><rect x="14" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="13" y="2" width="5" height="1"/><rect x="14" y="3" width="3" height="1"/><rect x="15" y="4" width="1" height="1"/></g>`:"";
+  const zzz=face==="closed"&&!eyes?`<g fill="currentColor" opacity=".55"><rect x="14" y="2" width="3" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="14" y="4" width="3" height="1"/></g>`:"";
+  const env=letter?`<g><rect x="5" y="16" width="7" height="5" fill="#fffaf0" stroke="#8a6a42" stroke-width=".6"/><rect x="8" y="18" width="1" height="1" fill="#e8556d"/></g>`:"";
+  // 24×24 sprite drawn into the cat's 400×470 box, feet on the floor
+  return `<svg class="cat" viewBox="0 0 400 470" role="img" aria-label="A ${face==="closed"?"sleepy ":""}cat${letter?" holding a note":""}" shape-rendering="crispEdges"><g class="pxcat ${face}">
+  <rect x="50" y="452" width="300" height="14" fill="#000" opacity=".14"/>
+  <g transform="${flip?"translate(400 0) scale(-1 1) ":""}translate(0 63) scale(16.667)"><g class="head">${body}<g class="peye">${eye}</g>${env}</g></g>${heart?`<g transform="translate(0 63) scale(16.667)">${heart}</g>`:""}${zzz?`<g transform="translate(0 63) scale(16.667)">${zzz}</g>`:""}</g></svg>`;
 }
 
 /* ---------- connection ---------- */
@@ -643,7 +679,7 @@ async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toa
   toast(friendly(e));return null}}
 
 const isRetro=()=>document.documentElement.classList.contains("retro");
-function setTheme(t){LS.set("theme",t);paintTheme(t==="retro");buzz()}
+function setTheme(t){LS.set("theme",t);paintTheme(t==="retro");buzz();if(S.ready)draw()}
 /* ---------- shell ---------- */
 const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Calendar"],["list","🧺","List"]];
 function shell(){
@@ -735,8 +771,8 @@ function pat(e,g){
 const roomCats=()=>byJoin().map(catOf).filter(c=>c&&c.picked);
 function catInner(o,i){
   const cats=roomCats(),c=cats[i]||{coat:"black"},two=cats.length>1;
-  const w=two?180:220,h=Math.round(w*470/400),x=two?(i?395:215):285,y=520-h;
-  return cat({mood:"happy",coat:c.coat,...o}).replace('<svg class="cat"',`<svg class="cat" x="${x}" y="${y}" width="${w}" height="${h}"`);
+  const w0=two?180:220,w=Math.round(w0*(isRetro()?1.1:1)),h=Math.round(w*470/400),x=(two?(i?395:215):285)-(w-w0)/2+(two&&isRetro()?(i?26:-26):0),y=520-h;
+  return cat({mood:"happy",coat:c.coat,flip:two&&i===0,...o}).replace('<svg class="cat"',`<svg class="cat" x="${x}" y="${y}" width="${w}" height="${h}"`);
 }
 function roomSVG({nxt,photo,notes}){
   const d=nxt?.plan_date?parseD(nxt.plan_date):new Date();
