@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Our Home</title>
 <meta name="description" content="A little shared home for two: memories, plans and dates, and the home list.">
-<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)" data-cozy="#efc48c" data-retro="#f2e6c9">
-<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)" data-cozy="#1e1611" data-retro="#1a1c2c">
+<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)" data-cozy="#efc48c" data-retro="#a8d08d">
+<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)" data-cozy="#1e1611" data-retro="#1d3024">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Our Home">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z' fill='%23151012'/%3E%3Ccircle cx='23' cy='36' r='6' fill='%23e3962f'/%3E%3Ccircle cx='41' cy='36' r='6' fill='%23e3962f'/%3E%3Ccircle cx='23' cy='36' r='3.5' fill='%23120d0b'/%3E%3Ccircle cx='41' cy='36' r='3.5' fill='%23120d0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <script>function paintTheme(r){document.documentElement.classList.toggle("retro",r);document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content=m.dataset[r?"retro":"cozy"])}
 try{paintTheme((JSON.parse(localStorage.getItem("oh-theme"))||"retro")==="retro")}catch{paintTheme(true)}</script>
 <style>
@@ -318,47 +318,61 @@ article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box
 .reprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.reprow label{margin:0}.reprow select{width:auto;min-width:160px;min-height:44px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* 🎮 retro theme: pixel fonts, hard edges, chunky borders, 16-colour palette */
-.retro{--fh:"Press Start 2P",monospace;--fb:"Pixelify Sans",Nunito,sans-serif;
-  --bg:light-dark(#f2e6c9,#1a1c2c);--bg2:light-dark(#ffcd75,#29366f);--ink:light-dark(#1a1c2c,#f4f4f4);--mute:light-dark(#4a4f6a,#a9bfd0);
-  --pop:light-dark(#b13e53,#ef7d57);--pop-ink:light-dark(#fff,#1a1c2c);--pop-sh:light-dark(#5d275d,#9b3a3a);--line:light-dark(#1a1c2c1f,#f4f4f41f);
-  --card:light-dark(#fffaf0,#262b44);--field:light-dark(#fff,#1a1c2c);--heart:#b13e53;--heart-ink:light-dark(#a3304a,#ff9aa8);--speck:light-dark(#1a1c2c12,#f4f4f40d);--shadow:transparent;
-  --bd:light-dark(#1a1c2c,#94b0c2);--px:light-dark(#1a1c2c,#05060c)}
-.retro body{background:linear-gradient(var(--speck) 2px,transparent 2px) 0 0/16px 16px,linear-gradient(90deg,var(--speck) 2px,transparent 2px) 0 0/16px 16px,var(--bg)}
+/* 🌾 retro theme (cozy wood): wooden frames on a grassy pixel field; pixel titles, clean text to read */
+.retro{--fh:"Pixelify Sans",Nunito,sans-serif;--fb:Nunito,sans-serif;
+  --bg:light-dark(#a8d08d,#1d3024);--bg2:light-dark(#cfe5b4,#2b4532);--ink:light-dark(#3b2a1a,#f6ead3);--mute:light-dark(#5e4630,#d9c29f);
+  --pop:light-dark(#e88b3a,#f0a04b);--pop-ink:#2e1f12;--pop-sh:#4b3420;--line:light-dark(#6b4a2a2e,#f6ead32a);
+  --card:light-dark(#fbf0d9,#33271b);--field:light-dark(#fffaf0,#2a2016);--heart:#d9455f;--heart-ink:light-dark(#a8243f,#ff9fb0);--speck:light-dark(#ffffff2a,#ffffff0d);--shadow:transparent;
+  --wood:#8a5a2b;--wood-d:#4b3420;--field-ink:light-dark(#23401a,#cfe5b4)}
+.retro body{background:linear-gradient(var(--speck) 2px,transparent 2px) 0 0/12px 12px,linear-gradient(90deg,var(--speck) 2px,transparent 2px) 0 0/12px 12px,var(--bg)}
 .retro *,.retro *::before,.retro *::after{border-radius:0!important}
-.retro h1,.retro h2,.retro h3{line-height:1.45;letter-spacing:0;font-weight:400}
-.retro h1{font-size:17px}.retro h2{font-size:14px}.retro h3{font-size:12px}
-.retro .card,.retro .memory,.retro .aggrp .items,.retro .upnext,.retro .jarcard,.retro .agempty,.retro .room,.retro .banner{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--px)}
-.retro .sheet{border:3px solid var(--bd);border-bottom:0;box-shadow:0 -4px 0 var(--px)}
-@media(min-width:700px){.retro .sheet{border-bottom:3px solid var(--bd);box-shadow:6px 6px 0 var(--px)}}
-.retro .banner{background:light-dark(#ffcd75,#5d275d)}
-:where(.retro) button,:where(.retro) .btn{border:3px solid var(--bd);box-shadow:3px 3px 0 var(--px);font-weight:700;letter-spacing:.02em}
-:where(.retro) button:active{transform:translate(3px,3px);box-shadow:none}
-.retro button.soft,.retro .chips button,.retro .iconbtn{border:3px solid var(--bd);box-shadow:3px 3px 0 var(--px);background:var(--card)}
-.retro .chips button.on{background:var(--ink);color:var(--bg)}
-.retro button.ghost,.retro button.link,.retro .x,.retro .tick,.retro .rowbtn,.retro .datelink,.retro .addnote,.retro .grid7 .d,.retro .upnext button,.retro .phb,.retro .who,.retro .vbtn,.retro .ptx,.retro .agempty{border:0;box-shadow:none}
-.retro .agempty{border:3px dashed var(--bd)}
-.retro input,.retro textarea,.retro select{border:3px solid var(--bd);box-shadow:inset 3px 3px 0 var(--line)}
-.retro input:focus,.retro textarea:focus,.retro select:focus{outline:3px solid var(--pop);outline-offset:2px}
-.retro .fab{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--px);font-family:var(--fh);font-size:22px}
-.retro nav.tabs{border-top:3px solid var(--bd)}
-.retro nav.tabs button{font-size:13px;font-weight:700;gap:2px}
-.retro nav.tabs button.on{background:var(--ink);color:var(--bg)}
-.retro .seg{border:3px solid var(--bd);padding:0;background:var(--card)}
-.retro .seg button{border:0;box-shadow:none;font-family:var(--fh);font-size:9px}
-.retro .seg button[aria-pressed=true],.retro .seg button.on{background:var(--ink);color:var(--bg);box-shadow:none}
-.retro .toast{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--px)}
+.retro h1,.retro h2,.retro h3{font-family:var(--fh);font-weight:700;letter-spacing:.01em}
+/* page title on a wooden sign */
+.retro header h1{background:var(--wood);color:#fbf0d9;border:3px solid var(--wood-d);box-shadow:0 3px 0 var(--wood-d);padding:3px 12px 5px;font-size:24px;align-self:center}
+.retro header .logo{filter:drop-shadow(0 2px 0 #fbf0d9)}
+/* headings that sit on the grass */
+.retro .aghead h3,.retro .month,.retro .aghead .mute{color:var(--field-ink)}
+.retro .aghead h3{font-size:19px}.retro .month{font-family:var(--fh);font-size:17px;font-weight:700}
+/* wooden frames */
+.retro .card,.retro .memory,.retro .aggrp .items,.retro .upnext,.retro .jarcard,.retro .room,.retro .banner,.retro .slip,.retro .agempty{border:4px solid var(--wood);box-shadow:0 0 0 3px var(--wood-d),3px 5px 0 3px #2e1f1240}
+.retro .room{margin:3px}
+.retro .agempty{background:color-mix(in srgb,var(--card) 70%,transparent);border-style:dashed}
+.retro .banner{background:light-dark(#ffe9b0,#4a3a20)}
+.retro .sheet{border:4px solid var(--wood);border-bottom:0;box-shadow:0 0 0 3px var(--wood-d)}
+@media(min-width:700px){.retro .sheet{border-bottom:4px solid var(--wood)}}
+.retro .sheet h2{font-size:22px}
+/* chunky pressable buttons */
+:where(.retro) button,:where(.retro) .btn{border:3px solid var(--wood-d);box-shadow:0 3px 0 var(--wood-d);font-family:var(--fh);font-weight:700;font-size:17px;letter-spacing:.01em}
+:where(.retro) button:active{transform:translateY(3px);box-shadow:none}
+.retro button.soft,.retro .chips button,.retro .iconbtn{border:3px solid var(--wood-d);box-shadow:0 3px 0 var(--wood-d);background:var(--card);color:var(--ink)}
+.retro .chips button.on{background:var(--wood);color:#fbf0d9}
+.retro button.ghost,.retro button.link,.retro .x,.retro .tick,.retro .rowbtn,.retro .datelink,.retro .addnote,.retro .grid7 .d,.retro .upnext button,.retro .phb,.retro .who,.retro .vbtn,.retro .ptx,.retro .agempty,.retro .step{box-shadow:none;border:0;font-family:var(--fb)}
+.retro .agempty{border:4px dashed var(--wood)}
+.retro button.ghost,.retro button.link,.retro .addnote{font-weight:700;font-size:15px}
+.retro input,.retro textarea,.retro select{border:3px solid var(--wood);background:var(--field)}
+.retro input:focus,.retro textarea:focus,.retro select:focus{outline:3px solid var(--pop);outline-offset:1px}
+.retro .fab{border:3px solid var(--wood-d);box-shadow:0 4px 0 var(--wood-d);font-size:30px}
+/* wooden tab bar */
+.retro nav.tabs{background:var(--wood);border-top:4px solid var(--wood-d)}
+.retro nav.tabs button{background:transparent;border:3px solid transparent;box-shadow:none;color:#fbf0d9;font-family:var(--fh);font-size:13px;font-weight:700}
+.retro nav.tabs button:active{transform:none}
+.retro nav.tabs button.on{background:#fbf0d9;color:#3b2a1a;border-color:var(--wood-d)}
+.retro .seg{border:3px solid var(--wood-d);padding:0;background:var(--card);box-shadow:0 3px 0 var(--wood-d)}
+.retro .seg button{border:0;box-shadow:none;font-size:15px}
+.retro .seg button[aria-pressed=true],.retro .seg button.on{background:var(--wood);color:#fbf0d9;box-shadow:none}
+.retro .toast{border:3px solid var(--wood-d);box-shadow:0 4px 0 var(--wood-d);font-family:var(--fh)}
 .retro .toast .undo{border:2px solid var(--bg);box-shadow:none}
-.retro .grid7 .d .n{font-family:var(--fh);font-size:10px}
-.retro .grid7 .d.today .n{outline:3px solid var(--px);outline-offset:-1px}
-.retro .dot{width:6px;height:6px}
-.retro .aghead h3{font-size:11px}.retro .aghead .mute{font-size:15px}
-.retro .ag .t,.retro .memory .cap{font-family:var(--fb);font-size:18px;font-weight:600}
-.retro .month{font-family:var(--fh);font-size:10px}
-.retro .newpill,.retro .badge{font-family:var(--fh);font-size:7px;line-height:16px}
-.retro .tick i{border:3px solid var(--bd)}
-.retro .slip{border:3px solid var(--bd);box-shadow:4px 4px 0 var(--px)}
+/* calendar */
+.retro .grid7 .d .n{font-family:var(--fh);font-size:17px;font-weight:700}
+.retro .memory .cap,.retro .banner,.retro .slip .t{font-family:var(--fb);font-weight:700}
+.retro .grid7 .d.today .n{background:var(--pop);color:var(--pop-ink);box-shadow:0 0 0 2px var(--wood-d)}
+.retro .grid7 .d.sel .n{box-shadow:0 0 0 3px var(--wood)}
+.retro .calnav h2,.retro .dow{font-family:var(--fh)}
+.retro .tick i{border:3px solid var(--wood);background:var(--field)}
+.retro .tick.on i{background:var(--mint);border-color:var(--wood-d)}
+.retro .newpill,.retro .badge{font-family:var(--fh)}
 .retro .room svg{shape-rendering:crispEdges}
+.retro .pnote,.retro .nlchip{background:light-dark(#efe0bf,#45372a)}
 .retro ::selection{background:var(--pop);color:var(--pop-ink)}
 </style>
 </head>
