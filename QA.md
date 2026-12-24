@@ -70,3 +70,11 @@ A 10-minute uncoached check, each on your own phone. Don't help each other.
 - **Scope:** Memories (photos, notes, dates), Plans and date jar, Home list, room and cats
 - **Known limits:** some iPhones strip a photo's date when it is shared to a website (the date then stays as today, and you can edit it)
 - **Before launch:** remove the test accounts, and turn off "Allow new users to sign up" once both of you have joined
+
+## Calendar ↔ Memories: photo calendar and plans that become memories
+
+- Days with a memory show its first photo in the month/week grid, date on a small badge; today keeps its colour; the selected photo day gets a ring around the whole cell.
+- A done plan (dated today or earlier) shows "＋ Photos"; the "Done 🎉" toast offers "Add photos". Both open a new memory with the plan's title and day filled in, linked to the plan (`memories.plan_id`, setup.sql section 10).
+- On that day the plan and its memory show as one item ("From your plan"); the plan dot disappears from the grid; tapping opens the memory. Deleting the memory brings the plan back as a done plan. Deleting the plan keeps the memory.
+- Without section 10 run, the photo calendar still works and "＋ Photos" stays hidden; nothing breaks.
+- Tested: merge.js 6/6 (column stood in by the browser), cal 27, cal3 23, rep 16, func 43, axe 0.

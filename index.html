@@ -254,6 +254,13 @@ body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .marks{display:flex;gap:3px;height:9px;align-items:center}
 .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
 .dot.plan{background:var(--pop)}.dot.plan.hollow{background:none;box-shadow:inset 0 0 0 1.5px var(--pop)}
+.grid7 .d.ph{background:var(--ph) center/cover no-repeat;padding:4px 0 0 4px;align-items:flex-start}
+.grid7 .d.ph .n{width:26px;height:26px;font-size:13px;background:var(--card);box-shadow:0 1px 3px #0003}
+.grid7 .d.ph.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.grid7 .d.ph.today .n{background:var(--pop);color:var(--pop-ink)}
+.grid7 .d.ph.out{opacity:.55}.grid7 .d.ph .marks{margin-top:auto;margin-bottom:4px}.grid7 .d.ph .hm{display:none}
+.grid7 .d.ph .dot{box-shadow:0 0 0 2px var(--card)}
+.grid7.week .d.ph{min-height:64px}
+.ag .addph{flex:none;align-self:center;min-height:44px;padding:0 12px;margin-right:6px;border-radius:999px;background:var(--line);color:var(--ink);box-shadow:none;font:800 14px var(--fb)}
 .hm{font-style:normal;font-size:10px;line-height:1;color:var(--heart-ink)}
 .legend{display:flex;gap:16px;justify-content:center;margin-top:6px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend .hm{font-size:12px}
 .aggrp{margin-bottom:6px}
@@ -594,6 +601,7 @@ async function loadAll(homeId){
     ...Object.keys(TABLES).map(t=>sb.from(t).select("*").eq("home_id",homeId))]);
   if(h.error)throw h.error;
   sb.from("plans").select("repeat").limit(1).then(r=>{S.noRepeat=!!r.error});
+  sb.from("memories").select("plan_id").limit(1).then(r=>{S.noLink=!!r.error});
   S.home=h.data;S.members=m.data||[];
   Object.keys(TABLES).forEach((t,i)=>{if(!rest[i].error)S[KEY[t]]=(rest[i].data||[]).filter(r=>!hidden.has(r.id))});
   await signPhotos();
@@ -972,6 +980,7 @@ function memorySheet(m,pre={}){
         }
         b.textContent="Saving…";
         const paths=[...keep,...uploaded],row={caption,happened_on,photo_paths:paths,photo_path:paths[0]||null};
+        if(!m&&pre.plan_id&&!S.noLink)row.plan_id=pre.plan_id;
         const r=m?await sb.from("memories").update(row).eq("id",m.id):await sb.from("memories").insert({...row,home_id:S.home.id});
         if(r.error)throw r.error;
         const gone=pathsOf(m).filter(p=>!keep.includes(p));if(gone.length)sb.storage.from("memories").remove(gone);
@@ -1026,6 +1035,10 @@ async function shrink(f){
 
 /* ---------- 📅 calendar: plans and memories on one calendar ---------- */
 const plansOn=d=>[...S.plans.filter(p=>!p.repeat&&p.plan_date===d),...S.plans.filter(p=>occursOn(p,d)).map(p=>occ(p,d))].sort(byPlan);
+// a plan and the memory made from it show as one item on that day
+function dayItems(d){const ps=plansOn(d),ms=memsOn(d),mg=[];
+  const rest=ps.filter(p=>{const m=ms.find(m=>m.plan_id&&m.plan_id===p.id&&!mg.some(x=>x[1]===m));if(m){mg.push([p,m]);return false}return true});
+  return {ps:rest,ms:ms.filter(m=>!mg.some(x=>x[1]===m)),mg,all:ms}}
 const memsOn=d=>S.memories.filter(m=>m.happened_on===d).sort((a,b)=>a.created_at<b.created_at?-1:1);
 const DOW=Array.from({length:7},(_,i)=>new Date(2023,0,1+i).toLocaleDateString([],{weekday:"narrow"}));
 const dayTitle=d=>d===today()?`Today · ${fmtMem(d)}`:daysTo(d)===1?`Tomorrow · ${fmtMem(d)}`:daysTo(d)===-1?`Yesterday · ${fmtMem(d)}`:parseD(d).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:d.slice(0,4)===today().slice(0,4)?undefined:"numeric"});
@@ -1076,9 +1089,10 @@ const agPlan=(p,showDate)=>{const past=p.plan_date&&p.plan_date<today()&&!p.done
   const when=[showDate&&p.plan_date?rel(p.plan_date):"",p.plan_time?fmtTime(p.plan_time):(showDate?"":"Any time"),p.repeat?"↻ "+REP[p.repeat]:"",past?"missed?":"",who?`added by ${who}`:""].filter(Boolean).join(" · ");
   const o=p.occ?` data-occ="${p.occ}"`:"";
   return `<li class="ag ${p.done?"done":""} ${past?"past":""}" data-pid="${p.id}"${o}><button class="tick ${p.done?"on":""}" data-done="${p.id}"${o} aria-label="${p.done?"Mark not done":"Mark done"}: ${esc(p.title)}"><i>${p.done?"✓":""}</i></button>
-    <button class="txt rowbtn" data-editp="${p.id}"${o} aria-label="Edit plan: ${esc(p.title)}${fresh?" (new)":""}"><span class="t">${fresh?`<span class="newpill">New</span>`:""}${esc(p.title)}</span>${when?`<span class="meta">${esc(when)}</span>`:""}</button></li>`};
-const agMem=m=>{const u=S.urls[pathsOf(m)[0]],who=whoAdded(m.created_by);
-  return `<li class="ag mem"><button class="rowbtn memb" data-mem="${m.id}" aria-label="Open memory: ${esc(m.caption||"photo")}">${u?`<img src="${esc(u)}" alt="">`:`<span class="ph0" aria-hidden="true">♥</span>`}<span class="txt"><span class="t">${esc(m.caption||"A memory")}</span><span class="meta"><span class="hm" aria-hidden="true">♥</span> Memory${who?` · added by ${esc(who)}`:""}</span></span></button></li>`};
+    <button class="txt rowbtn" data-editp="${p.id}"${o} aria-label="Edit plan: ${esc(p.title)}${fresh?" (new)":""}"><span class="t">${fresh?`<span class="newpill">New</span>`:""}${esc(p.title)}</span>${when?`<span class="meta">${esc(when)}</span>`:""}</button>${p.done&&!S.noLink&&(p.occ||p.plan_date||today())<=today()?`<button class="addph" data-pmem="${p.id}"${o} aria-label="Add photos of ${esc(p.title)}">＋ Photos</button>`:""}</li>`};
+const agMem=(m,p)=>{const u=S.urls[pathsOf(m)[0]],who=whoAdded(m.created_by),n=pathsOf(m).length;
+  const meta=[p?"From your plan"+(p.plan_time?" at "+fmtTime(p.plan_time):""):"Memory",n>1?`${n} photos`:"",who?`added by ${who}`:""].filter(Boolean).join(" · ");
+  return `<li class="ag mem ${p?"merged":""}"><button class="rowbtn memb" data-mem="${m.id}" aria-label="Open memory: ${esc(m.caption||p?.title||"photo")}">${u?`<img src="${esc(u)}" alt="">`:`<span class="ph0" aria-hidden="true">♥</span>`}<span class="txt"><span class="t">${esc(m.caption||p?.title||"A memory")}</span><span class="meta"><span class="hm" aria-hidden="true">♥</span> ${esc(meta)}</span></span></button></li>`};
 function drawCal(){
   drawBadge();
   const g=$("cgrid");if(!g)return;
@@ -1095,19 +1109,20 @@ function drawCal(){
   $("cprev").textContent="‹";$("cnext").textContent="›";
   $("ctoday").hidden=sel===t&&(wk||S.calMonth===t.slice(0,7));
   let h="";
-  for(let i=0;i<n;i++){const ds=addDays(start,i),out=!wk&&ds.slice(0,7)!==S.calMonth,ps=plansOn(ds),ms=memsOn(ds),open=ps.some(p=>!p.done);
+  for(let i=0;i<n;i++){const ds=addDays(start,i),out=!wk&&ds.slice(0,7)!==S.calMonth,di=dayItems(ds),ps=di.ps,ms=di.all,open=ps.some(p=>!p.done);
+    const pic=ms.map(m=>S.urls[pathsOf(m)[0]]).find(Boolean);
     const lab=[parseD(ds).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"}),ds===t?"today":"",ps.length?`${ps.length} plan${ps.length>1?"s":""}${open?"":", all done"}`:"",ms.length?`${ms.length} memor${ms.length>1?"ies":"y"}`:""].filter(Boolean).join(", ");
-    h+=`<button class="d ${ds===t?"today":""} ${ds===sel?"sel":""} ${out?"out":""}" data-day="${ds}" aria-label="${esc(lab)}" aria-pressed="${ds===sel}" tabindex="${ds===sel?0:-1}"><span class="n">${+ds.slice(8)}</span><span class="marks">${ps.length?`<i class="dot plan ${open?"":"hollow"}"></i>`:""}${ms.length?`<i class="hm">♥</i>`:""}</span></button>`}
+    h+=`<button class="d ${ds===t?"today":""} ${ds===sel?"sel":""} ${out?"out":""} ${pic?"ph":""}"${pic?` style="--ph:url('${esc(pic)}')"`:""} data-day="${ds}" aria-label="${esc(lab)}" aria-pressed="${ds===sel}" tabindex="${ds===sel?0:-1}"><span class="n">${+ds.slice(8)}</span><span class="marks">${ps.length?`<i class="dot plan ${open?"":"hollow"}"></i>`:""}${ms.length?`<i class="hm">♥</i>`:""}</span></button>`}
   g.innerHTML=h;g.classList.toggle("week",wk);
   // the agenda: the chosen day, then what comes after it, then plans without a date
   const days=[];
-  for(let i=0,d=sel;i<45&&days.length<12;i++,d=addDays(d,1)){const ps=plansOn(d),ms=memsOn(d);if(i===0||ps.length||ms.length)days.push([d,ps,ms])}
+  for(let i=0,d=sel;i<45&&days.length<12;i++,d=addDays(d,1)){const {ps,ms,mg}=dayItems(d);if(i===0||ps.length||ms.length||mg.length)days.push([d,ps,ms,mg])}
   const missed=sel===t?S.plans.filter(p=>!p.repeat&&!p.done&&p.plan_date&&p.plan_date<t&&daysTo(p.plan_date)>-60).sort(byPlan):[];
   const someday=S.plans.filter(p=>!p.repeat&&!p.done&&!p.plan_date).sort(byPlan);
   const head=(d,first)=>`<div class="aghead ${d===t?"istoday":""}"><h3>${esc(d===t?"Today":daysTo(d)===1?"Tomorrow":daysTo(d)===-1?"Yesterday":parseD(d).toLocaleDateString([],{weekday:"long"}))}</h3><span class="mute">${esc(parseD(d).toLocaleDateString([],{month:"short",day:"numeric",year:d.slice(0,4)===t.slice(0,4)?undefined:"numeric"}))}</span></div>`;
   let a="";
   if(missed.length)a+=`<div class="aggrp warn"><div class="aghead"><h3>Missed?</h3></div><ul class="items">${missed.map(p=>agPlan(p,true)).join("")}</ul></div>`;
-  days.forEach(([d,ps,ms],i)=>{a+=`<div class="aggrp">${head(d,i===0)}${ps.length||ms.length?`<ul class="items">${ps.map(p=>agPlan(p,false)).join("")}${ms.map(agMem).join("")}</ul>`:(d<t?`<button class="agempty" data-addm="${d}">Nothing saved <span>＋ Memory</span></button>`:`<button class="agempty" data-addp="${d}">Free <span>＋ Plan</span></button>`)}</div>`});
+  days.forEach(([d,ps,ms,mg],i)=>{a+=`<div class="aggrp">${head(d,i===0)}${ps.length||ms.length||mg.length?`<ul class="items">${mg.map(([p,m])=>agMem(m,p)).join("")}${ps.map(p=>agPlan(p,false)).join("")}${ms.map(m=>agMem(m)).join("")}</ul>`:(d<t?`<button class="agempty" data-addm="${d}">Nothing saved <span>＋ Memory</span></button>`:`<button class="agempty" data-addp="${d}">Free <span>＋ Plan</span></button>`)}</div>`});
   if(days.length===1)a+=`<p class="mute small center" style="margin:4px 0 0">Nothing else in the next few weeks.</p>`;
   if(someday.length)a+=`<div class="aggrp"><div class="aghead"><h3>Someday</h3></div><ul class="items">${someday.map(p=>agPlan(p,false)).join("")}</ul></div>`;
   if(S.plans.some(p=>!p.done)&&LS.get("dragtip",0)<3)a+=`<p class="mute small center tipdrag">Tip: hold a plan and drag it onto a day to move it.</p>`;
@@ -1122,11 +1137,12 @@ async function calClick(e){
   if(tk&&tk.dataset.occ){const p=S.plans.find(x=>x.id===tk.dataset.done),d=tk.dataset.occ;if(!p)return;const old=p.done_dates||[],on=!old.includes(d);
     p.done_dates=on?[...old,d]:old.filter(x=>x!==d);buzz();drawCal();
     if(!await act(sb.from("plans").update({done_dates:p.done_dates}).eq("id",p.id))){p.done_dates=old;drawCal();return}
-    if(on)toast("Done 🎉",()=>memorySheet(null,{caption:p.title,date:d<=today()?d:today()}),"Save as memory");return}
+    if(on)toast("Done 🎉",()=>memorySheet(null,{caption:p.title,date:d<=today()?d:today(),plan_id:p.id}),"Add photos");return}
   if(tk){const p=S.plans.find(x=>x.id===tk.dataset.done);if(!p||String(p.id).startsWith("tmp-"))return;p.done=!p.done;buzz();drawCal();
     if(!await act(sb.from("plans").update({done:p.done}).eq("id",p.id))){p.done=!p.done;drawCal();return}
-    if(p.done)toast("Done 🎉",()=>memorySheet(null,{caption:p.title,date:p.plan_date&&p.plan_date<=today()?p.plan_date:today()}),"Save as memory");
+    if(p.done)toast("Done 🎉",()=>memorySheet(null,{caption:p.title,date:p.plan_date&&p.plan_date<=today()?p.plan_date:today(),plan_id:p.id}),"Add photos");
     return}
+  const pm=e.target.closest("[data-pmem]");if(pm){const p=S.plans.find(x=>x.id===pm.dataset.pmem);if(!p)return;const d=pm.dataset.occ||p.plan_date||today();memorySheet(null,{caption:p.title,date:d<=today()?d:today(),plan_id:p.id});return}
   const ed=e.target.closest("[data-editp]");if(ed){const p=S.plans.find(x=>x.id===ed.dataset.editp);if(p&&!String(p.id).startsWith("tmp-"))planSheet(p,{occ:ed.dataset.occ});return}
   const ap=e.target.closest("[data-addp]");if(ap)return planSheet(null,{date:ap.dataset.addp});
   const am=e.target.closest("[data-addm]");if(am)return memorySheet(null,{date:am.dataset.addm});
@@ -1155,11 +1171,11 @@ async function moveOne(p,o,day){const old=p.skip_dates||[];p.skip_dates=[...old,
 async function movePlan(p,day){const old=p.plan_date,oldT=p.plan_time;p.plan_date=day;openDay(day);drawCal();
   if(!await act(sb.from("plans").update({plan_date:day}).eq("id",p.id))){p.plan_date=old;drawCal();return}
   toast(`Moved to ${fmtMem(day)}`,async()=>{p.plan_date=old;p.plan_time=oldT;if(old)openDay(old);drawCal();await act(sb.from("plans").update({plan_date:old,plan_time:oldT}).eq("id",p.id))})}
-function dragMouse(e){const li=e.target.closest("li.ag[data-pid]");if(!li||e.button||e.target.closest("[data-done]"))return;const x0=e.clientX,y0=e.clientY;
+function dragMouse(e){const li=e.target.closest("li.ag[data-pid]");if(!li||e.button||e.target.closest("[data-done],[data-pmem]"))return;const x0=e.clientX,y0=e.clientY;
   const mv=ev=>{if(!drag&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>6)dragBegin(li,ev.clientX,ev.clientY);else if(drag){ev.preventDefault();dragMove(ev.clientX,ev.clientY)}};
   const up=()=>{removeEventListener("mousemove",mv);removeEventListener("mouseup",up);dragFinish()};
   addEventListener("mousemove",mv);addEventListener("mouseup",up)}
-function dragTouch(e){const li=e.target.closest("li.ag[data-pid]");if(!li||e.touches.length>1||e.target.closest("[data-done]"))return;const t0=e.touches[0];let lx=t0.clientX,ly=t0.clientY;
+function dragTouch(e){const li=e.target.closest("li.ag[data-pid]");if(!li||e.touches.length>1||e.target.closest("[data-done],[data-pmem]"))return;const t0=e.touches[0];let lx=t0.clientX,ly=t0.clientY;
   clearTimeout(dragTimer);dragTimer=setTimeout(()=>dragBegin(li,lx,ly),400);
   const mv=ev=>{const t=ev.touches[0];if(drag){ev.preventDefault();lx=t.clientX;ly=t.clientY;dragMove(lx,ly)}else if(Math.hypot(t.clientX-t0.clientX,t.clientY-t0.clientY)>10)clearTimeout(dragTimer)};
   const end=ev=>{clearTimeout(dragTimer);removeEventListener("touchmove",mv);removeEventListener("touchend",end);removeEventListener("touchcancel",end);if(drag){ev.cancelable&&ev.preventDefault();dragFinish()}};

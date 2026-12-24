@@ -216,4 +216,10 @@ do $$ begin
 end $$;
 notify pgrst, 'reload schema';
 
+-- 10. memories made from a plan 📸
+-- a memory can point at the plan it came from, so the calendar shows them as one
+alter table public.memories add column if not exists plan_id uuid references public.plans (id) on delete set null;
+create index if not exists memories_plan on public.memories (plan_id);
+notify pgrst, 'reload schema';
+
 select 'All set! 🏡' as result;
