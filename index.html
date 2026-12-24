@@ -226,6 +226,8 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 li.new{animation:flash .7s ease-out}@keyframes flash{from{background:light-dark(#fff3c4,#5a4a1c)}}
 /* thumb-reach add button */
 .fab{position:fixed;z-index:3;right:max(16px,calc(50% - 324px));bottom:calc(86px + env(safe-area-inset-bottom,0px));min-height:56px;padding:12px 22px;font-size:17px;box-shadow:0 3px 0 var(--pop-sh),0 10px 24px var(--shadow)}
+.fab{transition:transform .25s ease,opacity .25s}
+.fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
 body.hasfab .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .pwwrap{position:relative}.pwwrap input{padding-right:76px}.pwwrap button{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
@@ -485,6 +487,9 @@ function removeLater(msg,t,ids,commit,after){
   toast(msg,()=>{if(done)return;done=true;clearTimeout(tm);pending.delete(fin);ids.forEach(i=>hidden.delete(i));refresh(t);toast("Brought back")});
 }
 addEventListener("pagehide",()=>pending.forEach(f=>f()));
+// the add button steps aside while you scroll down to read, and comes back when you scroll up
+let lastY=scrollY;
+addEventListener("scroll",()=>{const f=$("addM"),y=scrollY;if(f){if(y>lastY+6&&y>120)f.classList.add("away");else if(y<lastY-6||y<120)f.classList.remove("away")}lastY=y},{passive:true});
 // write helper: shows a friendly toast on failure
 async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toast(ok);return r?.data??true}catch(e){toast(friendly(e));return null}}
 
