@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Our Home</title>
 <meta name="description" content="A little shared home for two: memories, plans and dates, and the home list.">
-<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)" data-cozy="#efc48c" data-retro="#a8d08d">
-<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)" data-cozy="#1e1611" data-retro="#1d3024">
+<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)" data-cozy="#efc48c" data-retro="#a8d08d" data-doodle="#f9c623">
+<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)" data-cozy="#1e1611" data-retro="#1d3024" data-doodle="#1b1914">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Our Home">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z' fill='%23151012'/%3E%3Ccircle cx='23' cy='36' r='6' fill='%23e3962f'/%3E%3Ccircle cx='41' cy='36' r='6' fill='%23e3962f'/%3E%3Ccircle cx='23' cy='36' r='3.5' fill='%23120d0b'/%3E%3Ccircle cx='41' cy='36' r='3.5' fill='%23120d0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<script>function paintTheme(r){document.documentElement.classList.toggle("retro",r);document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content=m.dataset[r?"retro":"cozy"])}
-try{paintTheme((JSON.parse(localStorage.getItem("oh-look"))||"cozy")==="retro")}catch{paintTheme(false)}</script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&family=Grandstander:wght@500;600;700&display=swap" rel="stylesheet">
+<script>function paintTheme(t){if(!["cozy","retro","doodle"].includes(t))t="cozy";const c=document.documentElement.classList;c.toggle("retro",t==="retro");c.toggle("doodle",t==="doodle");document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content=m.dataset[t])}
+try{paintTheme(JSON.parse(localStorage.getItem("oh-look"))||"cozy")}catch{paintTheme("cozy")}</script>
 <style>
 :root{color-scheme:light dark;--fh:Fredoka,Nunito,sans-serif;--fb:Nunito,sans-serif;
   --bg:light-dark(#efc48c,#1e1611);--bg2:light-dark(#f6d6a8,#4a3627);--ink:light-dark(#2b1c12,#f6e7d3);--mute:light-dark(#6e4f34,#c9ab8b);
@@ -323,6 +323,50 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box-shadow:0 0 0 4px var(--pop),0 2px 10px var(--shadow)}}
 .hact{display:flex;align-items:center;gap:8px;margin-left:auto}.hact:empty{display:none}
 .reprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.reprow label{margin:0}.reprow select{width:auto;min-width:160px;min-height:44px}
+
+/* 🖍️ doodle theme: sunny yellow, white cards, black ink outlines, chunky black buttons, hand-lettered titles */
+.doodle{--fh:Grandstander,Nunito,sans-serif;--fb:Nunito,sans-serif;
+  --bg:light-dark(#f9c623,#1b1914);--bg2:light-dark(#fde58a,#2b2820);--ink:light-dark(#141414,#f7f1e3);--mute:light-dark(#4d4637,#cfc6b0);
+  --pop:light-dark(#141414,#f9c623);--pop-ink:light-dark(#f9c623,#141414);--pop-sh:transparent;--line:light-dark(#14141420,#f7f1e324);
+  --card:light-dark(#fff,#272420);--field:light-dark(#fff,#1f1d19);--heart:#e8556d;--heart-ink:light-dark(#c0304a,#ff8a9c);--speck:transparent;--shadow:transparent;
+  --sun:#f9c623;--inkline:light-dark(#141414,#f7f1e3)}
+.doodle body{background:radial-gradient(circle at 104% -4%,light-dark(#ffffff59,#f9c62314) 0 150px,transparent 151px),radial-gradient(circle at -8% 104%,light-dark(#ffffff4d,#f9c62310) 0 170px,transparent 171px),var(--bg);background-attachment:fixed}
+.doodle h1,.doodle h2,.doodle h3{font-family:var(--fh);font-weight:600;letter-spacing:-.01em}
+.doodle header h1{font-weight:700}
+.doodle header h1::after{content:"✦";font-size:.55em;margin-left:6px;vertical-align:super;color:light-dark(#141414,var(--sun))}
+/* cards: crisp white, a hint of ink */
+.doodle .card,.doodle .memory,.doodle .aggrp .items,.doodle .upnext,.doodle .jarcard,.doodle .banner,.doodle .slip,.doodle .sheet{border-radius:10px;box-shadow:none;border:2px solid var(--inkline)}
+.doodle .room{border-radius:10px;border:2px solid var(--inkline);box-shadow:none}
+.doodle .agempty{border-radius:10px;border:2px dashed var(--inkline);background:var(--card)}
+/* buttons: black slab with yellow caps; soft ones yellow with an ink border */
+.doodle button{box-shadow:none}
+.doodle button{border-radius:4px}.doodle :is(.fab,.iconbtn,#gear){border-radius:50%}
+/* caps only on the action buttons that finish something: Add plan, Save, Cancel, Create account, Add */
+.doodle :is(.sheet .row>button,.sheet .row>.grow,#ago,form button[type=submit]){text-transform:uppercase;letter-spacing:.08em;font:800 14px var(--fb)}
+.doodle button.soft,.doodle .seg button{background:light-dark(#f9c623,#272420);color:light-dark(#141414,#f7f1e3);border:2px solid var(--inkline);box-shadow:inset 0 0 0 2px light-dark(#fff8,#0000)}
+.doodle .seg{background:none;border-radius:6px;gap:0;padding:0;box-shadow:none}
+.doodle .seg button{border-radius:0;box-shadow:none;text-transform:none;letter-spacing:0}
+.doodle .seg button:first-child{border-radius:4px 0 0 4px}.doodle .seg button:last-child{border-radius:0 4px 4px 0}.doodle .seg button+button{border-left:0}
+.doodle .seg button[aria-pressed=true],.doodle .seg button.on{background:var(--pop);color:var(--pop-ink)}
+.doodle .upnext button,.doodle .rowbtn{text-transform:none;letter-spacing:0}
+.doodle .fab{background:#141414;color:var(--sun);border:2px solid var(--sun);box-shadow:none}
+.doodle .iconbtn{border:2px solid var(--inkline);background:var(--card);box-shadow:none}
+.doodle input,.doodle textarea,.doodle select{border-radius:6px;border:2px solid var(--inkline)}
+/* tab bar: a white strip with an ink edge; the current tab is a yellow tag */
+.doodle nav.tabs{background:var(--card);border-top:2px solid var(--inkline);box-shadow:none}
+.doodle nav.tabs button{text-transform:none;letter-spacing:0;font:700 12px var(--fb);border-radius:8px;border:2px solid transparent}
+.doodle nav.tabs button.on{background:var(--sun);color:#141414;border-color:var(--inkline)}
+/* calendar */
+.doodle .grid7 .d.today .n{background:#141414;color:var(--sun)}
+.doodle .grid7 .d.sel .n{box-shadow:0 0 0 2px var(--inkline)}
+.doodle .grid7 .d.today.sel .n{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--inkline)}
+.doodle .grid7 .d.ph{border:2px solid var(--inkline)}
+.doodle .tick{border-color:var(--inkline)}
+/* ink outlines on the cats and the room, like a doodle */
+.doodle .cat :is(path,ellipse,circle,rect)[fill]:not([fill=none]):not([opacity]){stroke:#141414;stroke-width:6;stroke-linejoin:round;paint-order:stroke}
+.doodle .room svg>g :is(rect,path,circle,ellipse,polygon)[fill]:not([fill=none]):not([opacity]){stroke:#141414;stroke-width:2.5;stroke-linejoin:round;paint-order:stroke}
+.doodle .room svg .cat :is(path,ellipse,circle,rect)[fill]:not([fill=none]):not([opacity]){stroke-width:6}
+
 /* 🖥️ tablets and laptops: two columns on Home and Calendar instead of one stretched phone column */
 @media(min-width:960px){
   body[data-page=room] .wrap,body[data-page=plans] .wrap{max-width:1040px}
@@ -669,7 +713,8 @@ async function act0(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)to
   toast(friendly(e));return null}}
 
 const isRetro=()=>document.documentElement.classList.contains("retro");
-function setTheme(t){LS.set("look",t);paintTheme(t==="retro");buzz();if(S.ready)draw()}
+const lookNow=()=>isRetro()?"retro":document.documentElement.classList.contains("doodle")?"doodle":"cozy";
+function setTheme(t){LS.set("look",t);paintTheme(t);buzz();if(S.ready)draw()}
 /* ---------- shell ---------- */
 const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Calendar"],["list","🧺","List"]];
 function shell(){
@@ -1396,7 +1441,7 @@ function settings(){
     <label for="sn">Your name</label><input id="sn" maxlength="30" value="${esc(m?.display_name||"")}">
     <label for="sh">Home name</label><input id="sh" maxlength="40" value="${esc(S.home.name)}">
     <h3 style="margin-top:18px">Your cat</h3><div id="scat"></div>
-    <div class="reprow"><span class="label" style="margin:0" id="thl">Look</span><span class="seg" role="group" aria-labelledby="thl" id="theme"><button type="button" data-th="cozy">Cozy</button><button type="button" data-th="retro">Retro</button></span></div>
+    <div class="reprow"><span class="label" style="margin:0" id="thl">Look</span><span class="seg" role="group" aria-labelledby="thl" id="theme"><button type="button" data-th="cozy">Cozy</button><button type="button" data-th="doodle">Doodle</button><button type="button" data-th="retro">Retro</button></span></div>
     <div class="row" style="margin-top:14px"><button class="grow" id="ss">Save</button><button class="soft" id="sx">Close</button></div>
     <p class="mute small" style="margin:18px 0 6px">Signed in as ${esc(S.user.email||"")}</p>
     <button class="soft small" id="out">Sign out</button>`,(bg,close)=>{
@@ -1405,7 +1450,7 @@ function settings(){
     if(mc&&!mc.picked)setTimeout(()=>q("#scat").scrollIntoView({block:"center"}),50);
     q("#sx").onclick=close;
     // the look is per device, and switches right away
-    const th=()=>q("#theme").querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===(isRetro()?"retro":"cozy")));th();
+    const th=()=>q("#theme").querySelectorAll("[data-th]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===lookNow()));th();
     q("#theme").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;setTheme(b.dataset.th);th()};
     q("#share")&&(q("#share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"Move in with me 🏡",text:`Join our home on Our Home. Code: ${S.home.invite_code}`,url:link})}catch{}}else q("#copy").click()});
     q("#copy")&&(q("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Invite link copied")}catch{toast("Code: "+S.home.invite_code)}});
