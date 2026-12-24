@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <script>function paintTheme(r){document.documentElement.classList.toggle("retro",r);document.querySelectorAll("meta[name=theme-color]").forEach(m=>m.content=m.dataset[r?"retro":"cozy"])}
-try{paintTheme((JSON.parse(localStorage.getItem("oh-theme"))||"retro")==="retro")}catch{paintTheme(true)}</script>
+try{paintTheme((JSON.parse(localStorage.getItem("oh-look"))||"cozy")==="retro")}catch{paintTheme(false)}</script>
 <style>
 :root{color-scheme:light dark;--fh:Fredoka,Nunito,sans-serif;--fb:Nunito,sans-serif;
   --bg:light-dark(#efc48c,#1e1611);--bg2:light-dark(#f6d6a8,#4a3627);--ink:light-dark(#2b1c12,#f6e7d3);--mute:light-dark(#6e4f34,#c9ab8b);
@@ -655,7 +655,7 @@ async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toa
   toast(friendly(e));return null}}
 
 const isRetro=()=>document.documentElement.classList.contains("retro");
-function setTheme(t){LS.set("theme",t);paintTheme(t==="retro");buzz();if(S.ready)draw()}
+function setTheme(t){LS.set("look",t);paintTheme(t==="retro");buzz();if(S.ready)draw()}
 /* ---------- shell ---------- */
 const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Calendar"],["list","🧺","List"]];
 function shell(){
