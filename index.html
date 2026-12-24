@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Our Home</title>
 <meta name="description" content="A little shared home for two: memories, plans and dates, and the home list.">
-<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)" data-cozy="#efc48c" data-retro="#a8d08d" data-doodle="#f9c623">
-<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)" data-cozy="#1e1611" data-retro="#1d3024" data-doodle="#1b1914">
+<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)" data-cozy="#efc48c" data-retro="#a8d08d" data-doodle="#f8e6aa">
+<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)" data-cozy="#1e1611" data-retro="#1d3024" data-doodle="#1d1b17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Our Home">
 <meta name="referrer" content="no-referrer">
@@ -326,14 +326,14 @@ article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box
 
 /* 🖍️ doodle theme: sunny yellow, white cards, black ink outlines, chunky black buttons, hand-lettered titles */
 .doodle{--fh:Grandstander,Nunito,sans-serif;--fb:Nunito,sans-serif;
-  --bg:light-dark(#f9c623,#1b1914);--bg2:light-dark(#fde58a,#2b2820);--ink:light-dark(#141414,#f7f1e3);--mute:light-dark(#4d4637,#cfc6b0);
-  --pop:light-dark(#141414,#f9c623);--pop-ink:light-dark(#f9c623,#141414);--pop-sh:transparent;--line:light-dark(#14141420,#f7f1e324);
-  --card:light-dark(#fff,#272420);--field:light-dark(#fff,#1f1d19);--heart:#e8556d;--heart-ink:light-dark(#c0304a,#ff8a9c);--speck:transparent;--shadow:transparent;
-  --sun:#f9c623;--inkline:light-dark(#141414,#f7f1e3)}
-.doodle body{background:radial-gradient(circle at 104% -4%,light-dark(#ffffff59,#f9c62314) 0 150px,transparent 151px),radial-gradient(circle at -8% 104%,light-dark(#ffffff4d,#f9c62310) 0 170px,transparent 171px),var(--bg);background-attachment:fixed}
+  --bg:light-dark(#f8e6aa,#1d1b17);--bg2:light-dark(#fcf0c8,#2b2820);--ink:light-dark(#2a251d,#f7f1e3);--mute:light-dark(#4d4637,#cfc6b0);
+  --pop:light-dark(#2a251d,#eec962);--pop-ink:light-dark(#fbe9b0,#2a251d);--pop-sh:transparent;--line:light-dark(#2a251d20,#f7f1e324);
+  --card:light-dark(#fffdf7,#272420);--field:light-dark(#fffdf7,#1f1d19);--heart:#e8556d;--heart-ink:light-dark(#c0304a,#ff8a9c);--speck:transparent;--shadow:transparent;
+  --sun:light-dark(#f2d06c,#eec962);--inkline:light-dark(#2a251d,#f7f1e3)}
+.doodle body{background:radial-gradient(circle at 104% -4%,light-dark(#fffaf080,#eec96212) 0 150px,transparent 151px),radial-gradient(circle at -8% 104%,light-dark(#fffaf070,#eec9620e) 0 170px,transparent 171px),var(--bg);background-attachment:fixed}
 .doodle h1,.doodle h2,.doodle h3{font-family:var(--fh);font-weight:600;letter-spacing:-.01em}
 .doodle header h1{font-weight:700}
-.doodle header h1::after{content:"✦";font-size:.55em;margin-left:6px;vertical-align:super;color:light-dark(#141414,var(--sun))}
+.doodle header h1::after{content:"✦";font-size:.55em;margin-left:6px;vertical-align:super;color:light-dark(#2a251d,var(--sun))}
 /* cards: crisp white, a hint of ink */
 .doodle .card,.doodle .memory,.doodle .aggrp .items,.doodle .upnext,.doodle .jarcard,.doodle .banner,.doodle .slip,.doodle .sheet{border-radius:10px;box-shadow:none;border:2px solid var(--inkline)}
 .doodle .room{border-radius:10px;border:2px solid var(--inkline);box-shadow:none}
@@ -343,28 +343,28 @@ article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box
 .doodle button{border-radius:4px}.doodle :is(.fab,.iconbtn,#gear){border-radius:50%}
 /* caps only on the action buttons that finish something: Add plan, Save, Cancel, Create account, Add */
 .doodle :is(.sheet .row>button,.sheet .row>.grow,#ago,form button[type=submit]){text-transform:uppercase;letter-spacing:.08em;font:800 14px var(--fb)}
-.doodle button.soft,.doodle .seg button{background:light-dark(#f9c623,#272420);color:light-dark(#141414,#f7f1e3);border:2px solid var(--inkline);box-shadow:inset 0 0 0 2px light-dark(#fff8,#0000)}
+.doodle button.soft,.doodle .seg button{background:light-dark(#f2d06c,#272420);color:light-dark(#2a251d,#f7f1e3);border:2px solid var(--inkline);box-shadow:inset 0 0 0 2px light-dark(#fff8,#0000)}
 .doodle .seg{background:none;border-radius:6px;gap:0;padding:0;box-shadow:none}
 .doodle .seg button{border-radius:0;box-shadow:none;text-transform:none;letter-spacing:0}
 .doodle .seg button:first-child{border-radius:4px 0 0 4px}.doodle .seg button:last-child{border-radius:0 4px 4px 0}.doodle .seg button+button{border-left:0}
 .doodle .seg button[aria-pressed=true],.doodle .seg button.on{background:var(--pop);color:var(--pop-ink)}
 .doodle .upnext button,.doodle .rowbtn{text-transform:none;letter-spacing:0}
-.doodle .fab{background:#141414;color:var(--sun);border:2px solid var(--sun);box-shadow:none}
+.doodle .fab{background:#2a251d;color:var(--sun);border:2px solid var(--sun);box-shadow:none}
 .doodle .iconbtn{border:2px solid var(--inkline);background:var(--card);box-shadow:none}
 .doodle input,.doodle textarea,.doodle select{border-radius:6px;border:2px solid var(--inkline)}
 /* tab bar: a white strip with an ink edge; the current tab is a yellow tag */
 .doodle nav.tabs{background:var(--card);border-top:2px solid var(--inkline);box-shadow:none}
 .doodle nav.tabs button{text-transform:none;letter-spacing:0;font:700 12px var(--fb);border-radius:8px;border:2px solid transparent}
-.doodle nav.tabs button.on{background:var(--sun);color:#141414;border-color:var(--inkline)}
+.doodle nav.tabs button.on{background:var(--sun);color:#2a251d;border-color:var(--inkline)}
 /* calendar */
-.doodle .grid7 .d.today .n{background:#141414;color:var(--sun)}
+.doodle .grid7 .d.today .n{background:#2a251d;color:var(--sun)}
 .doodle .grid7 .d.sel .n{box-shadow:0 0 0 2px var(--inkline)}
 .doodle .grid7 .d.today.sel .n{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--inkline)}
 .doodle .grid7 .d.ph{border:2px solid var(--inkline)}
 .doodle .tick{border-color:var(--inkline)}
 /* ink outlines on the cats and the room, like a doodle */
-.doodle .cat :is(path,ellipse,circle,rect)[fill]:not([fill=none]):not([opacity]){stroke:#141414;stroke-width:6;stroke-linejoin:round;paint-order:stroke}
-.doodle .room svg>g :is(rect,path,circle,ellipse,polygon)[fill]:not([fill=none]):not([opacity]){stroke:#141414;stroke-width:2.5;stroke-linejoin:round;paint-order:stroke}
+.doodle .cat :is(path,ellipse,circle,rect)[fill]:not([fill=none]):not([opacity]){stroke:#2a251d;stroke-width:6;stroke-linejoin:round;paint-order:stroke}
+.doodle .room svg>g :is(rect,path,circle,ellipse,polygon)[fill]:not([fill=none]):not([opacity]){stroke:#2a251d;stroke-width:2.5;stroke-linejoin:round;paint-order:stroke}
 .doodle .room svg .cat :is(path,ellipse,circle,rect)[fill]:not([fill=none]):not([opacity]){stroke-width:6}
 
 /* 🖥️ tablets and laptops: two columns on Home and Calendar instead of one stretched phone column */
