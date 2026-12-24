@@ -165,5 +165,10 @@ create policy "home photos remove" on storage.objects for delete to authenticate
 alter table public.members add column if not exists cat_name text not null default '' check (char_length(cat_name) <= 20);
 alter table public.members add column if not exists cat_coat text not null default '' check (cat_coat in ('', 'black', 'ginger', 'grey', 'cream', 'white'));
 grant update (display_name, cat_name, cat_coat) on public.members to authenticated;
+-- 7) Up to 4 photos per memory
+alter table public.memories add column if not exists photo_paths text[] not null default '{}';
+alter table public.memories drop constraint if exists memories_photo_paths_max;
+alter table public.memories add constraint memories_photo_paths_max check (cardinality(photo_paths) <= 4);
+update public.memories set photo_paths = array[photo_path] where photo_path is not null and cardinality(photo_paths) = 0;
 
 select 'All set! 🏡' as result;

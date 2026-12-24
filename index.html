@@ -129,6 +129,38 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .memory .body{padding:12px 14px}
 .memory .cap{font:500 18px/1.3 Fredoka,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
 .memory .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
+.album{position:relative}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pics::-webkit-scrollbar{display:none}
+.pics>*{flex:0 0 100%;scroll-snap-align:center}
+.phb{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;width:100%;cursor:zoom-in}
+.phb:active{transform:none}
+.album .count{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;pointer-events:none}
+.album .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.album .dots i{width:7px;height:7px;border-radius:50%;background:#fff9;box-shadow:0 0 3px #0006}.album .dots i.on{background:#fff;transform:scale(1.25)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pt{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg2)}
+.pt img{width:100%;height:100%;object-fit:cover;display:block}
+.pt .cover{position:absolute;left:6px;bottom:6px;background:#000a;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px}
+.ptx{position:absolute;top:2px;right:2px;width:44px;height:44px;min-height:44px;padding:0;background:none;box-shadow:none;color:#fff;font-size:20px}
+.ptx::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#000a;z-index:-1}
+.ptx{z-index:0;isolation:isolate}
+.padd{aspect-ratio:1;flex-direction:column;gap:2px;background:var(--field);color:var(--mute);border:2px dashed light-dark(#2b1c1240,#f6e7d340);box-shadow:none;border-radius:14px;font-size:22px}
+.padd span{font-size:15px;color:var(--ink)}.padd small{font-size:12px;font-weight:600}
+.padd.big{grid-column:1/-1;aspect-ratio:auto;min-height:130px}
+.viewer-bg{position:fixed;inset:0;z-index:10;background:#000f;animation:fade .2s}
+.viewer{position:absolute;inset:0;display:flex;flex-direction:column;color:#fff}
+.viewer:focus{outline:none}
+.vh{font:600 17px/1.3 Fredoka,sans-serif;color:#fff;margin:0;padding:calc(14px + env(safe-area-inset-top,0px)) 68px 6px 18px}
+.vh small{display:block;font:600 13px Nunito,sans-serif;color:#fffb;margin-top:2px}
+.vtrack{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transition:transform .2s,opacity .2s}
+.vtrack::-webkit-scrollbar{display:none}
+.vslide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px;min-height:0}
+.vslide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-select:none}
+.vbar{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 0 calc(14px + env(safe-area-inset-bottom,0px));font-weight:800}
+.vbtn{background:#ffffff26;color:#fff;box-shadow:none;width:48px;height:48px;min-height:48px;padding:0;font-size:28px;line-height:1}
+.vbtn:disabled{opacity:.3}
+.vx{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;font-size:26px}
 .picker{border:2px dashed light-dark(#2b1c1240,#f6e7d340);border-radius:16px;min-height:120px;display:grid;place-items:center;cursor:pointer;overflow:hidden;position:relative;background:var(--field);color:var(--mute);font-weight:700;text-align:center;padding:10px}
 .picker img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .picker input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -398,7 +430,7 @@ async function refresh(t){
   saveCache();draw();
 }
 async function signPhotos(){
-  const need=S.memories.filter(m=>m.photo_path&&!S.urls[m.photo_path]).map(m=>m.photo_path);
+  const need=[...new Set(S.memories.flatMap(pathsOf))].filter(p=>!S.urls[p]);
   if(!need.length)return;
   const {data}=await sb.storage.from("memories").createSignedUrls(need,60*60*24*6);
   if(!Object.keys(S.urls).length)S.urlsT=Date.now();
@@ -477,9 +509,9 @@ function drawRoom(){
   $("otd").innerHTML=mine&&!mine.picked?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="pickB">🐈 <span>Pick your cat so it can move in next to ${esc(catOf(byJoin()[0])?.name||"Jess")}</span></button>`:otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span>On this day ${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)} year${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)>1?"s":""} ago: ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
   $("otdB")&&($("otdB").onclick=()=>go("memories"));
   $("pickB")&&($("pickB").onclick=settings);
-  const nxt=upcoming()[0],latest=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:-1).find(m=>m.photo_path&&S.urls[m.photo_path]);
+  const nxt=upcoming()[0],latest=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:-1).find(m=>pathsOf(m).some(p=>S.urls[p]));
   const groceries=S.items.filter(i=>i.kind==="grocery"&&!i.done).length,chores=S.items.filter(i=>i.kind==="chore"&&!i.done).length;
-  $("room").innerHTML=roomSVG({nxt,photo:latest?S.urls[latest.photo_path]:null,notes:groceries+chores});
+  $("room").innerHTML=roomSVG({nxt,photo:latest?S.urls[pathsOf(latest).find(p=>S.urls[p])]:null,notes:groceries+chores});
   $("tiles").innerHTML=`
     <button class="tile" data-go="plans"><b>📅 Next plan</b><span>${nxt?`${esc(nxt.title)}<br><small class="mute">${nxt.plan_date?esc(rel(nxt.plan_date))+(nxt.plan_time?" · "+esc(fmtTime(nxt.plan_time)):""):"No date yet"}</small>`:"Nothing planned yet"}</span></button>
     <button class="tile" data-go="list"><b>🧺 Home list</b><span>${groceries?`${groceries} to buy`:"Nothing to buy"}<br><small class="mute">${chores?`${chores} chore${chores>1?"s":""} to do`:"No chores 🎉"}</small></span></button>
@@ -564,25 +596,58 @@ function memoriesView(){
   $("addM").onclick=()=>memorySheet();
   drawMemories();
 }
+const pathsOf=m=>m?.photo_paths?.length?m.photo_paths:(m?.photo_path?[m.photo_path]:[]);
+const MAXP=4;
 function drawMemories(){
   const el=$("mlist");if(!el)return;
   const list=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:a.happened_on>b.happened_on?-1:a.created_at<b.created_at?1:-1);
-  if(!list.length){el.innerHTML=`<div class="card center"><p style="font-size:42px;margin:0">🖼️</p><h3>No memories yet</h3><p class="mute">Add a photo and a line about a moment you want to keep, like "first ramen date 🍜". Tap <b>＋ Add memory</b> below.</p></div>`;return}
+  if(!list.length){el.innerHTML=`<div class="card center"><p style="font-size:42px;margin:0">🖼️</p><h3>No memories yet</h3><p class="mute">Add photos and a line about a moment you want to keep, like "first ramen date 🍜". Tap <b>＋ Add memory</b> below.</p></div>`;return}
   const otd=new Set(onThisDay().map(m=>m.id));let month="",h="";
   for(const m of list){
     const mo=parseD(m.happened_on).toLocaleDateString([],{month:"long",year:"numeric"});
     if(mo!==month){month=mo;h+=`<div class="month">${esc(mo)}</div>`}
-    const url=m.photo_path?S.urls[m.photo_path]:null;
-    h+=`<article class="memory">${m.photo_path?(url?`<img class="ph" src="${esc(url)}" alt="${esc(m.caption||"Memory photo")}" loading="lazy" onload="this.classList.add('in')" onerror="this.classList.add('in')">`:`<div class="ph" role="img" aria-label="Photo loading"></div>`):""}
+    const ps=pathsOf(m),n=ps.length,alt=i=>esc((m.caption||"Memory photo")+(n>1?` (photo ${i+1} of ${n})`:""));
+    const pics=n?`<div class="album"><div class="pics">${ps.map((p,i)=>{const u=S.urls[p];return u
+        ?`<button class="phb" data-view="${m.id}" data-i="${i}" aria-label="Open ${alt(i)}"><img class="ph" src="${esc(u)}" alt="${alt(i)}" loading="lazy" onload="this.classList.add('in')" onerror="this.classList.add('in')"></button>`
+        :`<div class="ph" role="img" aria-label="Photo loading"></div>`}).join("")}</div>
+      ${n>1?`<div class="count" aria-hidden="true">1 / ${n}</div><div class="dots" aria-hidden="true">${ps.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`:"";
+    h+=`<article class="memory">${pics}
       <div class="body">${otd.has(m.id)?`<div class="small" style="color:var(--heart);font-weight:800">🕰️ On this day</div>`:""}${m.caption?`<div class="cap">${esc(m.caption)}</div>`:""}
       <div class="meta"><span>${esc(fmtLong(m.happened_on))} · added by ${esc(nameOf(m.created_by))}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory">Edit</button></div></div></article>`;
   }
   el.innerHTML=h;
-  el.onclick=e=>{const b=e.target.closest("[data-edit]");if(b)memorySheet(S.memories.find(m=>m.id===b.dataset.edit))};
+  // swipe through a memory's photos: keep the dots and counter in step
+  el.querySelectorAll(".pics").forEach(pc=>{const al=pc.parentElement;pc.onscroll=()=>{const i=Math.round(pc.scrollLeft/pc.clientWidth),n=pc.children.length;
+    al.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));const c=al.querySelector(".count");if(c)c.textContent=`${i+1} / ${n}`}});
+  el.onclick=e=>{const b=e.target.closest("[data-edit]");if(b)return memorySheet(S.memories.find(m=>m.id===b.dataset.edit));
+    const v=e.target.closest("[data-view]");if(v)viewer(S.memories.find(m=>m.id===v.dataset.view),+v.dataset.i)};
 }
-function sheet(html,onOpen){
+// full-screen photos: swipe sideways for the next one, swipe down or tap × to close
+function viewer(m,start=0){
+  if(!m)return;const ps=pathsOf(m).filter(p=>S.urls[p]);if(!ps.length)return;
+  const n=ps.length;start=Math.min(start,n-1);
+  sheet(`<h2 class="vh">${esc(m.caption||"Memory")}<small>${esc(fmtLong(m.happened_on))}</small></h2>
+    <div class="vtrack" id="vt">${ps.map((p,i)=>`<div class="vslide"><img src="${esc(S.urls[p])}" alt="${esc((m.caption||"Memory photo")+(n>1?` (photo ${i+1} of ${n})`:""))}" draggable="false"></div>`).join("")}</div>
+    ${n>1?`<div class="vbar"><button class="vbtn" id="vp" aria-label="Previous photo">‹</button><span id="vc" aria-live="polite"></span><button class="vbtn" id="vn" aria-label="Next photo">›</button></div>`:""}
+    <button class="vbtn vx" id="vx" aria-label="Close">×</button>`,(bg,close)=>{
+    const q=s=>bg.querySelector(s),vt=q("#vt");
+    const idx=()=>Math.round(vt.scrollLeft/vt.clientWidth);
+    const goTo=i=>vt.scrollTo({left:Math.max(0,Math.min(n-1,i))*vt.clientWidth,behavior:reduce()?"auto":"smooth"});
+    const upd=()=>{if(!q("#vc"))return;const i=idx();q("#vc").textContent=`${i+1} / ${n}`;q("#vp").disabled=i===0;q("#vn").disabled=i===n-1};
+    vt.onscroll=upd;requestAnimationFrame(()=>{vt.scrollLeft=start*vt.clientWidth;upd()});
+    q("#vx").onclick=close;q("#vp")&&(q("#vp").onclick=()=>goTo(idx()-1));q("#vn")&&(q("#vn").onclick=()=>goTo(idx()+1));
+    vt.onclick=e=>{if(e.target.classList.contains("vslide"))close()};
+    bg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")goTo(idx()+1);if(e.key==="ArrowLeft")goTo(idx()-1)});
+    let y0=null,x0=0;
+    vt.addEventListener("touchstart",e=>{if(e.touches.length===1){y0=e.touches[0].clientY;x0=e.touches[0].clientX}else y0=null},{passive:true});
+    vt.addEventListener("touchmove",e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>0&&Math.abs(e.touches[0].clientX-x0)<dy)vt.style.transform=`translateY(${dy}px)`;vt.style.opacity=String(Math.max(.3,1-dy/400))},{passive:true});
+    vt.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=Math.abs(e.changedTouches[0].clientX-x0);y0=null;
+      if(dy>100&&dx<dy)close();else{vt.style.transform="";vt.style.opacity=""}});
+  },"viewer");
+}
+function sheet(html,onOpen,kind="sheet"){
   const prev=document.activeElement;
-  const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1">${html}</div>`;
+  const bg=document.createElement("div");bg.className=kind+"-bg";bg.innerHTML=`<div class="${kind}" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1">${html}</div>`;
   bg.querySelector("h2")?.setAttribute("id","shT");
   document.body.appendChild(bg);document.body.style.overflow="hidden";
   let open=true;
@@ -595,43 +660,53 @@ function sheet(html,onOpen){
     if(e.key==="Escape"){e.preventDefault();close()}
     if(e.key==="Tab"){const f=[...bg.querySelectorAll("button,input,textarea,select,[tabindex='0']")].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
       if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
-  bg.querySelector(".sheet").focus({preventScroll:true});
+  bg.querySelector("."+kind).focus({preventScroll:true});
   onOpen(bg,close);return close;
 }
 function memorySheet(m){
-  let file=null;
+  let keep=[...pathsOf(m)];const adds=[];
   sheet(`<h2>${m?"Edit memory":"New memory"}</h2>
-    <div class="picker" id="pk">${m?.photo_path&&S.urls[m.photo_path]?`<img src="${esc(S.urls[m.photo_path])}" alt="">`:`<span>📷<br>Add a photo (optional)</span>`}<input type="file" id="pf" accept="image/*" aria-label="Choose a photo"></div>
+    <div class="pgrid" id="pg"></div><input type="file" id="pf" accept="image/*" multiple hidden>
     <label for="mc">What happened?</label><textarea id="mc" maxlength="300" placeholder="First ramen date 🍜">${esc(m?.caption||"")}</textarea>
     <label for="md">When</label><input type="date" id="md" value="${esc(m?.happened_on||today())}" max="${today()}">
-    <div class="err" id="merr"></div>
+    <div class="err" id="merr" role="alert"></div>
     <div class="row" style="margin-top:16px"><button id="msave" class="grow">${m?"Save":"Add memory"}</button><button class="soft" id="mx">Cancel</button></div>
     ${m?`<p class="center" style="margin:14px 0 0"><button class="link" id="mdel">Delete this memory</button></p>`:""}`,(bg,close)=>{
     const q=s=>bg.querySelector(s);
+    const grid=()=>{const total=keep.length+adds.length;
+      const tile=(src,k,i)=>`<div class="pt"><img src="${esc(src)}" alt="Photo ${i+1}">${i===0&&total>1?`<span class="cover">Cover</span>`:""}<button type="button" class="ptx" data-rm="${k}" aria-label="Remove photo ${i+1}">×</button></div>`;
+      q("#pg").innerHTML=[...keep.map((p,i)=>tile(S.urls[p]||"",`k${i}`,i)),...adds.map((a,i)=>tile(a.u,`a${i}`,keep.length+i))].join("")
+        +(total<MAXP?`<button type="button" class="padd ${total?"":"big"}" id="padd">📷<span>${total?"Add more":"Add photos"}</span><small>${total?`${MAXP-total} more`:`Up to ${MAXP}, optional`}</small></button>`:"");
+      q("#padd")&&(q("#padd").onclick=()=>q("#pf").click())};
+    grid();
+    q("#pg").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const k=b.dataset.rm,i=+k.slice(1);
+      if(k[0]==="k")keep.splice(i,1);else{URL.revokeObjectURL(adds[i].u);adds.splice(i,1)}grid();q("#padd")?.focus()};
+    q("#pf").onchange=e=>{const fs=[...e.target.files||[]].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name));e.target.value="";
+      if(!fs.length){q("#merr").textContent="That file isn't a photo.";return}q("#merr").textContent="";
+      const room=MAXP-keep.length-adds.length;if(fs.length>room)toast(`Only ${MAXP} photos per memory, so I kept the first ${room}`);
+      for(const f of fs.slice(0,room))adds.push({f,u:URL.createObjectURL(f)});grid()};
     q("#mx").onclick=close;
-    q("#pf").onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name)){q("#merr").textContent="That file isn't a photo.";return}
-      file=f;const u=URL.createObjectURL(f);const pk=q("#pk");pk.querySelector("img,span")?.remove();const im=document.createElement("img");im.alt="";im.src=u;im.onerror=()=>{im.remove()};pk.prepend(im)};
     q("#msave").onclick=async()=>{
       const caption=q("#mc").value.trim(),happened_on=q("#md").value||today();
-      if(!caption&&!file&&!m?.photo_path){q("#merr").textContent="Add a photo or a few words.";return}
-      const b=q("#msave");b.disabled=true;b.textContent=file?"Uploading…":"Saving…";q("#merr").textContent="";
+      if(!caption&&!keep.length&&!adds.length){q("#merr").textContent="Add a photo or a few words.";return}
+      const b=q("#msave");b.disabled=true;q("#merr").textContent="";const uploaded=[];
       try{
-        let photo_path=m?.photo_path||null,old=null;
-        if(file){
-          const blob=await shrink(file);
-          const path=`${S.home.id}/${uuid()}.jpg`;
+        for(let i=0;i<adds.length;i++){
+          b.textContent=adds.length>1?`Uploading ${i+1} of ${adds.length}…`:"Uploading…";
+          const blob=await shrink(adds[i].f),path=`${S.home.id}/${uuid()}.jpg`;
           const up=await sb.storage.from("memories").upload(path,blob,{contentType:"image/jpeg",upsert:false});
-          if(up.error)throw up.error;
-          old=photo_path;photo_path=path;
+          if(up.error)throw up.error;uploaded.push(path);
         }
-        const row={caption,happened_on,photo_path};
+        b.textContent="Saving…";
+        const paths=[...keep,...uploaded],row={caption,happened_on,photo_paths:paths,photo_path:paths[0]||null};
         const r=m?await sb.from("memories").update(row).eq("id",m.id):await sb.from("memories").insert({...row,home_id:S.home.id});
-        if(r.error){if(file)await sb.storage.from("memories").remove([photo_path]);throw r.error}
-        if(old)sb.storage.from("memories").remove([old]);
+        if(r.error)throw r.error;
+        const gone=pathsOf(m).filter(p=>!keep.includes(p));if(gone.length)sb.storage.from("memories").remove(gone);
+        adds.forEach(a=>URL.revokeObjectURL(a.u));
         close();toast(m?"Memory saved":"Memory added 💕");refresh("memories");
-      }catch(e){q("#merr").textContent=friendly(e);b.disabled=false;b.textContent=m?"Save":"Add memory"}
+      }catch(e){if(uploaded.length)sb.storage.from("memories").remove(uploaded);q("#merr").textContent=friendly(e);b.disabled=false;b.textContent=m?"Save":"Add memory"}
     };
-    q("#mdel")&&(q("#mdel").onclick=()=>{close();removeLater("Memory deleted","memories",[m.id],()=>sb.from("memories").delete().eq("id",m.id),()=>{if(m.photo_path)sb.storage.from("memories").remove([m.photo_path])})});
+    q("#mdel")&&(q("#mdel").onclick=()=>{close();const ps=pathsOf(m);removeLater("Memory deleted","memories",[m.id],()=>sb.from("memories").delete().eq("id",m.id),()=>{if(ps.length)sb.storage.from("memories").remove(ps)})});
     if(!m)setTimeout(()=>q("#mc").focus({preventScroll:true}),50);
   });
 }
