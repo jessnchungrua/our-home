@@ -47,7 +47,7 @@ input[type=date],input[type=time]{min-width:0;-webkit-appearance:none;appearance
 textarea{min-height:80px;resize:vertical;display:block}
 label,.label{font-weight:800;display:block;margin:12px 0 6px;font-size:15px}
 .card>label:first-child,.card>.label:first-child,form>label:first-child{margin-top:0}
-.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 10px 30px var(--shadow)}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 2px 10px var(--shadow)}
 .stack{display:flex;flex-direction:column;gap:16px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row.nowrap{flex-wrap:nowrap}
@@ -67,7 +67,7 @@ nav.tabs button{flex-direction:column;gap:0;background:none;color:var(--mute);bo
 nav.tabs button b{font-size:22px;line-height:1.1;font-weight:400}
 nav.tabs button.on{color:var(--ink);background:var(--line)}
 /* the room */
-.room{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px var(--shadow),inset 0 0 0 2px var(--line);background:var(--bg2);aspect-ratio:4/3;user-select:none;-webkit-user-select:none}
+.room{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 2px 10px var(--shadow),inset 0 0 0 2px var(--line);background:var(--bg2);aspect-ratio:4/3;user-select:none;-webkit-user-select:none}
 .room>svg{display:block;width:100%;height:100%}
 .room{width:min(100%,max(340px,calc((100dvh - 230px) * 4 / 3)));margin-inline:auto}
 .banner span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -103,7 +103,7 @@ nav.tabs button.on{color:var(--ink);background:var(--line)}
 @keyframes up{to{transform:translateY(-80px) scale(1.25);opacity:0}}
 /* summary tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{background:var(--card);border-radius:18px;padding:12px;box-shadow:0 6px 18px var(--shadow);text-align:left;color:var(--ink);display:block;min-height:96px;font-weight:600;border:0;cursor:pointer;width:100%}
+.tile{background:var(--card);border-radius:18px;padding:12px;box-shadow:0 2px 10px var(--shadow);text-align:left;color:var(--ink);display:block;min-height:96px;font-weight:600;border:0;cursor:pointer;width:100%}
 .tile b{display:block;font:600 13px Nunito,sans-serif;color:var(--mute);margin-bottom:4px}
 .tile span{display:block;font:600 16px/1.25 Fredoka,sans-serif;overflow-wrap:anywhere}
 @media(max-width:420px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
@@ -126,7 +126,7 @@ ul{list-style:none;margin:0;padding:0}
 details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 /* memories */
 .month{font:600 15px Fredoka,sans-serif;color:var(--mute);margin:18px 0 8px;letter-spacing:.02em}
-.memory{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 8px 22px var(--shadow);margin-bottom:14px}
+.memory{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 2px 10px var(--shadow);margin-bottom:14px}
 .memory .ph{display:block;width:100%;object-fit:cover;background:var(--bg2);min-height:120px;max-height:calc(min(100vw - 32px,648px) * 1.25)}
 .memory .body{padding:12px 14px}
 .memory .cap{font:500 18px/1.3 Fredoka,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -144,7 +144,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .note b{display:block;font:800 12px Nunito,sans-serif;color:var(--mute);margin-bottom:1px;white-space:normal}
 .note.mine{border-radius:16px 4px 16px 16px;background:light-dark(#fdebd3,#3d2c20)}
 .note .ed{float:right;margin:-6px -8px 0 6px}
-.addnote{align-self:flex-start;background:none;color:var(--pop);box-shadow:none;border:1.5px dashed currentColor;min-height:44px;padding:6px 14px;font-size:14px}
+.addnote{align-self:flex-start;background:none;color:var(--mute);box-shadow:none;min-height:44px;padding:6px 0;font-size:14px;font-weight:700}.addnote::before{content:"＋ "}
 .noteform textarea{min-height:72px;font-size:15px}
 .noteform .row{margin-top:8px}
 .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -227,7 +227,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .memory .meta .ghost{min-height:44px;padding:6px 12px}
 li.new{animation:flash .7s ease-out}@keyframes flash{from{background:light-dark(#fff3c4,#5a4a1c)}}
 /* thumb-reach add button */
-.fab{position:fixed;z-index:3;right:max(16px,calc(50% - 324px));bottom:calc(86px + env(safe-area-inset-bottom,0px));min-height:56px;padding:12px 22px;font-size:17px;box-shadow:0 3px 0 var(--pop-sh),0 10px 24px var(--shadow)}
+.fab{position:fixed;z-index:3;right:max(16px,calc(50% - 324px));bottom:calc(86px + env(safe-area-inset-bottom,0px));width:58px;height:58px;min-height:58px;padding:0;border-radius:50%;font-size:30px;font-weight:600;line-height:1;box-shadow:0 3px 0 var(--pop-sh),0 10px 24px var(--shadow)}
 .fab{transition:transform .25s ease,opacity .25s}
 .fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
 body.hasfab .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
@@ -237,7 +237,7 @@ body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cal{padding:12px 12px 14px}
 .calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.calnav h3{margin:0;font-size:19px}
+.calnav h2{margin:0;font-size:19px}
 .calnav .iconbtn{font-size:24px;line-height:1}
 .dow,.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .dow{font-size:12px;font-weight:800;color:var(--mute);margin-bottom:2px}
@@ -273,20 +273,20 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 .dragghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;box-shadow:0 14px 30px rgba(0,0,0,.28);max-width:200px;rotate:-3deg}
 .dragghost b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dragghost small{color:var(--mute);font-weight:700}
 .tipdrag{margin:6px 0 0}@media (hover:hover) and (pointer:fine){.tipdrag{display:none}}
-.nl .link{min-height:44px;padding:0 4px}.nl{min-height:22px;margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.nl .link{min-height:44px;padding:0 4px}.nl:empty{display:none}.nl{min-height:22px;margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
 .nlchip{background:var(--line);border-radius:999px;padding:4px 10px;font-weight:700}
-.note{font-size:14px;margin-top:10px;color:var(--ink)}.note b{display:inline;font:inherit;font-weight:800;color:inherit}.note:empty{display:none}.note{background:var(--line);border-radius:12px;padding:8px 12px}
+.pnote{font-size:14px;margin-top:10px;color:var(--ink)}.pnote b{display:inline;font:inherit;font-weight:800;color:inherit}.pnote:empty{display:none}.pnote{background:var(--line);border-radius:12px;padding:8px 12px}
 .aghead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 2px 6px}
 .aghead h3{margin:0;font-size:18px}.aghead .mute{font-size:14px;font-weight:600}
 .aghead.istoday h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pop);margin-right:7px;vertical-align:2px}
 .agadd{margin-left:auto;display:flex;gap:6px}
-.aggrp .items{background:var(--card);border-radius:18px;padding:2px 14px;box-shadow:0 6px 18px var(--shadow)}
+.aggrp .items{background:var(--card);border-radius:18px;padding:2px 14px;box-shadow:0 2px 10px var(--shadow)}
 .agempty{margin:0;padding:12px 14px;background:var(--card);border-radius:18px}
 .aggrp.warn .aghead h3::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--heart-ink);color:var(--card);font-size:12px;margin-right:7px;vertical-align:2px}
 .ag .t{display:block;font-weight:700;overflow-wrap:anywhere}
 .ag.done .t{text-decoration:line-through;color:var(--mute)}
 .ag .meta{display:block;font-size:13px;color:var(--mute);font-weight:600}
-.ag.past .meta{color:var(--heart-ink)}.aggrp.warn .items{box-shadow:inset 3px 0 0 var(--heart-ink),0 6px 18px var(--shadow)}
+.ag.past .meta{color:var(--heart-ink)}.aggrp.warn .items{box-shadow:inset 3px 0 0 var(--heart-ink),0 2px 10px var(--shadow)}
 .ag .rowbtn.txt{flex:1;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 0}
 .memb{width:100%;gap:12px;padding:8px 0}
 .memb img,.memb .ph0{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg2);display:grid;place-items:center;color:var(--heart-ink)}
@@ -301,17 +301,19 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 .mtag{display:block;font-size:12px;font-weight:800;color:var(--heart-ink)}
 .grp{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 0}
 .grp:empty{display:none}
-.jarcard{width:100%;justify-content:flex-start;gap:14px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px var(--shadow);border-radius:22px;padding:12px 16px;text-align:left;min-height:72px}
+.jarcard{width:100%;justify-content:flex-start;gap:14px;background:var(--card);color:var(--ink);box-shadow:0 2px 10px var(--shadow);border-radius:22px;padding:12px 16px;text-align:left;min-height:72px}
 .jarcard svg{width:40px;flex:none}.jarcard b{display:block;font:600 18px Fredoka,sans-serif}.jarcard small{color:var(--mute);font-weight:600;font-size:14px}
 .chev{margin-left:auto;font-size:26px;color:var(--mute);line-height:1}
-.upnext{background:var(--card);border-radius:20px;box-shadow:0 8px 22px var(--shadow);overflow:hidden}
+.upnext{background:var(--card);border-radius:20px;box-shadow:0 2px 10px var(--shadow);overflow:hidden}
 .upnext button{width:100%;display:flex;align-items:center;gap:12px;justify-content:flex-start;background:none;box-shadow:none;color:var(--ink);border-radius:0;padding:12px 16px;text-align:left;font-weight:700;min-height:60px}
 .upnext button+button{border-top:1px solid var(--line)}
 .upnext button:active{transform:none;background:var(--line)}
 .upnext .ic{font-size:22px}.upnext .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upnext small{display:block;font-size:13px;font-weight:600}.upnext b{display:block;font-size:12px;color:var(--mute);font-weight:800}
 .datelink{background:none;box-shadow:none;color:inherit;padding:12px 4px;margin:-12px -4px;min-height:0;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-radius:4px}
 .datelink:active{transform:none}
-article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box-shadow:0 0 0 4px var(--pop),0 8px 22px var(--shadow)}}
+article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box-shadow:0 0 0 4px var(--pop),0 2px 10px var(--shadow)}}
+.hact{display:flex;align-items:center;gap:8px;margin-left:auto}.hact:empty{display:none}
+.reprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.reprow label{margin:0}.reprow select{width:auto;min-width:160px;min-height:44px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -584,7 +586,7 @@ async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toa
 /* ---------- shell ---------- */
 const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Calendar"],["list","🧺","List"]];
 function shell(){
-  $("app").innerHTML=`<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z" fill="#151012"/><circle cx="23" cy="36" r="6" fill="#e3962f"/><circle cx="41" cy="36" r="6" fill="#e3962f"/><circle cx="23" cy="36" r="3.5" fill="#120d0b"/><circle cx="41" cy="36" r="3.5" fill="#120d0b"/></svg><h1 id="hname"></h1></div><button class="iconbtn" id="gear" aria-label="Settings">⚙️</button></header>
+  $("app").innerHTML=`<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z" fill="#151012"/><circle cx="23" cy="36" r="6" fill="#e3962f"/><circle cx="41" cy="36" r="6" fill="#e3962f"/><circle cx="23" cy="36" r="3.5" fill="#120d0b"/><circle cx="41" cy="36" r="3.5" fill="#120d0b"/></svg><h1 id="hname"></h1></div><div class="hact" id="hact"></div><button class="iconbtn" id="gear" aria-label="Settings">⚙️</button></header>
     <div class="offline" id="off" hidden>You're offline. Changes won't save until you're back.</div>
     <div id="view"></div>`;
   $("gear").onclick=settings;
@@ -605,6 +607,7 @@ function go(tab,first,fromPop){
   if(S.tab==="plans"&&tab!=="plans")markSeen();
   S.tab=tab;LS.set("tab",tab);document.body.classList.toggle("hasfab",tab==="memories"||tab==="plans");
   $("tabs").querySelectorAll("button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
+  $("hact").innerHTML="";drawTitle();
   ({room:roomView,memories:memoriesView,plans:plansView,list:listView})[tab]();drawBadge();
   if(!first)scrollTo({top:0,behavior:"instant"});
   // arriving from the calendar: show the memory you tapped
@@ -612,7 +615,7 @@ function go(tab,first,fromPop){
 }
 function draw(){
   if(!S.ready||!$("view"))return;
-  $("hname").textContent=S.home?.name||"Our home";
+  drawTitle();
   ({room:drawRoom,memories:drawMemories,plans:drawCal,list:drawList})[S.tab]?.();
   drawBadge();
   S.jarDraw?.();
@@ -642,8 +645,9 @@ function roomView(){
   $("view").innerHTML=`<div class="stack"><div id="otd"></div><div class="room" id="room"></div><div class="upnext" id="tiles"></div></div>`;
   drawRoom();
 }
+const PAGE={memories:"Memories",plans:"Calendar",list:"Home list"};
+function drawTitle(){const t=PAGE[S.tab];$("hname").textContent=t||S.home?.name||"Our home";document.querySelector("header .logo").style.display=t?"none":"";$("gear").hidden=!!t;document.title=(t?t+" · ":"")+(S.home?.name||"Our Home")}
 function drawRoom(){
-  $("hname").textContent=S.home?.name||"Our home";
   const otd=onThisDay(),mine=catOf(me());
   $("otd").innerHTML=mine&&!mine.picked?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="pickB">🐈 <span>Pick your cat so it can move in next to ${esc(catOf(byJoin()[0])?.name||"Jess")}</span></button>`:otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span><b>${yearsAgo(otd[0])} year${yearsAgo(otd[0])>1?"s":""} ago today:</b> ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
   $("otdB")&&($("otdB").onclick=()=>go("memories"));
@@ -729,8 +733,7 @@ function roomSVG({nxt,photo,notes}){
 /* ---------- 🖼️ memories ---------- */
 function memoriesView(){
   $("view").innerHTML=`<div class="stack">
-    <div class="listhead"><h2 style="margin:0">Memories</h2><span class="mute" id="mcount"></span></div>
-    <div id="mlist"></div></div><button class="fab" id="addM">＋ Add memory</button>`;
+    <div id="mlist"></div></div><button class="fab" id="addM" aria-label="Add a memory" title="Add a memory">＋</button>`;
   $("addM").onclick=()=>memorySheet();
   drawMemories();
 }
@@ -741,7 +744,6 @@ const yearsAgo=m=>+today().slice(0,4)-+m.happened_on.slice(0,4);
 function drawMemories(){
   const el=$("mlist");if(!el)return;
   const list=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:a.happened_on>b.happened_on?-1:a.created_at<b.created_at?1:-1);
-  $("mcount").textContent=list.length?`${list.length} ${list.length>1?"memories":"memory"}`:"";
   if(!list.length){el.innerHTML=`<div class="card center"><div style="width:120px;margin:0 auto 4px">${cat({mood:"loving",coat:catOf(me())?.coat||"black"})}</div><h3>Your first memory goes here</h3><p class="mute" style="margin:0">Save a moment with a few photos and a line about it. Small ones count too, like "first ramen date 🍜".</p></div>`;return}
   // keep what you were doing when the list redraws (a live update from your partner, say)
   const pos={};el.querySelectorAll(".album[data-m]").forEach(a=>pos[a.dataset.m]=a.querySelector(".pics").scrollLeft);
@@ -763,12 +765,12 @@ function drawMemories(){
         :`<div class="note"><b>${esc(S.members.find(u=>u.user_id===x.user_id)?.display_name||"Your partner")}'s note</b>${esc(x.body)}</div>`).join("")
       +(editing?`<div class="noteform"><label for="nbody" class="label" style="margin:0 0 6px">${mine?"Your note":"Your note on this memory"}</label><textarea id="nbody" maxlength="300" placeholder="${partner()?`What you'd want ${esc(pName())} to know about this day…`:"What you remember about this day…"}">${esc(S.noteEdit.text)}</textarea>
           <div class="row"><button class="small" id="nsave">Save note</button><button class="soft small" id="ncancel">Cancel</button>${mine?`<button class="link" id="ndel" style="margin-left:auto">Remove</button>`:""}</div></div>`
-        :(mine?"":`<button class="addnote" data-note="${m.id}">✍️ Add your note</button>`));
+        :(mine?"":`<button class="addnote" data-note="${m.id}">Add your note</button>`));
     const cap=m.caption?`<div class="cap ${m.caption.length>90?"long":""}">${esc(m.caption)}</div>`:"";
     const ago=yearsAgo(m);
     h+=`<article class="memory" data-id="${m.id}">${pics}
       <div class="body">${otd.has(m.id)?`<div class="otd">🕰️ ${ago} year${ago>1?"s":""} ago today</div>`:""}${cap}
-      <div class="meta"><span><button class="datelink" data-cal="${m.happened_on}" aria-label="See ${esc(fmtMem(m.happened_on))} on the calendar">${esc(fmtMem(m.happened_on))}</button> · added by ${esc(nameOf(m.created_by))}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory${m.caption?": "+esc(m.caption.slice(0,40)):""}">Edit</button></div>
+      <div class="meta"><span><button class="datelink" data-cal="${m.happened_on}" aria-label="See ${esc(fmtMem(m.happened_on))} on the calendar">${esc(fmtMem(m.happened_on))}</button>${m.created_by&&m.created_by!==S.user.id?` · ${esc(nameOf(m.created_by))}`:""}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory${m.caption?": "+esc(m.caption.slice(0,40)):""}">Edit</button></div>
       <div class="notes">${notes}</div></div></article>`;
   }
   el.innerHTML=h;
@@ -957,23 +959,21 @@ const dayTitle=d=>d===today()?`Today · ${fmtMem(d)}`:daysTo(d)===1?`Tomorrow ·
 function openDay(d){S.calDay=d;S.calMonth=d.slice(0,7)}
 function plansView(){
   if(!S.calDay)openDay(today());
-  S.calView=LS.get("calview","month");
+  S.calView=LS.get("calview","month");if(!S.tipCounted){S.tipCounted=1;LS.set("dragtip",LS.get("dragtip",0)+1)}
+  $("hact").innerHTML=`<button class="soft small" id="ctoday" hidden>Today</button><span class="seg" role="group" aria-label="Calendar view"><button data-view="month">Month</button><button data-view="week">Week</button></span>`;
   $("view").innerHTML=`<div class="stack" id="calw">
-    <div class="listhead"><h2 style="margin:0">Calendar</h2><span class="row nowrap" style="gap:8px"><button class="soft small" id="ctoday" hidden>Today</button>
-      <span class="seg" role="group" aria-label="Calendar view"><button data-view="month">Month</button><button data-view="week">Week</button></span></span></div>
     <div class="card cal">
-      <div class="calnav"><button class="iconbtn" id="cprev"></button><h3 id="cmon" aria-live="polite"></h3><button class="iconbtn" id="cnext"></button></div>
+      <div class="calnav"><button class="iconbtn" id="cprev"></button><h2 id="cmon" aria-live="polite"></h2><button class="iconbtn" id="cnext"></button></div>
       <div class="dow" aria-hidden="true">${DOW.map(d=>`<span>${esc(d)}</span>`).join("")}</div>
       <div class="grid7" id="cgrid" role="group" aria-label="Days. Use arrow keys to move between days."></div>
-      <div class="legend small mute" aria-hidden="true"><span><i class="dot plan"></i>Plan</span><span><i class="dot plan hollow"></i>Done</span><span><i class="hm">♥</i>Memory</span></div>
     </div>
     <section id="agenda" aria-label="Agenda"></section>
     <button class="jarcard" id="jarB"></button>
-  </div><button class="fab" id="addP">＋ Plan</button>`;
+  </div><button class="fab" id="addP" aria-label="Add a plan" title="Add a plan">＋</button>`;
   const step=k=>{if(S.calView==="week"){openDay(addDays(S.calDay,7*k))}else{const [y,m]=S.calMonth.split("-").map(Number),d=new Date(y,m-1+k,1);S.calMonth=ymd(d).slice(0,7)}drawCal()};
   $("cprev").onclick=()=>step(-1);$("cnext").onclick=()=>step(1);
   $("ctoday").onclick=()=>{openDay(today());drawCal()};
-  $("calw").querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-view]");if(!b)return;S.calView=b.dataset.view;LS.set("calview",S.calView);S.calMonth=S.calDay.slice(0,7);drawCal()};
+  $("hact").querySelector(".seg").onclick=e=>{const b=e.target.closest("[data-view]");if(!b)return;S.calView=b.dataset.view;LS.set("calview",S.calView);S.calMonth=S.calDay.slice(0,7);drawCal()};
   $("addP").onclick=()=>planSheet(null,{date:S.calDay});
   $("jarB").onclick=jarSheet;
   let x0=null;const g=$("cgrid");
@@ -1014,7 +1014,7 @@ function drawCal(){
   if(wk)S.calMonth=sel.slice(0,7);
   const [y,mo]=S.calMonth.split("-").map(Number),first=new Date(y,mo-1,1);
   const start=wk?addDays(sel,-parseD(sel).getDay()):addDays(ymd(first),-first.getDay()),n=wk?7:42;
-  document.querySelectorAll("#calw .seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.calView));
+  document.querySelectorAll("#hact .seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.calView));
   if(wk){const a=parseD(start),b=parseD(addDays(start,6)),same=a.getMonth()===b.getMonth();
     $("cmon").textContent=same?`${a.toLocaleDateString([],{month:"long"})} ${a.getDate()}–${b.getDate()}`:`${a.toLocaleDateString([],{month:"short",day:"numeric"})} – ${b.toLocaleDateString([],{month:"short",day:"numeric"})}`}
   else $("cmon").textContent=first.toLocaleDateString([],{month:"long",year:"numeric"});
@@ -1031,13 +1031,13 @@ function drawCal(){
   for(let i=0,d=sel;i<45&&days.length<12;i++,d=addDays(d,1)){const ps=plansOn(d),ms=memsOn(d);if(i===0||ps.length||ms.length)days.push([d,ps,ms])}
   const missed=sel===t?S.plans.filter(p=>!p.repeat&&!p.done&&p.plan_date&&p.plan_date<t&&daysTo(p.plan_date)>-60).sort(byPlan):[];
   const someday=S.plans.filter(p=>!p.repeat&&!p.done&&!p.plan_date).sort(byPlan);
-  const head=(d,first)=>`<div class="aghead ${d===t?"istoday":""}"><h3>${esc(d===t?"Today":daysTo(d)===1?"Tomorrow":daysTo(d)===-1?"Yesterday":parseD(d).toLocaleDateString([],{weekday:"long"}))}</h3><span class="mute">${esc(parseD(d).toLocaleDateString([],{month:"short",day:"numeric",year:d.slice(0,4)===t.slice(0,4)?undefined:"numeric"}))}</span>${first?`<span class="agadd"><button class="soft small" data-addp="${d}" aria-label="Add a plan on this day">＋ Plan</button>${d<=t?`<button class="soft small" data-addm="${d}" aria-label="Add a memory on this day">＋ Memory</button>`:""}</span>`:""}</div>`;
+  const head=(d,first)=>`<div class="aghead ${d===t?"istoday":""}"><h3>${esc(d===t?"Today":daysTo(d)===1?"Tomorrow":daysTo(d)===-1?"Yesterday":parseD(d).toLocaleDateString([],{weekday:"long"}))}</h3><span class="mute">${esc(parseD(d).toLocaleDateString([],{month:"short",day:"numeric",year:d.slice(0,4)===t.slice(0,4)?undefined:"numeric"}))}</span></div>`;
   let a="";
-  if(missed.length)a+=`<div class="aggrp warn"><div class="aghead"><h3>Missed?</h3><span class="mute">Tick or move these</span></div><ul class="items">${missed.map(p=>agPlan(p,true)).join("")}</ul></div>`;
-  days.forEach(([d,ps,ms],i)=>{a+=`<div class="aggrp">${head(d,i===0)}${ps.length||ms.length?`<ul class="items">${ps.map(p=>agPlan(p,false)).join("")}${ms.map(agMem).join("")}</ul>`:`<button class="agempty" data-addp="${d}">${d<t?"Nothing saved for this day.":"Nothing planned yet."} <span>Tap to add a plan</span></button>`}</div>`});
+  if(missed.length)a+=`<div class="aggrp warn"><div class="aghead"><h3>Missed?</h3></div><ul class="items">${missed.map(p=>agPlan(p,true)).join("")}</ul></div>`;
+  days.forEach(([d,ps,ms],i)=>{a+=`<div class="aggrp">${head(d,i===0)}${ps.length||ms.length?`<ul class="items">${ps.map(p=>agPlan(p,false)).join("")}${ms.map(agMem).join("")}</ul>`:(d<t?`<button class="agempty" data-addm="${d}">Nothing saved <span>＋ Memory</span></button>`:`<button class="agempty" data-addp="${d}">Free <span>＋ Plan</span></button>`)}</div>`});
   if(days.length===1)a+=`<p class="mute small center" style="margin:4px 0 0">Nothing else in the next few weeks.</p>`;
-  if(someday.length)a+=`<div class="aggrp"><div class="aghead"><h3>Someday</h3><span class="mute">No date yet</span></div><ul class="items">${someday.map(p=>agPlan(p,false)).join("")}</ul></div>`;
-  if(S.plans.some(p=>!p.done))a+=`<p class="mute small center tipdrag">Tip: hold a plan and drag it onto a day to move it.</p>`;
+  if(someday.length)a+=`<div class="aggrp"><div class="aghead"><h3>Someday</h3></div><ul class="items">${someday.map(p=>agPlan(p,false)).join("")}</ul></div>`;
+  if(S.plans.some(p=>!p.done)&&LS.get("dragtip",0)<3)a+=`<p class="mute small center tipdrag">Tip: hold a plan and drag it onto a day to move it.</p>`;
   $("agenda").innerHTML=a;
   const k=S.ideas.length;
   $("jarB").innerHTML=`${jarSVG(k)}<span><b>Date jar</b><small>${k?`${k} idea${k>1?"s":""} inside · tap to shake`:"Empty · tap to add date ideas"}</small></span><span class="chev" aria-hidden="true">›</span>`;
@@ -1070,7 +1070,7 @@ function dragMove(x,y){if(!drag)return;drag.x=x;drag.y=y;drag.gh.style.transform
   const el=document.elementFromPoint(x,y)?.closest("#cgrid [data-day]");
   if(el!==drag.over){drag.over?.classList.remove("drop");el?.classList.add("drop");if(el)buzz();drag.over=el}}
 function dragTick(){if(!drag)return;if(drag.y<70)scrollBy(0,-10);else if(drag.y>innerHeight-140)scrollBy(0,10);dragMove(drag.x,drag.y);requestAnimationFrame(dragTick)}
-function dragFinish(){if(!drag)return;const {p,gh,over,occ:o}=drag;drag=null;gh.remove();document.body.classList.remove("dragging");dragEnded=Date.now();
+function dragFinish(){if(!drag)return;LS.set("dragtip",9);const {p,gh,over,occ:o}=drag;drag=null;gh.remove();document.body.classList.remove("dragging");dragEnded=Date.now();
   document.querySelectorAll(".lifted,.drop").forEach(e=>e.classList.remove("lifted","drop"));
   if(over&&o){if(over.dataset.day!==o)moveOne(p,o,over.dataset.day)}else if(over&&over.dataset.day!==p.plan_date)movePlan(p,over.dataset.day)}
 async function moveOne(p,o,day){const old=p.skip_dates||[];p.skip_dates=[...old,o];openDay(day);drawCal();
@@ -1137,14 +1137,13 @@ function planSheet(p,pre={}){
   const guard=()=>{const v=document.getElementById("pt")?.value.trim()||"";if(saving||v===t0||!v)return true;if(Date.now()-warned<4000)return true;warned=Date.now();toast("You have unsaved changes. Tap again to discard them.");return false};
   sheet(`<h2>${p?"Edit plan":"New plan"}</h2>
     <label for="pt">What's the plan?</label><input id="pt" maxlength="120" value="${esc(t0)}" placeholder="Dinner tomorrow at 7pm" autocomplete="off" enterkeyhint="done" aria-describedby="pnl">
-    <div class="nl" id="pnl" aria-live="polite">${p?"":`<span class="mute">Tip: type a day or time, like “Saturday 7pm” or “every Friday”.</span>`}</div>
+    <div class="nl" id="pnl" aria-live="polite"></div>
     <span class="label">When</span>
     <div class="chips" id="pdq" role="group" aria-label="When"><button type="button" data-q="">No date</button><button type="button" data-q="0">Today</button><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="w">Weekend</button><button type="button" data-q="pick">Pick a date…</button></div>
     <div class="row nowrap" id="pdx" hidden style="margin-top:10px"><input type="date" id="pd" class="grow" aria-label="Date" value="${esc(o||p?.plan_date||pre.date||"")}"><input type="time" id="ptm" style="width:auto;flex:0 0 130px" aria-label="Time (optional)" value="${esc(p?.plan_time?.slice(0,5)||"")}"></div>
-    <div id="prw" hidden><span class="label">Repeat</span>
-      <div class="chips" id="prep" role="group" aria-label="Repeat"><button type="button" data-r="">Never</button>${Object.entries(REP).map(([k,v])=>`<button type="button" data-r="${k}">${v}</button>`).join("")}</div>
-      <div class="small mute" id="prept" style="margin-top:6px" aria-live="polite"></div></div>
-    <div class="note" id="pconf" role="status"></div>
+    <div id="prw" hidden class="reprow"><label for="prs">Repeat</label><select id="prs"><option value="">Never</option>${Object.entries(REP).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+      <div class="small mute" id="prept" style="margin-top:6px" aria-live="polite"></div>
+    <div class="pnote" id="pconf" role="status"></div>
     <div class="err" id="perr" role="alert"></div>
     <div id="pact"><div class="row" style="margin-top:16px"><button id="psave" class="grow">${p?"Save changes":"Add plan"}</button><button class="soft" id="px">Cancel</button></div>
     ${p?`<p class="center" style="margin:14px 0 0"><button class="link" id="pdel">Delete ${p.repeat?"…":"this plan"}</button></p>`:""}</div>
@@ -1153,8 +1152,8 @@ function planSheet(p,pre={}){
     const qd=k=>{const d=new Date();if(k==="w"){const w=d.getDay();d.setDate(d.getDate()+(w===0?0:6-w))}else d.setDate(d.getDate()+ +k);return ymd(d)};
     let picking=!!q("#pd").value,manual=false,manualR=false,nlOff=false,nl=null,rep0=p?.repeat||"",rep=rep0;const before={d:q("#pd").value,t:q("#ptm").value};
     const drawRep=()=>{const d=q("#pd").value;q("#prw").hidden=!d||S.noRepeat;
-      q("#prep").querySelectorAll("[data-r]").forEach(b=>{b.classList.toggle("on",b.dataset.r===rep);b.setAttribute("aria-pressed",b.dataset.r===rep)});
-      q("#prept").textContent=rep&&d?repText(rep,d)+(p?.repeat&&p.repeat_until&&rep===rep0?` until ${fmtMem(p.repeat_until)}`:""):""};
+      q("#prs").value=rep;
+      q("#prept").textContent=rep&&d&&!q("#prw").hidden?repText(rep,d)+(p?.repeat&&p.repeat_until&&rep===rep0?` until ${fmtMem(p.repeat_until)}`:""):""};
     const check=()=>{const d=q("#pd").value,tm=q("#ptm").value;let h=planConflict(d,tm,p?.id);
       if(!p&&d&&d<today()&&!rep)h=`That day has passed. <button type="button" class="link" id="asmem">Save it as a memory instead</button>`;
       q("#pconf").innerHTML=h;q("#asmem")&&(q("#asmem").onclick=()=>{const c=nl?.title||q("#pt").value.trim();close(true);setTimeout(()=>memorySheet(null,{caption:c,date:d}),350)});drawRep()};
@@ -1163,7 +1162,7 @@ function planSheet(p,pre={}){
     q("#pdq").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.q;manual=true;
       if(k==="pick"){picking=true;syncQ();q("#pd").focus();try{q("#pd").showPicker?.()}catch{};return}
       picking=false;q("#pd").value=k?qd(k):"";if(!k)q("#ptm").value="";syncQ()};
-    q("#prep").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;rep=b.dataset.r;manualR=true;check()};
+    q("#prs").onchange=()=>{rep=q("#prs").value;manualR=true;check()};
     q("#pd").oninput=()=>{manual=true;syncQ()};q("#ptm").oninput=()=>{manual=true;check()};
     q("#pt").oninput=()=>{if(nlOff)return;nl=parseWhen(q("#pt").value);
       if(nl&&!manual){q("#pd").value=nl.date||(nl.time?(before.d||(nl.time>new Date().toTimeString().slice(0,5)?today():addDays(today(),1))):before.d);if(nl.time)q("#ptm").value=nl.time;else q("#ptm").value=before.t}
@@ -1253,7 +1252,6 @@ function jarSheet(){
 /* ---------- 🧺 home list ---------- */
 function listView(){
   $("view").innerHTML=`<div class="stack">
-    <h2 style="margin:0">Home list</h2>
     <div class="seg" id="kinds"><button type="button" data-k="grocery">🛒 Groceries</button><button type="button" data-k="chore">🧹 Chores</button></div>
     <form class="card" id="lf" novalidate>
       <div class="row nowrap"><input id="lt" maxlength="120" autocomplete="off" enterkeyhint="done"><button type="submit" style="flex:none">Add</button></div>
