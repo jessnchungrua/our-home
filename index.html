@@ -17,8 +17,8 @@
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#efc48c,#1e1611);--bg2:light-dark(#f6d6a8,#4a3627);--ink:light-dark(#2b1c12,#f6e7d3);--mute:light-dark(#6e4f34,#c9ab8b);
-  --pop:light-dark(#c25e1a,#f0a04b);--pop-ink:light-dark(#fff,#2b1c12);--pop-sh:light-dark(#8a3f0e,#a8652a);--mint:light-dark(#3f8f6b,#7fd3ad);--line:light-dark(#2b1c1224,#f6e7d326);
-  --card:light-dark(#fff6e8,#33261c);--field:light-dark(#fff,#2a1f17);--heart:#e8556d;--speck:light-dark(#9a6a3a17,#f6e7d30d);--shadow:light-dark(#7a4a1a24,#0006)}
+  --pop:light-dark(#b04f16,#f0a04b);--pop-ink:light-dark(#fff,#2b1c12);--pop-sh:light-dark(#7a350a,#a8652a);--mint:light-dark(#3f8f6b,#7fd3ad);--line:light-dark(#2b1c1224,#f6e7d326);
+  --card:light-dark(#fff6e8,#33261c);--field:light-dark(#fff,#2a1f17);--heart:#e8556d;--heart-ink:light-dark(#c0304a,#ff8a9c);--speck:light-dark(#9a6a3a17,#f6e7d30d);--shadow:light-dark(#7a4a1a24,#0006)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -38,7 +38,7 @@ button:hover:not(:disabled){filter:brightness(1.05)}
 button.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
 button.ghost{background:none;color:var(--mute);box-shadow:none;padding:6px 8px;min-height:36px;font-weight:600}
 button.link{background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:4px;min-height:0;font-weight:600;box-shadow:none}
-button.small{min-height:36px;padding:6px 14px;font-size:14px}
+button.small{min-height:44px;padding:8px 16px;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 input,textarea,select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:14px;padding:11px 13px;width:100%;min-height:46px}
@@ -55,7 +55,7 @@ label,.label{font-weight:800;display:block;margin:12px 0 6px;font-size:15px}
 .mute{color:var(--mute)}.small{font-size:14px}.center{text-align:center}
 .err{color:light-dark(#b3261e,#ff9b8f);font-weight:700;font-size:14px;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:6px 14px;min-height:40px;font-weight:600;box-shadow:none}
+.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:6px 14px;min-height:44px;font-weight:600;box-shadow:none}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:999px;padding:4px;gap:4px;box-shadow:inset 0 0 0 2px var(--line)}
 .seg button{background:none;color:var(--ink);box-shadow:none;min-height:40px;font-weight:700}
@@ -69,6 +69,8 @@ nav.tabs button.on{color:var(--ink);background:var(--line)}
 /* the room */
 .room{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px var(--shadow),inset 0 0 0 2px var(--line);background:var(--bg2);aspect-ratio:4/3;user-select:none;-webkit-user-select:none}
 .room>svg{display:block;width:100%;height:100%}
+.room{width:min(100%,max(340px,calc((100dvh - 230px) * 4 / 3)));margin-inline:auto}
+.banner span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .room .rw{fill:light-dark(#f7dcb3,#4a3627)}.room .rs{fill:light-dark(#eccb9b,#43301f)}
 .room .rb{fill:light-dark(#c98a52,#2c1f16)}.room .rf{fill:light-dark(#d9a46b,#36271b)}.room .rfl{stroke:light-dark(#c48a50,#2b1e15)}
 .room .rg{fill:light-dark(#e8556d,#a8394d)}.room .rgs{fill:none;stroke:light-dark(#fff3e6,#e8a0ad);opacity:.7}
@@ -116,7 +118,7 @@ ul{list-style:none;margin:0;padding:0}
 .x{background:none;box-shadow:none;color:var(--mute);padding:0;font-size:22px;flex:none}
 .empty{color:var(--mute);padding:14px 4px;text-align:center}
 .date-badge{flex:none;width:52px;text-align:center;border-radius:14px;background:var(--field);border:2px solid var(--line);padding:4px 0;line-height:1.05}
-.date-badge small{display:block;font:800 11px Nunito,sans-serif;color:var(--heart);text-transform:uppercase}
+.date-badge small{display:block;font:800 11px Nunito,sans-serif;color:var(--heart-ink);text-transform:uppercase}
 .date-badge strong{display:block;font:600 22px Fredoka,sans-serif}
 .date-badge.nodate strong{font-size:18px}
 .plan .meta{font-size:13px;color:var(--mute)}
@@ -133,16 +135,16 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .memory .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .album{position:relative}
 .album.multi .pics>*{aspect-ratio:1}.album.multi .ph{height:100%;max-height:none;min-height:0}
-.album .step{display:none;position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:#000a;color:#fff;box-shadow:none;font-size:24px;line-height:1}
+.album .step{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#000a;color:#fff;box-shadow:none;font-size:24px;line-height:1}
 .album .step.prev{left:10px}.album .step.next{right:10px}.album .step:disabled{display:none!important}
 @media(hover:hover) and (pointer:fine){.album.multi .step{display:grid;place-items:center}}
-.otd{color:var(--heart);font-weight:800;font-size:14px;margin-bottom:4px}
+.otd{color:var(--heart-ink);font-weight:800;font-size:14px;margin-bottom:4px}
 .notes{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .note{background:var(--field);border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;border:1.5px solid var(--line)}
 .note b{display:block;font:800 12px Nunito,sans-serif;color:var(--mute);margin-bottom:1px;white-space:normal}
 .note.mine{border-radius:16px 4px 16px 16px;background:light-dark(#fdebd3,#3d2c20)}
 .note .ed{float:right;margin:-6px -8px 0 6px}
-.addnote{align-self:flex-start;background:none;color:var(--pop);box-shadow:none;border:1.5px dashed currentColor;min-height:40px;padding:6px 14px;font-size:14px}
+.addnote{align-self:flex-start;background:none;color:var(--pop);box-shadow:none;border:1.5px dashed currentColor;min-height:44px;padding:6px 14px;font-size:14px}
 .noteform textarea{min-height:72px;font-size:15px}
 .noteform .row{margin-top:8px}
 .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -230,7 +232,7 @@ li.new{animation:flash .7s ease-out}@keyframes flash{from{background:light-dark(
 .fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
 body.hasfab .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
-.pwwrap{position:relative}.pwwrap input{padding-right:76px}.pwwrap button{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+.pwwrap{position:relative}.pwwrap input{padding-right:76px}.pwwrap button{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-height:44px}
 .sheet:focus{outline:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -251,6 +253,8 @@ const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 let tt;function toast(t,undo){const el=$("toast");el.textContent=t;el.classList.toggle("act",!!undo);
   if(undo){const b=document.createElement("button");b.className="undo";b.textContent="Undo";b.onclick=()=>{el.classList.remove("on","act");undo()};el.append(b)}
   el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on","act"),undo?5000:3200)}
+// put text back into a box only if it is still on screen
+const setv=(id,v)=>{const el=$(id);if(el&&!el.value)el.value=v};
 const buzz=()=>{try{navigator.vibrate?.(8)}catch{}};
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -367,7 +371,7 @@ function authView(mode=LS.get("join")||!LS.get("known")?"new":"in"){
   $("pwT").onclick=()=>{const v=$("pw").type==="password";$("pw").type=v?"text":"password";$("pwT").textContent=v?"Hide":"Show";$("pwT").setAttribute("aria-pressed",v)};
   $("af").onsubmit=async e=>{
     e.preventDefault();const email=$("em").value.trim(),password=$("pw").value;$("aerr").textContent="";
-    if(!/^\S+@\S+\.\S+$/.test(email)){$("aerr").textContent="Enter your email.";$("em").focus();return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){$("aerr").textContent=email?"That email doesn't look right. Check for typos.":"Enter your email.";$("em").focus();return}
     if(password.length<6){$("aerr").textContent="Use a password with at least 6 characters.";$("pw").focus();return}
     const b=$("ago");b.disabled=true;b.textContent=mode==="new"?"Creating…":"Signing in…";
     try{
@@ -491,7 +495,11 @@ addEventListener("pagehide",()=>pending.forEach(f=>f()));
 let lastY=scrollY;
 addEventListener("scroll",()=>{const f=$("addM"),y=scrollY;if(f){if(y>lastY+6&&y>120)f.classList.add("away");else if(y<lastY-6||y<120)f.classList.remove("away")}lastY=y},{passive:true});
 // write helper: shows a friendly toast on failure
-async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toast(ok);return r?.data??true}catch(e){toast(friendly(e));return null}}
+async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toast(ok);return r?.data??true}catch(e){
+  if(/JWT|jwt|PGRST30/.test(String(e?.message||e?.code||e))){const {error}=await sb.auth.refreshSession();
+    if(error){await sb.auth.signOut({scope:"local"});toast("Your sign-in expired. Please sign in again.");return null}
+    toast("That didn't save. Please try again.");return null}
+  toast(friendly(e));return null}}
 
 /* ---------- shell ---------- */
 const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Plans"],["list","🧺","List"]];
@@ -505,8 +513,15 @@ function shell(){
   $("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)};
   drawOffline();go(S.tab,true);
 }
-function go(tab,first){
+// Android back: from any tab it goes Home first, then out of the app
+addEventListener("popstate",e=>{if(!S.ready||document.querySelector(".sheet-bg,.viewer-bg"))return;const t=e.state?.tab||"room";if(t!==S.tab)go(t,false,true)});
+function go(tab,first,fromPop){
   if(!TABS.some(t=>t[0]===tab))tab="room";
+  if(!fromPop){
+    if(first){if(tab!=="room")history.pushState({tab},"")}
+    else if(tab==="room"){if(history.state?.tab){history.back();return}}
+    else if(history.state?.tab)history.replaceState({tab},"");else history.pushState({tab},"");
+  }
   S.tab=tab;LS.set("tab",tab);document.body.classList.toggle("hasfab",tab==="memories");
   $("tabs").querySelectorAll("button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
   ({room:roomView,memories:memoriesView,plans:plansView,list:listView})[tab]();
@@ -529,7 +544,7 @@ function roomView(){
 function drawRoom(){
   $("hname").textContent=S.home?.name||"Our home";
   const otd=onThisDay(),mine=catOf(me());
-  $("otd").innerHTML=mine&&!mine.picked?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="pickB">🐈 <span>Pick your cat so it can move in next to ${esc(catOf(byJoin()[0])?.name||"Jess")}</span></button>`:otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span>On this day ${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)} year${+today().slice(0,4)-+otd[0].happened_on.slice(0,4)>1?"s":""} ago: ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
+  $("otd").innerHTML=mine&&!mine.picked?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="pickB">🐈 <span>Pick your cat so it can move in next to ${esc(catOf(byJoin()[0])?.name||"Jess")}</span></button>`:otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span><b>${yearsAgo(otd[0])} year${yearsAgo(otd[0])>1?"s":""} ago today:</b> ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
   $("otdB")&&($("otdB").onclick=()=>go("memories"));
   $("pickB")&&($("pickB").onclick=settings);
   const nxt=upcoming()[0],latest=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:-1).find(m=>pathsOf(m).some(p=>S.urls[p]));
@@ -688,7 +703,7 @@ function viewer(m,start=0){
   if(!m)return;const ps=pathsOf(m).filter(p=>S.urls[p]);if(!ps.length)return;
   const n=ps.length;start=Math.min(start,n-1);
   sheet(`<h2 class="vh"><span>${esc(m.caption||"Memory")}</span><small>${esc(fmtLong(m.happened_on))}</small></h2>
-    <div class="vtrack" id="vt">${ps.map((p,i)=>`<div class="vslide"><img src="${esc(S.urls[p])}" alt="${esc((m.caption||"Memory photo")+(n>1?` (photo ${i+1} of ${n})`:""))}" draggable="false"></div>`).join("")}</div>
+    <div class="vtrack" id="vt" tabindex="0" role="group" aria-label="Photos. Use the arrow keys to move between them.">${ps.map((p,i)=>`<div class="vslide"><img src="${esc(S.urls[p])}" alt="${esc((m.caption||"Memory photo")+(n>1?` (photo ${i+1} of ${n})`:""))}" draggable="false"></div>`).join("")}</div>
     ${n>1?`<div class="vbar"><button class="vbtn" id="vp" aria-label="Previous photo">‹</button><span id="vc" aria-live="polite"></span><button class="vbtn" id="vn" aria-label="Next photo">›</button></div>`:""}
     <button class="vbtn vx" id="vx" aria-label="Close">×</button>`,(bg,close)=>{
     const q=s=>bg.querySelector(s),vt=q("#vt");
@@ -751,10 +766,16 @@ function memorySheet(m){
     grid();
     q("#pg").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const k=b.dataset.rm,i=+k.slice(1);
       if(k[0]==="k")keep.splice(i,1);else{URL.revokeObjectURL(adds[i].u);adds.splice(i,1)}grid();q("#padd")?.focus()};
-    q("#pf").onchange=e=>{const fs=[...e.target.files||[]].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name));e.target.value="";
+    q("#pf").onchange=async e=>{const fs=[...e.target.files||[]].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name));e.target.value="";
       if(!fs.length){q("#merr").textContent="That file isn't a photo.";return}q("#merr").textContent="";
       const room=MAXP-keep.length-adds.length;if(fs.length>room)toast(room?`Up to ${MAXP} photos per memory, so only ${room} more ${room>1?"were":"was"} added`:`This memory already has ${MAXP} photos`);
-      const got=fs.slice(0,room).map(f=>({f,u:URL.createObjectURL(f)}));adds.push(...got);grid();
+      const got=[];
+      for(const f of fs.slice(0,room)){const u=URL.createObjectURL(f);
+        // check the browser can actually open it, so a broken file never gets saved
+        const okImg=await new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth>0);im.onerror=()=>r(false);im.src=u});
+        if(okImg)got.push({f,u});else URL.revokeObjectURL(u)}
+      if(got.length<Math.min(fs.length,room))q("#merr").textContent=got.length?"One photo couldn't be opened, so it was skipped.":"That photo couldn't be opened. Try a different one.";
+      adds.push(...got);grid();
       Promise.all(got.map(async a=>a.d=await photoDate(a.f))).then(()=>{
         if(touched||!bg.isConnected)return;
         const ds=adds.map(a=>a.d).filter(Boolean).sort();
@@ -823,8 +844,7 @@ async function shrink(f){
     c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
     const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.84));if(b)return b;
   }catch{}
-  if(f.type==="image/jpeg"&&f.size<5e6)return f;
-  throw new Error("This photo can't be read here. Try a screenshot of it or a different photo.");
+  throw new Error("One of the photos can't be opened. Remove it and try a different one.");
 }
 
 /* ---------- 📅 plans & dates ---------- */
@@ -856,10 +876,10 @@ function plansView(){
     const row={home_id:S.home.id,title:t,plan_date:$("pd").value||null,plan_time:$("pd").value&&$("ptm").value||null};
     $("pt").value="";$("pd").value="";$("ptm").value="";syncQ();buzz();
     const tmp={...row,id:"tmp-"+uuid(),done:false,created_at:new Date().toISOString(),created_by:S.user.id,isNew:1};S.plans.push(tmp);drawPlans();
-    const ok=await act(sb.from("plans").insert(row),"Plan added");S.plans=S.plans.filter(p=>p!==tmp);if(!ok){$("pt").value=t;$("pd").value=row.plan_date||"";$("ptm").value=row.plan_time||"";syncQ()}refresh("plans")};
+    const ok=await act(sb.from("plans").insert(row),"Plan added");S.plans=S.plans.filter(p=>p!==tmp);if(!ok&&$("pt")){setv("pt",t);setv("pd",row.plan_date||"");setv("ptm",row.plan_time||"");syncQ()}refresh("plans")};
   $("if").onsubmit=async e=>{e.preventDefault();const t=$("it").value.trim();if(!t){$("it").focus();return}$("it").value="";buzz();
     const tmp={home_id:S.home.id,idea:t,id:"tmp-"+uuid(),created_at:new Date().toISOString(),created_by:S.user.id};S.ideas.push(tmp);drawPlans();
-    const ok=await act(sb.from("date_ideas").insert({home_id:S.home.id,idea:t}),"Into the jar 💌");S.ideas=S.ideas.filter(i=>i!==tmp);if(!ok)$("it").value=t;refresh("date_ideas")};
+    const ok=await act(sb.from("date_ideas").insert({home_id:S.home.id,idea:t}),"Into the jar 💌");S.ideas=S.ideas.filter(i=>i!==tmp);if(!ok)setv("it",t);refresh("date_ideas")};
   $("shake").onclick=shake;
   drawPlans();
 }
@@ -927,7 +947,7 @@ function listView(){
   $("lf").onsubmit=async e=>{e.preventDefault();const t=$("lt").value.trim();if(!t){$("lt").focus();return}$("lt").value="";$("lt").focus();
     const row={home_id:S.home.id,kind:S.listKind,text:t,assignee:S.listKind==="chore"?assignee:null};
     const tmp={...row,id:"tmp-"+uuid(),done:false,created_at:new Date().toISOString(),created_by:S.user.id,isNew:1};S.items.push(tmp);buzz();drawList();
-    const ok=await act(sb.from("items").insert(row));S.items=S.items.filter(i=>i!==tmp);if(!ok){$("lt").value=t}refresh("items")};
+    const ok=await act(sb.from("items").insert(row));S.items=S.items.filter(i=>i!==tmp);if(!ok)setv("lt",t);refresh("items")};
   setKind(S.listKind);
 }
 function drawList(){
