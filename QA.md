@@ -37,6 +37,9 @@
 - Phone landscape: the room stays on screen, and long "years ago" captions are clamped to 2 lines.
 - Copy: "That email doesn't look right" for a mistyped email; the same "years ago today" wording on Home and Memories.
 
+## Calendar update (same day)
+Plans became a shared **Calendar** (plans and memories on one month view), connected to Memories and the date jar. 24 extra checks pass, covering adding, editing, ticking, "Save as memory", jumping between a memory and its day, the jar's "Plan it", month navigation, back button, Undo, and partner sync. The accessibility scan stays at 0 violations, including the plan sheet and jar.
+
 ## Not applicable
 Push notifications, native permissions (location, contacts), app store links, and analytics: the app has none of these. Photos use the phone's own picker, which needs no permission. No data is sent anywhere except your own Supabase project.
 
@@ -49,7 +52,7 @@ A 10-minute uncoached check, each on your own phone. Don't help each other.
 4. Add a memory from your camera roll with 2 or more photos. Is the date right?
 5. Each write a note on it, and check that you see each other's.
 6. Turn on Airplane mode, open the app, then turn it off again.
-7. Shake the date jar and turn the idea into a plan for the weekend.
+7. Open the date jar from Calendar, shake it, tap **Plan it** and add it for the weekend. Tick it done and save it as a memory.
 
 **Pass if:** both of you finish all 7 without asking for help, and nothing shows the other person's data wrongly. Any privacy or data-loss problem blocks launch.
 

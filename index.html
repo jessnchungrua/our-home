@@ -132,7 +132,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .memory .cap{font:500 18px/1.3 Fredoka,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
 .memory .cap.long{font:600 16px/1.5 Nunito,sans-serif}
 .memory .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:4px -6px -6px 0}
-.memory .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.memory .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:12px 4px;margin:-12px -4px}
 .album{position:relative}
 .album.multi .pics>*{aspect-ratio:1}.album.multi .ph{height:100%;max-height:none;min-height:0}
 .album .step{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#000a;color:#fff;box-shadow:none;font-size:24px;line-height:1}
@@ -234,6 +234,43 @@ body.hasfab .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .pwwrap{position:relative}.pwwrap input{padding-right:76px}.pwwrap button{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-height:44px}
 .sheet:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cal{padding:12px 12px 14px}
+.calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.calnav h3{margin:0;font-size:19px}
+.calnav .iconbtn{font-size:24px;line-height:1}
+.dow,.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dow{font-size:12px;font-weight:800;color:var(--mute);margin-bottom:2px}
+.grid7 .d{aspect-ratio:1;min-height:44px;width:100%;padding:0;border-radius:14px;background:none;box-shadow:none;color:var(--ink);font:700 15px Nunito,sans-serif;flex-direction:column;gap:3px}
+.grid7 .d:active{transform:scale(.94)}
+.grid7 .d.past{color:var(--mute)}
+.grid7 .d.today{box-shadow:inset 0 0 0 2px var(--pop);color:var(--pop)}
+.grid7 .d.sel{background:var(--ink);color:var(--bg);box-shadow:none}
+.marks{display:flex;gap:3px;height:6px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.dot.plan{background:var(--pop)}.d.sel .dot.plan{background:#f0a04b}.dot.mem{background:var(--heart)}.dot.faded{opacity:.45}
+.legend{display:flex;gap:16px;justify-content:center;margin-top:8px}.legend .dot{margin-right:6px}
+.daybtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rowbtn{background:none;box-shadow:none;color:var(--ink);border-radius:12px;padding:4px 0;min-height:44px;justify-content:flex-start;text-align:left;font-weight:600;font-size:16px}
+.rowbtn:active{transform:none}
+.items .rowbtn.txt{flex-direction:column;align-items:flex-start;gap:0}
+.items li.done .rowbtn.txt>span:first-child{text-decoration:line-through;color:var(--mute)}
+.memrow .rowbtn{width:100%;gap:12px}
+.memrow img,.memrow .ph0{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg2);display:grid;place-items:center}
+.mtag{display:block;font-size:12px;font-weight:800;color:var(--heart-ink)}
+.grp{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 0}
+.grp:empty{display:none}
+.jarcard{width:100%;justify-content:flex-start;gap:14px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px var(--shadow);border-radius:22px;padding:12px 16px;text-align:left;min-height:72px}
+.jarcard svg{width:40px;flex:none}.jarcard b{display:block;font:600 18px Fredoka,sans-serif}.jarcard small{color:var(--mute);font-weight:600;font-size:14px}
+.chev{margin-left:auto;font-size:26px;color:var(--mute);line-height:1}
+.upnext{background:var(--card);border-radius:20px;box-shadow:0 8px 22px var(--shadow);overflow:hidden}
+.upnext button{width:100%;display:flex;align-items:center;gap:12px;justify-content:flex-start;background:none;box-shadow:none;color:var(--ink);border-radius:0;padding:12px 16px;text-align:left;font-weight:700;min-height:60px}
+.upnext button+button{border-top:1px solid var(--line)}
+.upnext button:active{transform:none;background:var(--line)}
+.upnext .ic{font-size:22px}.upnext .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upnext small{display:block;font-size:13px;font-weight:600}.upnext b{display:block;font-size:12px;color:var(--mute);font-weight:800}
+.datelink{background:none;box-shadow:none;color:inherit;padding:12px 4px;margin:-12px -4px;min-height:0;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-radius:4px}
+.datelink:active{transform:none}
+article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box-shadow:0 0 0 4px var(--pop),0 8px 22px var(--shadow)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -250,8 +287,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem("oh-"+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("oh-"+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("oh-"+k)}catch{}}};
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-let tt;function toast(t,undo){const el=$("toast");el.textContent=t;el.classList.toggle("act",!!undo);
-  if(undo){const b=document.createElement("button");b.className="undo";b.textContent="Undo";b.onclick=()=>{el.classList.remove("on","act");undo()};el.append(b)}
+let tt;function toast(t,undo,label="Undo"){const el=$("toast");el.textContent=t;el.classList.toggle("act",!!undo);
+  if(undo){const b=document.createElement("button");b.className="undo";b.textContent=label;b.onclick=()=>{el.classList.remove("on","act");undo()};el.append(b)}
   el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on","act"),undo?5000:3200)}
 // put text back into a box only if it is still on screen
 const setv=(id,v)=>{const el=$(id);if(el&&!el.value)el.value=v};
@@ -493,7 +530,8 @@ function removeLater(msg,t,ids,commit,after){
 addEventListener("pagehide",()=>pending.forEach(f=>f()));
 // the add button steps aside while you scroll down to read, and comes back when you scroll up
 let lastY=scrollY;
-addEventListener("scroll",()=>{const f=$("addM"),y=scrollY;if(f){if(y>lastY+6&&y>120)f.classList.add("away");else if(y<lastY-6||y<120)f.classList.remove("away")}lastY=y},{passive:true});
+addEventListener("scroll",()=>{const f=document.querySelector(".fab"),y=scrollY,atEnd=innerHeight+y>=document.documentElement.scrollHeight-80;
+  if(f){if(y>lastY+6&&y>120&&!atEnd)f.classList.add("away");else if(y<lastY-6||y<120||atEnd)f.classList.remove("away")}lastY=y},{passive:true});
 // write helper: shows a friendly toast on failure
 async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toast(ok);return r?.data??true}catch(e){
   if(/JWT|jwt|PGRST30/.test(String(e?.message||e?.code||e))){const {error}=await sb.auth.refreshSession();
@@ -502,7 +540,7 @@ async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toa
   toast(friendly(e));return null}}
 
 /* ---------- shell ---------- */
-const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Plans"],["list","🧺","List"]];
+const TABS=[["room","🏡","Home"],["memories","🖼️","Memories"],["plans","📅","Calendar"],["list","🧺","List"]];
 function shell(){
   $("app").innerHTML=`<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z" fill="#151012"/><circle cx="23" cy="36" r="6" fill="#e3962f"/><circle cx="41" cy="36" r="6" fill="#e3962f"/><circle cx="23" cy="36" r="3.5" fill="#120d0b"/><circle cx="41" cy="36" r="3.5" fill="#120d0b"/></svg><h1 id="hname"></h1></div><button class="iconbtn" id="gear" aria-label="Settings">⚙️</button></header>
     <div class="offline" id="off" hidden>You're offline. Changes won't save until you're back.</div>
@@ -522,15 +560,18 @@ function go(tab,first,fromPop){
     else if(tab==="room"){if(history.state?.tab){history.back();return}}
     else if(history.state?.tab)history.replaceState({tab},"");else history.pushState({tab},"");
   }
-  S.tab=tab;LS.set("tab",tab);document.body.classList.toggle("hasfab",tab==="memories");
+  S.tab=tab;LS.set("tab",tab);document.body.classList.toggle("hasfab",tab==="memories"||tab==="plans");
   $("tabs").querySelectorAll("button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-current",on?"page":"false")});
   ({room:roomView,memories:memoriesView,plans:plansView,list:listView})[tab]();
   if(!first)scrollTo({top:0,behavior:"instant"});
+  // arriving from the calendar: show the memory you tapped
+  if(tab==="memories"&&S.focusMem){const a=document.querySelector(`article[data-id="${S.focusMem}"]`);S.focusMem=null;if(a){a.scrollIntoView({block:"center"});a.classList.add("flash")}}
 }
 function draw(){
   if(!S.ready||!$("view"))return;
   $("hname").textContent=S.home?.name||"Our home";
-  ({room:drawRoom,memories:drawMemories,plans:drawPlans,list:drawList})[S.tab]?.();
+  ({room:drawRoom,memories:drawMemories,plans:drawCal,list:drawList})[S.tab]?.();
+  S.jarDraw?.();
 }
 
 /* ---------- 🏡 room ---------- */
@@ -538,7 +579,7 @@ const upcoming=()=>S.plans.filter(p=>!p.done&&(!p.plan_date||daysTo(p.plan_date)
 const byPlan=(a,b)=>(a.plan_date||"9999")<(b.plan_date||"9999")?-1:(a.plan_date||"9999")>(b.plan_date||"9999")?1:(a.plan_time||"99")<(b.plan_time||"99")?-1:(a.plan_time||"99")>(b.plan_time||"99")?1:a.created_at<b.created_at?-1:1;
 const onThisDay=()=>{const t=today().slice(5),y=+today().slice(0,4);return S.memories.filter(m=>m.happened_on.slice(5)===t&&+m.happened_on.slice(0,4)<y)};
 function roomView(){
-  $("view").innerHTML=`<div class="stack"><div id="otd"></div><div class="room" id="room"></div><div class="tiles" id="tiles"></div><p class="center mute small" style="margin:0">Tap the frame, calendar or fridge. The cats like head pats.</p></div>`;
+  $("view").innerHTML=`<div class="stack"><div id="otd"></div><div class="room" id="room"></div><div class="upnext" id="tiles"></div></div>`;
   drawRoom();
 }
 function drawRoom(){
@@ -551,9 +592,8 @@ function drawRoom(){
   const groceries=S.items.filter(i=>i.kind==="grocery"&&!i.done).length,chores=S.items.filter(i=>i.kind==="chore"&&!i.done).length;
   $("room").innerHTML=roomSVG({nxt,photo:latest?S.urls[pathsOf(latest).find(p=>S.urls[p])]:null,notes:groceries+chores});
   $("tiles").innerHTML=`
-    <button class="tile" data-go="plans"><b>📅 Next plan</b><span>${nxt?`${esc(nxt.title)}<br><small class="mute">${nxt.plan_date?esc(rel(nxt.plan_date))+(nxt.plan_time?" · "+esc(fmtTime(nxt.plan_time)):""):"No date yet"}</small>`:"Nothing planned yet"}</span></button>
-    <button class="tile" data-go="list"><b>🧺 Home list</b><span>${groceries?`${groceries} to buy`:"Nothing to buy"}<br><small class="mute">${chores?`${chores} chore${chores>1?"s":""} to do`:"No chores 🎉"}</small></span></button>
-    <button class="tile" data-go="memories"><b>🖼️ Memories</b><span>${S.memories.length?`${S.memories.length} saved`:"Add your first"}<br><small class="mute">${S.memories.length?"Tap to look back":"A photo and a line"}</small></span></button>`;
+    <button data-go="plans"><span class="ic" aria-hidden="true">📅</span><span class="grow"><b>Up next</b>${nxt?`<span class="one">${esc(nxt.title)}</span><small class="mute">${nxt.plan_date?esc(rel(nxt.plan_date))+(nxt.plan_time?" · "+esc(fmtTime(nxt.plan_time)):""):"Someday"}</small>`:"Nothing planned yet"}</span><span class="chev" aria-hidden="true">›</span></button>
+    <button data-go="list"><span class="ic" aria-hidden="true">🧺</span><span class="grow"><b>Home list</b>${groceries||chores?[groceries?`${groceries} to buy`:"",chores?`${chores} chore${chores>1?"s":""}`:""].filter(Boolean).join(" · "):"All done 🎉"}</span><span class="chev" aria-hidden="true">›</span></button>`;
   $("tiles").onclick=e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)};
   const room=$("room");
   room.onclick=e=>{const h=e.target.closest("[data-go]");if(h){go(h.dataset.go);return}
@@ -589,7 +629,7 @@ function roomSVG({nxt,photo,notes}){
     <path class="cur" d="M-20 -16h44c-5 46-3 110 8 176h-52z"/><path class="cur2" d="M140 -16h-44c5 46 3 110-8 176h52z"/>
     <rect class="fr" x="-28" y="-22" width="176" height="9" rx="4"/>
   </g>
-  <g class="hot" data-go="plans" tabindex="0" role="button" aria-label="Plans and dates">
+  <g class="hot" data-go="plans" tabindex="0" role="button" aria-label="Calendar">
     <rect class="ring" x="198" y="96" width="140" height="170" rx="14"/>
     <rect class="fr" x="228" y="104" width="4" height="12" rx="2"/><rect class="fr" x="304" y="104" width="4" height="12" rx="2"/>
     <rect class="cal" x="208" y="110" width="120" height="140" rx="10" stroke="#00000018" stroke-width="2"/>
@@ -597,7 +637,7 @@ function roomSVG({nxt,photo,notes}){
     <text class="calt" x="268" y="137" text-anchor="middle" font-size="20" fill="#fff" style="fill:#fff">${esc(mon)}</text>
     <text class="calt" x="268" y="212" text-anchor="middle" font-size="58">${day}</text>
     ${nxt?`<circle cx="312" cy="234" r="8" fill="#e8556d"/>`:""}
-    ${tag(268,272,96,"Plans")}
+    ${tag(268,272,108,"Calendar")}
   </g>
   <g class="hot" data-go="memories" tabindex="0" role="button" aria-label="Memories">
     <rect class="ring" x="352" y="96" width="176" height="148" rx="14"/>
@@ -666,9 +706,9 @@ function drawMemories(){
         :(mine?"":`<button class="addnote" data-note="${m.id}">✍️ Add your note</button>`));
     const cap=m.caption?`<div class="cap ${m.caption.length>90?"long":""}">${esc(m.caption)}</div>`:"";
     const ago=yearsAgo(m);
-    h+=`<article class="memory">${pics}
+    h+=`<article class="memory" data-id="${m.id}">${pics}
       <div class="body">${otd.has(m.id)?`<div class="otd">🕰️ ${ago} year${ago>1?"s":""} ago today</div>`:""}${cap}
-      <div class="meta"><span>${esc(fmtMem(m.happened_on))} · added by ${esc(nameOf(m.created_by))}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory${m.caption?": "+esc(m.caption.slice(0,40)):""}">Edit</button></div>
+      <div class="meta"><span><button class="datelink" data-cal="${m.happened_on}" aria-label="See ${esc(fmtMem(m.happened_on))} on the calendar">${esc(fmtMem(m.happened_on))}</button> · added by ${esc(nameOf(m.created_by))}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory${m.caption?": "+esc(m.caption.slice(0,40)):""}">Edit</button></div>
       <div class="notes">${notes}</div></div></article>`;
   }
   el.innerHTML=h;
@@ -682,6 +722,7 @@ function drawMemories(){
     $("nsave").onclick=saveNote;$("ncancel").onclick=()=>{const mid=S.noteEdit.mid;S.noteEdit=null;drawMemories();el.querySelector(`[data-note="${mid}"]`)?.focus({preventScroll:true})};
     $("ndel")&&($("ndel").onclick=()=>{S.noteEdit.text="";saveNote()})}
   el.onclick=e=>{const b=e.target.closest("[data-edit]");if(b)return memorySheet(S.memories.find(m=>m.id===b.dataset.edit));
+    const c=e.target.closest("[data-cal]");if(c){openDay(c.dataset.cal);return go("plans")}
     const st=e.target.closest("[data-step]");if(st){const pc=st.closest(".album").querySelector(".pics");pc.scrollBy({left:+st.dataset.step*pc.clientWidth,behavior:reduce()?"auto":"smooth"});return}
     const nt=e.target.closest("[data-note]");if(nt){const mid=nt.dataset.note;S.noteEdit={mid,text:S.notes.find(x=>x.memory_id===mid&&x.user_id===S.user.id)?.body||"",focus:true};drawMemories();return}
     const v=e.target.closest("[data-view]");if(v)viewer(S.memories.find(m=>m.id===v.dataset.view),+v.dataset.i)};
@@ -742,17 +783,18 @@ function sheet(html,onOpen,kind="sheet",guard=null){
   bg.querySelector("."+kind).focus({preventScroll:true});
   onOpen(bg,close);return close;
 }
-function memorySheet(m){
+function memorySheet(m,pre={}){
   let keep=[...pathsOf(m)];const adds=[];
-  let touched=!!m; // a new memory takes its date from the photos until you change it yourself
+  const cap0=m?.caption??pre.caption??"",date0=m?.happened_on||pre.date||today();
+  let touched=!!m||!!pre.date; // a new memory takes its date from the photos until you change it yourself
   let saving=false,warned=0;
   // a stray tap outside or the back button must not throw away a half-made memory
-  const dirty=()=>saving||adds.length>0||keep.length!==pathsOf(m).length||(document.getElementById("mc")?.value.trim()||"")!==(m?.caption||"")||(document.getElementById("md")?.value||"")!==(m?.happened_on||today())&&touched;
+  const dirty=()=>saving||adds.length>0||keep.length!==pathsOf(m).length||(document.getElementById("mc")?.value.trim()||"")!==cap0||(document.getElementById("md")?.value||"")!==date0;
   const guard=()=>{if(!dirty())return true;if(saving){toast("Still saving, one moment…");return false}if(Date.now()-warned<4000)return true;warned=Date.now();toast("You have unsaved changes. Tap again to discard them.");return false};
   sheet(`<h2>${m?"Edit memory":"New memory"}</h2>
     <div class="pgrid" id="pg"></div><input type="file" id="pf" accept="image/*" multiple hidden>
-    <label for="mc">What happened?</label><textarea id="mc" maxlength="300" placeholder="First ramen date 🍜">${esc(m?.caption||"")}</textarea>
-    <label for="md">When</label><input type="date" id="md" value="${esc(m?.happened_on||today())}" max="${today()}" aria-describedby="mdh"><div class="small mute" id="mdh" style="margin-top:6px"></div>
+    <label for="mc">What happened?</label><textarea id="mc" maxlength="300" placeholder="First ramen date 🍜">${esc(cap0)}</textarea>
+    <label for="md">When</label><input type="date" id="md" value="${esc(date0)}" max="${today()}" aria-describedby="mdh"><div class="small mute" id="mdh" style="margin-top:6px"></div>
     <div class="err" id="merr" role="alert"></div>
     <div class="row" style="margin-top:16px"><button id="msave" class="grow">${m?"Save changes":"Add memory"}</button><button class="soft" id="mx">Cancel</button></div>
     ${m?`<p class="center" style="margin:14px 0 0"><button class="link" id="mdel">Delete this memory</button></p>`:""}`,(bg,close)=>{
@@ -803,7 +845,7 @@ function memorySheet(m){
       }catch(e){saving=false;if(uploaded.length)sb.storage.from("memories").remove(uploaded);q("#merr").textContent=friendly(e);b.disabled=false;q("#mx").disabled=false;b.textContent=m?"Save changes":"Add memory"}
     };
     q("#mdel")&&(q("#mdel").onclick=()=>{close(true);const ps=pathsOf(m);removeLater("Memory deleted","memories",[m.id],()=>sb.from("memories").delete().eq("id",m.id),()=>{if(ps.length)sb.storage.from("memories").remove(ps)})});
-    if(!m)setTimeout(()=>q("#mc").focus({preventScroll:true}),50);
+    if(!m&&!pre.caption)setTimeout(()=>q("#mc").focus({preventScroll:true}),50);
   },"sheet",guard);
 }
 // the day a photo was taken: from the camera's EXIF data, else the file's own date
@@ -847,82 +889,147 @@ async function shrink(f){
   throw new Error("One of the photos can't be opened. Remove it and try a different one.");
 }
 
-/* ---------- 📅 plans & dates ---------- */
+/* ---------- 📅 calendar: plans and memories on one calendar ---------- */
+const plansOn=d=>S.plans.filter(p=>p.plan_date===d).sort(byPlan);
+const memsOn=d=>S.memories.filter(m=>m.happened_on===d).sort((a,b)=>a.created_at<b.created_at?-1:1);
+const DOW=Array.from({length:7},(_,i)=>new Date(2023,0,1+i).toLocaleDateString([],{weekday:"narrow"}));
+const dayTitle=d=>d===today()?`Today · ${fmtMem(d)}`:daysTo(d)===1?`Tomorrow · ${fmtMem(d)}`:daysTo(d)===-1?`Yesterday · ${fmtMem(d)}`:parseD(d).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:d.slice(0,4)===today().slice(0,4)?undefined:"numeric"});
+function openDay(d){S.calDay=d;S.calMonth=d.slice(0,7)}
 function plansView(){
-  $("view").innerHTML=`<div class="stack">
-    <h2 style="margin:0">Plans & dates</h2>
-    <form class="card" id="pf2" novalidate>
-      <label for="pt">New plan</label>
-      <div class="row nowrap"><input id="pt" maxlength="120" placeholder="Beach day 🏖️" autocomplete="off" enterkeyhint="done"><button type="submit" style="flex:none">Add</button></div>
-      <div class="chips" id="pdq" role="group" aria-label="When" style="margin-top:10px"><button type="button" data-q="">No date</button><button type="button" data-q="0">Today</button><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="w">Weekend</button><button type="button" data-q="pick">Pick a date…</button></div>
-      <div class="row nowrap" id="pdx" hidden style="margin-top:10px"><input type="date" id="pd" class="grow" aria-label="Date"><input type="time" id="ptm" style="width:auto;flex:0 0 130px" aria-label="Time (optional)"></div>
-    </form>
-    <div><h3>Coming up</h3><ul class="items" id="plist"></ul><div id="pdone"></div></div>
-    <div class="card"><h3>💌 Date jar</h3>
-      <div class="jar" id="jar"><div id="jarSvg"></div><div class="grow"><p class="mute small" style="margin:0 0 8px">Drop in date ideas any time. Can't decide? Shake the jar.</p><button id="shake" class="small">Shake the jar</button></div></div>
-      <div id="slip"></div>
-      <form class="row nowrap" id="if" style="margin-top:12px" novalidate><input id="it" maxlength="120" placeholder="Picnic at sunset" autocomplete="off" enterkeyhint="done"><button type="submit" class="soft small" style="min-height:46px">Add</button></form>
-      <details style="margin-top:8px"><summary id="isum"></summary><ul class="items" id="ilist"></ul></details>
-    </div></div>`;
-  const qd=q=>{const d=new Date();if(q==="w"){const w=d.getDay();d.setDate(d.getDate()+(w===0?0:6-w))}else d.setDate(d.getDate()+ +q);return ymd(d)};
-  const syncQ=()=>{const v=$("pd").value;let on=v?"pick":"";for(const q of ["0","1","w"])if(v&&v===qd(q)){on=q;break}
-    $("pdq").querySelectorAll("[data-q]").forEach(b=>{b.classList.toggle("on",b.dataset.q===on);b.setAttribute("aria-pressed",b.dataset.q===on)});$("pdx").hidden=!v&&on!=="pick"};
-  S.syncQ=syncQ;
-  $("pdq").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const q=b.dataset.q;
-    if(q==="pick"){$("pdx").hidden=false;$("pdq").querySelectorAll("[data-q]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});$("pd").focus();try{$("pd").showPicker?.()}catch{};return}
-    $("pd").value=q?qd(q):"";if(!q)$("ptm").value="";syncQ()};
-  $("pd").oninput=syncQ;syncQ();
-  $("pf2").onsubmit=async e=>{e.preventDefault();const t=$("pt").value.trim();if(!t){$("pt").focus();return}
-    const row={home_id:S.home.id,title:t,plan_date:$("pd").value||null,plan_time:$("pd").value&&$("ptm").value||null};
-    $("pt").value="";$("pd").value="";$("ptm").value="";syncQ();buzz();
-    const tmp={...row,id:"tmp-"+uuid(),done:false,created_at:new Date().toISOString(),created_by:S.user.id,isNew:1};S.plans.push(tmp);drawPlans();
-    const ok=await act(sb.from("plans").insert(row),"Plan added");S.plans=S.plans.filter(p=>p!==tmp);if(!ok&&$("pt")){setv("pt",t);setv("pd",row.plan_date||"");setv("ptm",row.plan_time||"");syncQ()}refresh("plans")};
-  $("if").onsubmit=async e=>{e.preventDefault();const t=$("it").value.trim();if(!t){$("it").focus();return}$("it").value="";buzz();
-    const tmp={home_id:S.home.id,idea:t,id:"tmp-"+uuid(),created_at:new Date().toISOString(),created_by:S.user.id};S.ideas.push(tmp);drawPlans();
-    const ok=await act(sb.from("date_ideas").insert({home_id:S.home.id,idea:t}),"Into the jar 💌");S.ideas=S.ideas.filter(i=>i!==tmp);if(!ok)setv("it",t);refresh("date_ideas")};
-  $("shake").onclick=shake;
-  drawPlans();
+  if(!S.calDay)openDay(today());
+  $("view").innerHTML=`<div class="stack" id="calw">
+    <div class="listhead"><h2 style="margin:0">Calendar</h2><button class="soft small" id="ctoday" hidden>Today</button></div>
+    <div class="card cal">
+      <div class="calnav"><button class="iconbtn" id="cprev" aria-label="Previous month">‹</button><h3 id="cmon" aria-live="polite"></h3><button class="iconbtn" id="cnext" aria-label="Next month">›</button></div>
+      <div class="dow" aria-hidden="true">${DOW.map(d=>`<span>${esc(d)}</span>`).join("")}</div>
+      <div class="grid7" id="cgrid"></div>
+      <div class="legend small mute" aria-hidden="true"><span><i class="dot plan"></i>Plan</span><span><i class="dot mem"></i>Memory</span></div>
+    </div>
+    <section id="cday"></section>
+    <section id="cup"></section>
+    <button class="jarcard" id="jarB"></button>
+  </div><button class="fab" id="addP">＋ Plan</button>`;
+  const month=k=>{const [y,m]=S.calMonth.split("-").map(Number),d=new Date(y,m-1+k,1);S.calMonth=ymd(d).slice(0,7);drawCal()};
+  $("cprev").onclick=()=>month(-1);$("cnext").onclick=()=>month(1);
+  $("ctoday").onclick=()=>{openDay(today());drawCal()};
+  $("addP").onclick=()=>planSheet(null,{date:S.calDay>=today()?S.calDay:""});
+  $("jarB").onclick=jarSheet;
+  // swipe the month sideways
+  let x0=null;const g=$("cgrid");
+  g.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  g.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)month(dx<0?1:-1)},{passive:true});
+  $("calw").onclick=calClick;
+  drawCal();
 }
-function drawPlans(){
-  const el=$("plist");if(!el)return;
-  const up=S.plans.filter(p=>!p.done).sort(byPlan),done=S.plans.filter(p=>p.done).sort((a,b)=>byPlan(b,a));
-  const row=p=>{const past=p.plan_date&&daysTo(p.plan_date)<0&&!p.done,d=p.plan_date?parseD(p.plan_date):null;
-    return `<li class="plan ${p.done?"done":""} ${past?"past":""} ${p.isNew?"new":""}"><button class="tick ${p.done?"on":""}" data-done="${p.id}" aria-label="${p.done?"Mark not done":"Mark done"}: ${esc(p.title)}"><i>${p.done?"✓":""}</i></button>
-    <div class="date-badge ${d?"":"nodate"}">${d?`<small>${esc(d.toLocaleDateString([],{month:"short"}))}</small><strong>${d.getDate()}</strong>`:`<small>&nbsp;</small><strong>?</strong>`}</div>
-    <div class="txt"><div>${esc(p.title)}</div><div class="meta">${d?esc(rel(p.plan_date))+(p.plan_time?" · "+esc(fmtTime(p.plan_time)):"")+(past?" · missed?":""):"No date yet"}</div></div>
-    <button class="x" data-del="${p.id}" aria-label="Delete ${esc(p.title)}">×</button></li>`};
-  el.innerHTML=up.length?up.map(row).join(""):`<li class="empty">Nothing planned yet. Add something to look forward to, or shake the date jar.</li>`;
-  $("pdone").innerHTML=done.length?`<details><summary>Done (${done.length})</summary><ul class="items">${done.map(row).join("")}</ul></details>`:"";
-  const handler=async e=>{
-    const t=e.target.closest("[data-done]"),x=e.target.closest("[data-del]");
-    if(t){const p=S.plans.find(p=>p.id===t.dataset.done);if(!p||String(p.id).startsWith("tmp-"))return;p.done=!p.done;buzz();drawPlans();if(!await act(sb.from("plans").update({done:p.done}).eq("id",p.id),p.done?"Done 🎉":null)){p.done=!p.done;drawPlans()}}
-    if(x){const id=x.dataset.del;if(id.startsWith("tmp-"))return;removeLater("Plan deleted","plans",[id],()=>sb.from("plans").delete().eq("id",id))}};
-  el.onclick=handler;$("pdone").onclick=handler;
-  // jar
-  const n=S.ideas.length;
-  $("jarSvg").innerHTML=jarSVG(n);
-  $("shake").disabled=!n;
-  $("isum").textContent=n?`Ideas in the jar (${n})`:"The jar is empty";
-  $("ilist").innerHTML=S.ideas.slice().sort((a,b)=>a.created_at<b.created_at?1:-1).map(i=>`<li><div class="txt">${esc(i.idea)}<div class="meta small mute">added by ${esc(nameOf(i.created_by))}</div></div><button class="x" data-idel="${i.id}" aria-label="Remove idea">×</button></li>`).join("");
-  $("ilist").onclick=e=>{const x=e.target.closest("[data-idel]");if(!x)return;const id=x.dataset.idel;if(id.startsWith("tmp-"))return;removeLater("Idea removed","date_ideas",[id],()=>sb.from("date_ideas").delete().eq("id",id))};
+const planRow=(p,badge)=>{const d=p.plan_date?parseD(p.plan_date):null,past=p.plan_date&&daysTo(p.plan_date)<0&&!p.done;
+  return `<li class="plan ${p.done?"done":""} ${past?"past":""} ${p.isNew?"new":""}"><button class="tick ${p.done?"on":""}" data-done="${p.id}" aria-label="${p.done?"Mark not done":"Mark done"}: ${esc(p.title)}"><i>${p.done?"✓":""}</i></button>
+    ${badge?`<div class="date-badge ${d?"":"nodate"}">${d?`<small>${esc(d.toLocaleDateString([],{month:"short"}))}</small><strong>${d.getDate()}</strong>`:`<small>&nbsp;</small><strong>?</strong>`}</div>`:""}
+    <button class="txt rowbtn" data-editp="${p.id}" aria-label="Edit plan: ${esc(p.title)}"><span>${esc(p.title)}</span><span class="meta">${badge?(d?esc(rel(p.plan_date))+(p.plan_time?" · "+esc(fmtTime(p.plan_time)):"")+(past?" · missed?":""):"Someday"):(p.plan_time?esc(fmtTime(p.plan_time)):"Any time")}</span></button></li>`};
+function drawCal(){
+  const g=$("cgrid");if(!g)return;
+  const [y,mo]=S.calMonth.split("-").map(Number),first=new Date(y,mo-1,1),n=new Date(y,mo,0).getDate(),t=today();
+  $("cmon").textContent=first.toLocaleDateString([],{month:"long",year:"numeric"});
+  $("ctoday").hidden=S.calDay===t&&S.calMonth===t.slice(0,7);
+  let h="";for(let i=0;i<first.getDay();i++)h+=`<span></span>`;
+  for(let d=1;d<=n;d++){const ds=`${S.calMonth}-${pad(d)}`,ps=plansOn(ds),ms=memsOn(ds),open=ps.some(p=>!p.done);
+    const lab=[parseD(ds).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"}),ps.length?`${ps.length} plan${ps.length>1?"s":""}`:"",ms.length?`${ms.length} memor${ms.length>1?"ies":"y"}`:""].filter(Boolean).join(", ");
+    h+=`<button class="d ${ds===t?"today":""} ${ds===S.calDay?"sel":""} ${ds<t?"past":""}" data-day="${ds}" aria-label="${esc(lab)}" aria-pressed="${ds===S.calDay}"><span>${d}</span><i class="marks">${ps.length?`<i class="dot plan ${open?"":"faded"}"></i>`:""}${ms.length?`<i class="dot mem"></i>`:""}</i></button>`}
+  g.innerHTML=h;
+  // the chosen day: its plans and memories, and quick ways to add to it
+  const d=S.calDay,ps=plansOn(d),ms=memsOn(d);
+  $("cday").innerHTML=`<div class="card"><h3 style="margin:0 0 4px">${esc(dayTitle(d))}</h3>
+    ${ps.length||ms.length?`<ul class="items">${ps.map(p=>planRow(p,false)).join("")}${ms.map(m=>{const u=S.urls[pathsOf(m)[0]];
+      return `<li class="memrow"><button class="rowbtn" data-mem="${m.id}" aria-label="Open memory: ${esc(m.caption||"photo")}">${u?`<img src="${esc(u)}" alt="">`:`<span class="ph0" aria-hidden="true">🖼️</span>`}<span><span class="mtag">Memory</span>${esc(m.caption||"A memory")}</span></button></li>`}).join("")}</ul>`
+      :`<p class="mute" style="margin:6px 0 0">${d<t?"Nothing saved for this day.":"Nothing planned yet."}</p>`}
+    <div class="daybtns"><button class="soft small" data-addp="${d}">＋ Plan</button>${d<=t?`<button class="soft small" data-addm="${d}">＋ Memory</button>`:""}</div></div>`;
+  // coming up after the chosen day, then plans with no date
+  const missed=S.plans.filter(p=>!p.done&&p.plan_date&&p.plan_date<t&&daysTo(p.plan_date)>-60).sort(byPlan);
+  const next=S.plans.filter(p=>!p.done&&p.plan_date&&p.plan_date>=t&&p.plan_date!==d).sort(byPlan).slice(0,8);
+  const someday=S.plans.filter(p=>!p.done&&!p.plan_date).sort(byPlan);
+  const grp=(title,list)=>list.length?`<div class="grp">${title}</div><ul class="items">${list.map(p=>planRow(p,true)).join("")}</ul>`:"";
+  $("cup").innerHTML=missed.length||next.length||someday.length?`<h3>Coming up</h3><div class="card" style="padding:6px 14px 8px">${grp("Missed?",missed)}${grp(missed.length||someday.length?"Next":"",next)}${grp("Someday",someday)}</div>`
+    :`<p class="mute center small" style="margin:0">Nothing else planned. Tap <b>＋ Plan</b> or shake the date jar.</p>`;
+  const k=S.ideas.length;
+  $("jarB").innerHTML=`${jarSVG(k)}<span><b>Date jar</b><small>${k?`${k} idea${k>1?"s":""} inside · tap to shake`:"Empty · tap to add date ideas"}</small></span><span class="chev" aria-hidden="true">›</span>`;
+}
+async function calClick(e){
+  const day=e.target.closest("[data-day]");if(day){openDay(day.dataset.day);drawCal();$("cday").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"nearest"});return}
+  const tk=e.target.closest("[data-done]");
+  if(tk){const p=S.plans.find(x=>x.id===tk.dataset.done);if(!p||String(p.id).startsWith("tmp-"))return;p.done=!p.done;buzz();drawCal();
+    if(!await act(sb.from("plans").update({done:p.done}).eq("id",p.id))){p.done=!p.done;drawCal();return}
+    // a finished plan can become a memory in one tap
+    if(p.done)toast("Done 🎉",()=>memorySheet(null,{caption:p.title,date:p.plan_date&&p.plan_date<=today()?p.plan_date:today()}),"Save as memory");
+    return}
+  const ed=e.target.closest("[data-editp]");if(ed){const p=S.plans.find(x=>x.id===ed.dataset.editp);if(p&&!String(p.id).startsWith("tmp-"))planSheet(p);return}
+  const ap=e.target.closest("[data-addp]");if(ap)return planSheet(null,{date:ap.dataset.addp});
+  const am=e.target.closest("[data-addm]");if(am)return memorySheet(null,{date:am.dataset.addm});
+  const mm=e.target.closest("[data-mem]");if(mm){S.focusMem=mm.dataset.mem;go("memories")}
+}
+function planSheet(p,pre={}){
+  const t0=p?.title||pre.title||"";let saving=false,warned=0;
+  const guard=()=>{const v=document.getElementById("pt")?.value.trim()||"";if(saving||v===t0||!v)return true;if(Date.now()-warned<4000)return true;warned=Date.now();toast("You have unsaved changes. Tap again to discard them.");return false};
+  sheet(`<h2>${p?"Edit plan":"New plan"}</h2>
+    <label for="pt">What's the plan?</label><input id="pt" maxlength="120" value="${esc(t0)}" placeholder="Beach day 🏖️" autocomplete="off" enterkeyhint="done">
+    <span class="label">When</span>
+    <div class="chips" id="pdq" role="group" aria-label="When"><button type="button" data-q="">No date</button><button type="button" data-q="0">Today</button><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="w">Weekend</button><button type="button" data-q="pick">Pick a date…</button></div>
+    <div class="row nowrap" id="pdx" hidden style="margin-top:10px"><input type="date" id="pd" class="grow" aria-label="Date" value="${esc(p?.plan_date||pre.date||"")}"><input type="time" id="ptm" style="width:auto;flex:0 0 130px" aria-label="Time (optional)" value="${esc(p?.plan_time?.slice(0,5)||"")}"></div>
+    <div class="err" id="perr" role="alert"></div>
+    <div class="row" style="margin-top:16px"><button id="psave" class="grow">${p?"Save changes":"Add plan"}</button><button class="soft" id="px">Cancel</button></div>
+    ${p?`<p class="center" style="margin:14px 0 0"><button class="link" id="pdel">Delete this plan</button></p>`:""}`,(bg,close)=>{
+    const q=s=>bg.querySelector(s);
+    const qd=k=>{const d=new Date();if(k==="w"){const w=d.getDay();d.setDate(d.getDate()+(w===0?0:6-w))}else d.setDate(d.getDate()+ +k);return ymd(d)};
+    let picking=!!q("#pd").value;
+    const syncQ=()=>{const v=q("#pd").value;let on=v?"pick":"";for(const k of ["0","1","w"])if(v&&v===qd(k)){on=k;break}if(!v&&picking)on="pick";
+      q("#pdq").querySelectorAll("[data-q]").forEach(b=>{b.classList.toggle("on",b.dataset.q===on);b.setAttribute("aria-pressed",b.dataset.q===on)});q("#pdx").hidden=!v&&!picking};
+    q("#pdq").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const k=b.dataset.q;
+      if(k==="pick"){picking=true;syncQ();q("#pd").focus();try{q("#pd").showPicker?.()}catch{};return}
+      picking=false;q("#pd").value=k?qd(k):"";if(!k)q("#ptm").value="";syncQ()};
+    q("#pd").oninput=syncQ;syncQ();
+    q("#pt").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();q("#psave").click()}};
+    q("#px").onclick=()=>close(true);
+    q("#psave").onclick=async()=>{
+      const title=q("#pt").value.trim();if(!title){q("#perr").textContent="Give your plan a name.";q("#pt").focus();return}
+      const plan_date=q("#pd").value||null,row={title,plan_date,plan_time:plan_date&&q("#ptm").value||null};
+      saving=true;const b=q("#psave");b.disabled=true;b.textContent="Saving…";
+      const r=p?await act(sb.from("plans").update(row).eq("id",p.id),"Plan saved"):await act(sb.from("plans").insert({...row,home_id:S.home.id}),"Plan added 📅");
+      saving=false;if(!r){b.disabled=false;b.textContent=p?"Save changes":"Add plan";return}
+      buzz();if(plan_date)openDay(plan_date);close(true);refresh("plans");
+    };
+    q("#pdel")&&(q("#pdel").onclick=()=>{close(true);removeLater("Plan deleted","plans",[p.id],()=>sb.from("plans").delete().eq("id",p.id))});
+    setTimeout(()=>{const i=q("#pt");i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)},50);
+  },"sheet",guard);
 }
 function jarSVG(n){
   const cols=["#e8556d","#ffd36b","#7fbfa0","#8f7fd0","#f0a04b","#4f8fbf"];let slips="";
   for(let i=0;i<Math.min(n,14);i++){const x=22+(i*37)%56,y=118-Math.floor(i/3)*13;slips+=`<rect x="${x}" y="${y}" width="22" height="10" rx="2" fill="${cols[i%6]}" transform="rotate(${(i*47)%50-25} ${x+11} ${y+5})"/>`}
-  return `<svg viewBox="0 0 110 140" aria-hidden="true"><rect x="30" y="4" width="50" height="14" rx="4" fill="#c25e1a"/><path d="M24 18h62c6 0 10 4 10 10v96c0 8-6 14-14 14H28c-8 0-14-6-14-14V28c0-6 4-10 10-10z" style="fill:light-dark(#ffffffaa,#ffffff22)" stroke="#9a6a3a" stroke-width="3"/>${slips}<path d="M26 30v80" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>`;
+  return `<svg viewBox="0 0 110 140" aria-hidden="true"><rect x="30" y="4" width="50" height="14" rx="4" fill="#b04f16"/><path d="M24 18h62c6 0 10 4 10 10v96c0 8-6 14-14 14H28c-8 0-14-6-14-14V28c0-6 4-10 10-10z" style="fill:light-dark(#ffffffaa,#ffffff22)" stroke="#9a6a3a" stroke-width="3"/>${slips}<path d="M26 30v80" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>`;
 }
-let lastPick=null;
-function shake(){
-  if(!S.ideas.length)return;
-  const jar=$("jar");jar.classList.remove("shake");void jar.offsetWidth;jar.classList.add("shake");
-  let pool=S.ideas.filter(i=>i.id!==lastPick);if(!pool.length)pool=S.ideas;
-  const pick=pool[Math.floor(Math.random()*pool.length)];lastPick=pick.id;
-  setTimeout(()=>{
-    $("slip").innerHTML=`<div class="slip" style="margin-top:14px"><div class="small" style="color:#a4521a;font-weight:800">The jar says…</div><div class="t">${esc(pick.idea)}</div>
-      <div class="row" style="margin-top:12px"><button id="doit" class="small">Let's do it</button><button class="soft small" id="again">Shake again</button></div></div>`;
-    $("again").onclick=shake;
-    $("doit").onclick=()=>{$("pt").value=pick.idea;$("slip").innerHTML="";$("pf2").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});$("pdq").querySelector("[data-q='0']").focus({preventScroll:true});toast("Pick when, then tap Add")};
-  },reduce()?0:900);
+function jarSheet(){
+  let lastPick=null;
+  sheet(`<h2>💌 Date jar</h2><p class="mute" style="margin-top:-4px">Drop in date ideas any time. Can't decide? Shake the jar.</p>
+    <div class="jar" id="jar"><div id="jarSvg"></div><div class="grow"><button id="shake">Shake the jar</button></div></div>
+    <div id="slip"></div>
+    <form class="row nowrap" id="if" style="margin-top:14px" novalidate><label for="it" class="sr">New date idea</label><input id="it" maxlength="120" placeholder="Picnic at sunset" autocomplete="off" enterkeyhint="done"><button type="submit" class="soft" style="flex:none">Add</button></form>
+    <ul class="items" id="ilist" style="margin-top:6px"></ul>
+    <div class="row" style="margin-top:14px"><button class="soft grow" id="jx">Done</button></div>`,(bg,close)=>{
+    const q=s=>bg.querySelector(s);
+    const drawJar=()=>{const n=S.ideas.length;q("#jarSvg").innerHTML=jarSVG(n);q("#shake").disabled=!n;
+      q("#ilist").innerHTML=n?S.ideas.slice().sort((a,b)=>a.created_at<b.created_at?1:-1).map(i=>`<li class="${i.isNew?"new":""}"><div class="txt">${esc(i.idea)}<div class="meta small mute">added by ${esc(nameOf(i.created_by))}</div></div><button class="x" data-idel="${i.id}" aria-label="Remove idea: ${esc(i.idea)}">×</button></li>`).join(""):`<li class="empty">The jar is empty. Add your first idea above.</li>`};
+    S.jarDraw=()=>{if(bg.isConnected)drawJar();else S.jarDraw=null};drawJar();
+    q("#jx").onclick=()=>close(true);
+    q("#if").onsubmit=async e=>{e.preventDefault();const i=q("#it"),t=i.value.trim();if(!t){i.focus();return}i.value="";buzz();
+      const tmp={home_id:S.home.id,idea:t,id:"tmp-"+uuid(),created_at:new Date().toISOString(),created_by:S.user.id,isNew:1};S.ideas.push(tmp);drawJar();
+      const ok=await act(sb.from("date_ideas").insert({home_id:S.home.id,idea:t}),"Into the jar 💌");S.ideas=S.ideas.filter(x=>x!==tmp);if(!ok&&!i.value)i.value=t;refresh("date_ideas")};
+    q("#ilist").onclick=e=>{const x=e.target.closest("[data-idel]");if(!x)return;const id=x.dataset.idel;if(id.startsWith("tmp-"))return;removeLater("Idea removed","date_ideas",[id],()=>sb.from("date_ideas").delete().eq("id",id))};
+    const shake=()=>{if(!S.ideas.length)return;const jar=q("#jar");jar.classList.remove("shake");void jar.offsetWidth;jar.classList.add("shake");buzz();
+      let pool=S.ideas.filter(i=>i.id!==lastPick&&!String(i.id).startsWith("tmp-"));if(!pool.length)pool=S.ideas;
+      const pick=pool[Math.floor(Math.random()*pool.length)];lastPick=pick.id;
+      setTimeout(()=>{if(!bg.isConnected)return;q("#slip").innerHTML=`<div class="slip" style="margin-top:14px"><div class="small" style="color:#a4521a;font-weight:800">The jar says…</div><div class="t">${esc(pick.idea)}</div>
+        <div class="row" style="margin-top:12px"><button id="doit" class="small">Plan it 📅</button><button class="soft small" id="again">Shake again</button></div></div>`;
+        q("#again").onclick=shake;
+        q("#doit").onclick=()=>{close(true);setTimeout(()=>planSheet(null,{title:pick.idea}),350)}},reduce()?0:900)};
+    q("#shake").onclick=shake;
+  });
 }
 
 /* ---------- 🧺 home list ---------- */
