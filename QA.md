@@ -40,6 +40,9 @@
 ## Calendar update (same day)
 Plans became a shared **Calendar** (plans and memories on one month view), connected to Memories and the date jar. 24 extra checks pass, covering adding, editing, ticking, "Save as memory", jumping between a memory and its day, the jar's "Plan it", month navigation, back button, Undo, and partner sync. The accessibility scan stays at 0 violations, including the plan sheet and jar.
 
+## Calendar best-practice pass
+One agenda instead of two overlapping lists. Today is a filled circle and the day you pick is a ring, so they can't be confused. Plans, done plans and memories have different shapes (dot, hollow dot, heart), not just colours. The month always shows 6 weeks, so it never jumps in height. Rows say who added them. 27 Calendar checks and 43 functional checks pass; the accessibility scan finds 0 problems in light and dark.
+
 ## Not applicable
 Push notifications, native permissions (location, contacts), app store links, and analytics: the app has none of these. Photos use the phone's own picker, which needs no permission. No data is sent anywhere except your own Supabase project.
 

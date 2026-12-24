@@ -241,15 +241,35 @@ body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .calnav .iconbtn{font-size:24px;line-height:1}
 .dow,.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .dow{font-size:12px;font-weight:800;color:var(--mute);margin-bottom:2px}
-.grid7 .d{aspect-ratio:1;min-height:44px;width:100%;padding:0;border-radius:14px;background:none;box-shadow:none;color:var(--ink);font:700 15px Nunito,sans-serif;flex-direction:column;gap:3px}
+.grid7{row-gap:0}
+.grid7 .d{min-height:48px;width:100%;padding:3px 0 0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);font:700 15px Nunito,sans-serif;flex-direction:column;justify-content:flex-start;gap:2px}
 .grid7 .d:active{transform:scale(.94)}
-.grid7 .d.past{color:var(--mute)}
-.grid7 .d.today{box-shadow:inset 0 0 0 2px var(--pop);color:var(--pop)}
-.grid7 .d.sel{background:var(--ink);color:var(--bg);box-shadow:none}
-.marks{display:flex;gap:3px;height:6px}
-.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.dot.plan{background:var(--pop)}.d.sel .dot.plan{background:#f0a04b}.dot.mem{background:var(--heart)}.dot.faded{opacity:.45}
-.legend{display:flex;gap:16px;justify-content:center;margin-top:8px}.legend .dot{margin-right:6px}
+.grid7 .d .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;line-height:1}
+.grid7 .d.out{color:var(--mute);font-weight:500}
+.grid7 .d.sel .n{box-shadow:0 0 0 2px var(--ink);color:var(--ink)}
+.grid7 .d.today .n{background:var(--pop);color:var(--pop-ink);box-shadow:none}
+.grid7 .d.today.sel .n{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--pop)}
+.marks{display:flex;gap:3px;height:9px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+.dot.plan{background:var(--pop)}.dot.plan.hollow{background:none;box-shadow:inset 0 0 0 1.5px var(--pop)}
+.hm{font-style:normal;font-size:10px;line-height:1;color:var(--heart-ink)}
+.legend{display:flex;gap:16px;justify-content:center;margin-top:6px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend .hm{font-size:12px}
+.aggrp{margin-bottom:6px}
+.aghead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:1;background:var(--bg);padding:12px 2px 6px}
+.aghead h3{margin:0;font-size:18px}.aghead .mute{font-size:14px;font-weight:600}
+.aghead.istoday h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pop);margin-right:7px;vertical-align:2px}
+.agadd{margin-left:auto;display:flex;gap:6px}
+.aggrp .items{background:var(--card);border-radius:18px;padding:2px 14px;box-shadow:0 6px 18px var(--shadow)}
+.agempty{margin:0;padding:12px 14px;background:var(--card);border-radius:18px;opacity:.9}
+.aggrp.warn .aghead h3::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--heart-ink);color:var(--card);font-size:12px;margin-right:7px;vertical-align:2px}
+.ag .t{display:block;font-weight:700;overflow-wrap:anywhere}
+.ag.done .t{text-decoration:line-through;color:var(--mute)}
+.ag .meta{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.ag.past .meta{color:var(--heart-ink)}.aggrp.warn .items{box-shadow:inset 3px 0 0 var(--heart-ink),0 6px 18px var(--shadow)}
+.ag .rowbtn.txt{flex:1;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 0}
+.memb{width:100%;gap:12px;padding:8px 0}
+.memb img,.memb .ph0{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg2);display:grid;place-items:center;color:var(--heart-ink)}
+.memb .txt{display:flex;flex-direction:column;min-width:0}
 .daybtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .rowbtn{background:none;box-shadow:none;color:var(--ink);border-radius:12px;padding:4px 0;min-height:44px;justify-content:flex-start;text-align:left;font-weight:600;font-size:16px}
 .rowbtn:active{transform:none}
@@ -903,61 +923,62 @@ function plansView(){
       <div class="calnav"><button class="iconbtn" id="cprev" aria-label="Previous month">‹</button><h3 id="cmon" aria-live="polite"></h3><button class="iconbtn" id="cnext" aria-label="Next month">›</button></div>
       <div class="dow" aria-hidden="true">${DOW.map(d=>`<span>${esc(d)}</span>`).join("")}</div>
       <div class="grid7" id="cgrid"></div>
-      <div class="legend small mute" aria-hidden="true"><span><i class="dot plan"></i>Plan</span><span><i class="dot mem"></i>Memory</span></div>
+      <div class="legend small mute" aria-hidden="true"><span><i class="dot plan"></i>Plan</span><span><i class="dot plan hollow"></i>Done</span><span><i class="hm">♥</i>Memory</span></div>
     </div>
-    <section id="cday"></section>
-    <section id="cup"></section>
+    <section id="agenda" aria-label="Agenda"></section>
     <button class="jarcard" id="jarB"></button>
   </div><button class="fab" id="addP">＋ Plan</button>`;
   const month=k=>{const [y,m]=S.calMonth.split("-").map(Number),d=new Date(y,m-1+k,1);S.calMonth=ymd(d).slice(0,7);drawCal()};
   $("cprev").onclick=()=>month(-1);$("cnext").onclick=()=>month(1);
   $("ctoday").onclick=()=>{openDay(today());drawCal()};
-  $("addP").onclick=()=>planSheet(null,{date:S.calDay>=today()?S.calDay:""});
+  $("addP").onclick=()=>planSheet(null,{date:S.calDay});
   $("jarB").onclick=jarSheet;
-  // swipe the month sideways
   let x0=null;const g=$("cgrid");
   g.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
   g.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)month(dx<0?1:-1)},{passive:true});
   $("calw").onclick=calClick;
   drawCal();
 }
-const planRow=(p,badge)=>{const d=p.plan_date?parseD(p.plan_date):null,past=p.plan_date&&daysTo(p.plan_date)<0&&!p.done;
-  return `<li class="plan ${p.done?"done":""} ${past?"past":""} ${p.isNew?"new":""}"><button class="tick ${p.done?"on":""}" data-done="${p.id}" aria-label="${p.done?"Mark not done":"Mark done"}: ${esc(p.title)}"><i>${p.done?"✓":""}</i></button>
-    ${badge?`<div class="date-badge ${d?"":"nodate"}">${d?`<small>${esc(d.toLocaleDateString([],{month:"short"}))}</small><strong>${d.getDate()}</strong>`:`<small>&nbsp;</small><strong>?</strong>`}</div>`:""}
-    <button class="txt rowbtn" data-editp="${p.id}" aria-label="Edit plan: ${esc(p.title)}"><span>${esc(p.title)}</span><span class="meta">${badge?(d?esc(rel(p.plan_date))+(p.plan_time?" · "+esc(fmtTime(p.plan_time)):"")+(past?" · missed?":""):"Someday"):(p.plan_time?esc(fmtTime(p.plan_time)):"Any time")}</span></button></li>`};
+const addDays=(d,n)=>{const x=parseD(d);x.setDate(x.getDate()+n);return ymd(x)};
+const whoAdded=id=>id&&id!==S.user.id?(S.members.find(m=>m.user_id===id)?.display_name||"Your partner"):null;
+// one agenda row for a plan: tick on the left, tap the text to edit
+const agPlan=(p,showDate)=>{const past=p.plan_date&&p.plan_date<today()&&!p.done,who=whoAdded(p.created_by);
+  const when=[showDate&&p.plan_date?rel(p.plan_date):"",p.plan_time?fmtTime(p.plan_time):(showDate?"":"Any time"),past?"missed?":"",who?`added by ${who}`:""].filter(Boolean).join(" · ");
+  return `<li class="ag ${p.done?"done":""} ${past?"past":""}"><button class="tick ${p.done?"on":""}" data-done="${p.id}" aria-label="${p.done?"Mark not done":"Mark done"}: ${esc(p.title)}"><i>${p.done?"✓":""}</i></button>
+    <button class="txt rowbtn" data-editp="${p.id}" aria-label="Edit plan: ${esc(p.title)}"><span class="t">${esc(p.title)}</span>${when?`<span class="meta">${esc(when)}</span>`:""}</button></li>`};
+const agMem=m=>{const u=S.urls[pathsOf(m)[0]],who=whoAdded(m.created_by);
+  return `<li class="ag mem"><button class="rowbtn memb" data-mem="${m.id}" aria-label="Open memory: ${esc(m.caption||"photo")}">${u?`<img src="${esc(u)}" alt="">`:`<span class="ph0" aria-hidden="true">♥</span>`}<span class="txt"><span class="t">${esc(m.caption||"A memory")}</span><span class="meta"><span class="hm" aria-hidden="true">♥</span> Memory${who?` · added by ${esc(who)}`:""}</span></span></button></li>`};
 function drawCal(){
   const g=$("cgrid");if(!g)return;
-  const [y,mo]=S.calMonth.split("-").map(Number),first=new Date(y,mo-1,1),n=new Date(y,mo,0).getDate(),t=today();
+  const [y,mo]=S.calMonth.split("-").map(Number),first=new Date(y,mo-1,1),t=today(),sel=S.calDay;
   $("cmon").textContent=first.toLocaleDateString([],{month:"long",year:"numeric"});
-  $("ctoday").hidden=S.calDay===t&&S.calMonth===t.slice(0,7);
-  let h="";for(let i=0;i<first.getDay();i++)h+=`<span></span>`;
-  for(let d=1;d<=n;d++){const ds=`${S.calMonth}-${pad(d)}`,ps=plansOn(ds),ms=memsOn(ds),open=ps.some(p=>!p.done);
-    const lab=[parseD(ds).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"}),ps.length?`${ps.length} plan${ps.length>1?"s":""}`:"",ms.length?`${ms.length} memor${ms.length>1?"ies":"y"}`:""].filter(Boolean).join(", ");
-    h+=`<button class="d ${ds===t?"today":""} ${ds===S.calDay?"sel":""} ${ds<t?"past":""}" data-day="${ds}" aria-label="${esc(lab)}" aria-pressed="${ds===S.calDay}"><span>${d}</span><i class="marks">${ps.length?`<i class="dot plan ${open?"":"faded"}"></i>`:""}${ms.length?`<i class="dot mem"></i>`:""}</i></button>`}
+  $("ctoday").hidden=sel===t&&S.calMonth===t.slice(0,7);
+  // always 6 weeks, with the neighbouring months' days greyed, so the grid never jumps
+  const start=addDays(ymd(first),-first.getDay());let h="";
+  for(let i=0;i<42;i++){const ds=addDays(start,i),out=ds.slice(0,7)!==S.calMonth,ps=plansOn(ds),ms=memsOn(ds),open=ps.some(p=>!p.done);
+    const lab=[parseD(ds).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"}),ds===t?"today":"",ps.length?`${ps.length} plan${ps.length>1?"s":""}${open?"":", all done"}`:"",ms.length?`${ms.length} memor${ms.length>1?"ies":"y"}`:""].filter(Boolean).join(", ");
+    h+=`<button class="d ${ds===t?"today":""} ${ds===sel?"sel":""} ${ds<t?"past":""} ${out?"out":""}" data-day="${ds}" aria-label="${esc(lab)}" aria-pressed="${ds===sel}" ${out?'tabindex="-1"':""}><span class="n">${+ds.slice(8)}</span><span class="marks">${ps.length?`<i class="dot plan ${open?"":"hollow"}"></i>`:""}${ms.length?`<i class="hm">♥</i>`:""}</span></button>`}
   g.innerHTML=h;
-  // the chosen day: its plans and memories, and quick ways to add to it
-  const d=S.calDay,ps=plansOn(d),ms=memsOn(d);
-  $("cday").innerHTML=`<div class="card"><h3 style="margin:0 0 4px">${esc(dayTitle(d))}</h3>
-    ${ps.length||ms.length?`<ul class="items">${ps.map(p=>planRow(p,false)).join("")}${ms.map(m=>{const u=S.urls[pathsOf(m)[0]];
-      return `<li class="memrow"><button class="rowbtn" data-mem="${m.id}" aria-label="Open memory: ${esc(m.caption||"photo")}">${u?`<img src="${esc(u)}" alt="">`:`<span class="ph0" aria-hidden="true">🖼️</span>`}<span><span class="mtag">Memory</span>${esc(m.caption||"A memory")}</span></button></li>`}).join("")}</ul>`
-      :`<p class="mute" style="margin:6px 0 0">${d<t?"Nothing saved for this day.":"Nothing planned yet."}</p>`}
-    <div class="daybtns"><button class="soft small" data-addp="${d}">＋ Plan</button>${d<=t?`<button class="soft small" data-addm="${d}">＋ Memory</button>`:""}</div></div>`;
-  // coming up after the chosen day, then plans with no date
-  const missed=S.plans.filter(p=>!p.done&&p.plan_date&&p.plan_date<t&&daysTo(p.plan_date)>-60).sort(byPlan);
-  const next=S.plans.filter(p=>!p.done&&p.plan_date&&p.plan_date>=t&&p.plan_date!==d).sort(byPlan).slice(0,8);
+  // the agenda: the day you picked, then what comes after it, then plans without a date
+  const days=[];
+  for(let i=0,d=sel;i<45&&days.length<12;i++,d=addDays(d,1)){const ps=plansOn(d),ms=memsOn(d);if(i===0||ps.length||ms.length)days.push([d,ps,ms])}
+  const missed=sel===t?S.plans.filter(p=>!p.done&&p.plan_date&&p.plan_date<t&&daysTo(p.plan_date)>-60).sort(byPlan):[];
   const someday=S.plans.filter(p=>!p.done&&!p.plan_date).sort(byPlan);
-  const grp=(title,list)=>list.length?`<div class="grp">${title}</div><ul class="items">${list.map(p=>planRow(p,true)).join("")}</ul>`:"";
-  $("cup").innerHTML=missed.length||next.length||someday.length?`<h3>Coming up</h3><div class="card" style="padding:6px 14px 8px">${grp("Missed?",missed)}${grp(missed.length||someday.length?"Next":"",next)}${grp("Someday",someday)}</div>`
-    :`<p class="mute center small" style="margin:0">Nothing else planned. Tap <b>＋ Plan</b> or shake the date jar.</p>`;
+  const head=(d,first)=>`<div class="aghead ${d===t?"istoday":""}"><h3>${esc(d===t?"Today":daysTo(d)===1?"Tomorrow":daysTo(d)===-1?"Yesterday":parseD(d).toLocaleDateString([],{weekday:"long"}))}</h3><span class="mute">${esc(parseD(d).toLocaleDateString([],{month:"short",day:"numeric",year:d.slice(0,4)===t.slice(0,4)?undefined:"numeric"}))}</span>${first?`<span class="agadd"><button class="soft small" data-addp="${d}" aria-label="Add a plan on this day">＋ Plan</button>${d<=t?`<button class="soft small" data-addm="${d}" aria-label="Add a memory on this day">＋ Memory</button>`:""}</span>`:""}</div>`;
+  let a="";
+  if(missed.length)a+=`<div class="aggrp warn"><div class="aghead"><h3>Missed?</h3><span class="mute">Tick or move these</span></div><ul class="items">${missed.map(p=>agPlan(p,true)).join("")}</ul></div>`;
+  days.forEach(([d,ps,ms],i)=>{a+=`<div class="aggrp">${head(d,i===0)}${ps.length||ms.length?`<ul class="items">${ps.map(p=>agPlan(p,false)).join("")}${ms.map(agMem).join("")}</ul>`:`<p class="mute agempty">${d<t?"Nothing saved for this day.":"Nothing planned yet."}</p>`}</div>`});
+  if(days.length===1)a+=`<p class="mute small center" style="margin:4px 0 0">Nothing else in the next few weeks.</p>`;
+  if(someday.length)a+=`<div class="aggrp"><div class="aghead"><h3>Someday</h3><span class="mute">No date yet</span></div><ul class="items">${someday.map(p=>agPlan(p,false)).join("")}</ul></div>`;
+  $("agenda").innerHTML=a;
   const k=S.ideas.length;
   $("jarB").innerHTML=`${jarSVG(k)}<span><b>Date jar</b><small>${k?`${k} idea${k>1?"s":""} inside · tap to shake`:"Empty · tap to add date ideas"}</small></span><span class="chev" aria-hidden="true">›</span>`;
 }
 async function calClick(e){
-  const day=e.target.closest("[data-day]");if(day){openDay(day.dataset.day);drawCal();$("cday").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"nearest"});return}
+  const day=e.target.closest("[data-day]");if(day){openDay(day.dataset.day);drawCal();const ag=$("agenda");if(ag.getBoundingClientRect().top>innerHeight-160)ag.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"});return}
   const tk=e.target.closest("[data-done]");
   if(tk){const p=S.plans.find(x=>x.id===tk.dataset.done);if(!p||String(p.id).startsWith("tmp-"))return;p.done=!p.done;buzz();drawCal();
     if(!await act(sb.from("plans").update({done:p.done}).eq("id",p.id))){p.done=!p.done;drawCal();return}
-    // a finished plan can become a memory in one tap
     if(p.done)toast("Done 🎉",()=>memorySheet(null,{caption:p.title,date:p.plan_date&&p.plan_date<=today()?p.plan_date:today()}),"Save as memory");
     return}
   const ed=e.target.closest("[data-editp]");if(ed){const p=S.plans.find(x=>x.id===ed.dataset.editp);if(p&&!String(p.id).startsWith("tmp-"))planSheet(p);return}
