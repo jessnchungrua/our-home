@@ -201,4 +201,19 @@ do $$ begin
   end if;
 end $$;
 
+-- 9. repeating plans 🔁
+alter table public.plans add column if not exists repeat text;
+alter table public.plans add column if not exists repeat_until date;
+alter table public.plans add column if not exists done_dates date[] not null default '{}';
+alter table public.plans add column if not exists skip_dates date[] not null default '{}';
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'plans_repeat_ok') then
+    alter table public.plans add constraint plans_repeat_ok check (
+      (repeat is null or (repeat in ('weekly', 'biweekly', 'monthly', 'yearly') and plan_date is not null))
+      and (repeat_until is null or repeat_until >= plan_date)
+      and cardinality(done_dates) <= 2000 and cardinality(skip_dates) <= 2000);
+  end if;
+end $$;
+notify pgrst, 'reload schema';
+
 select 'All set! 🏡' as result;
