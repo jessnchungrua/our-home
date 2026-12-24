@@ -242,7 +242,7 @@ body.hasfab .toast{bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 .calnav h2{margin:0;font-size:19px}
 .calnav .iconbtn{font-size:24px;line-height:1}
 .dow,.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.dow{font-size:12px;font-weight:800;color:var(--mute);margin-bottom:2px}
+.dow{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:2px}
 .grid7{row-gap:0}
 .grid7 .d{min-height:48px;width:100%;padding:3px 0 0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);font:700 15px var(--fb);flex-direction:column;justify-content:flex-start;gap:2px}
 .grid7 .d:active{transform:scale(.94)}
@@ -310,12 +310,21 @@ body.dragging{cursor:grabbing}body.dragging *{cursor:grabbing!important}
 .upnext button{width:100%;display:flex;align-items:center;gap:12px;justify-content:flex-start;background:none;box-shadow:none;color:var(--ink);border-radius:0;padding:12px 16px;text-align:left;font-weight:700;min-height:60px}
 .upnext button+button{border-top:1px solid var(--line)}
 .upnext button:active{transform:none;background:var(--line)}
-.upnext .ic{font-size:22px}.upnext .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upnext small{display:block;font-size:13px;font-weight:600}.upnext b{display:block;font-size:12px;color:var(--mute);font-weight:800}
+.upnext .ic{font-size:22px}.upnext .one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upnext small{display:block;font-size:13px;font-weight:600}.upnext b{display:block;font-size:13px;color:var(--mute);font-weight:800}
 .datelink{background:none;box-shadow:none;color:inherit;padding:12px 4px;margin:-12px -4px;min-height:0;font:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;border-radius:4px}
 .datelink:active{transform:none}
 article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box-shadow:0 0 0 4px var(--pop),0 2px 10px var(--shadow)}}
 .hact{display:flex;align-items:center;gap:8px;margin-left:auto}.hact:empty{display:none}
 .reprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.reprow label{margin:0}.reprow select{width:auto;min-width:160px;min-height:44px}
+/* 🖥️ tablets and laptops: two columns on Home and Calendar instead of one stretched phone column */
+@media(min-width:960px){
+  body[data-page=room] .wrap,body[data-page=plans] .wrap{max-width:1040px}
+  .homew{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:start}
+  .homew #room{grid-column:1;grid-row:1/span 2}.homew #otd{grid-column:2;grid-row:1}.homew #tiles{grid-column:2;grid-row:2}
+  .homew #otd:empty{display:none}
+  #calw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:start}
+  #calw .cal{grid-row:1/span 2;position:sticky;top:16px;margin:0}#calw>*{margin:0}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 🌾 retro theme (cozy wood): wooden frames on a grassy pixel field; pixel titles, clean text to read */
@@ -354,7 +363,7 @@ article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box
 .retro .fab{border:3px solid var(--wood-d);box-shadow:0 4px 0 var(--wood-d);font-size:30px}
 /* wooden tab bar */
 .retro nav.tabs{background:var(--wood);border-top:4px solid var(--wood-d)}
-.retro nav.tabs button{background:transparent;border:3px solid transparent;box-shadow:none;color:#fbf0d9;font-family:var(--fh);font-size:13px;font-weight:700}
+.retro nav.tabs button{background:transparent;border:3px solid transparent;box-shadow:none;color:#fbf0d9;font-family:var(--fh);font-size:14px;font-weight:700}
 .retro nav.tabs button:active{transform:none}
 .retro nav.tabs button.on{background:#fbf0d9;color:#3b2a1a;border-color:var(--wood-d)}
 .retro .seg{border:3px solid var(--wood-d);padding:0;background:var(--card);box-shadow:0 3px 0 var(--wood-d)}
@@ -365,9 +374,11 @@ article.memory.flash{animation:mflash 1.6s ease-out}@keyframes mflash{0%,30%{box
 /* calendar */
 .retro .grid7 .d .n{font-family:var(--fh);font-size:17px;font-weight:700}
 .retro .memory .cap,.retro .banner,.retro .slip .t{font-family:var(--fb);font-weight:700}
+.retro .jarcard small,.retro .upnext small{font-family:var(--fb);font-weight:600}
+.retro .room svg text:not(.calt){font-family:var(--fb)!important;font-weight:800}
 .retro .grid7 .d.today .n{background:var(--pop);color:var(--pop-ink);box-shadow:0 0 0 2px var(--wood-d)}
 .retro .grid7 .d.sel .n{box-shadow:0 0 0 3px var(--wood)}
-.retro .calnav h2,.retro .dow{font-family:var(--fh)}
+.retro .calnav h2{font-family:var(--fh)}
 .retro .tick i{border:3px solid var(--wood);background:var(--field)}
 .retro .tick.on i{background:var(--mint);border-color:var(--wood-d)}
 .retro .newpill,.retro .badge{font-family:var(--fh)}
@@ -739,11 +750,11 @@ const upcoming=()=>[...S.plans.filter(p=>!p.repeat&&!p.done&&(!p.plan_date||days
 const byPlan=(a,b)=>(a.plan_date||"9999")<(b.plan_date||"9999")?-1:(a.plan_date||"9999")>(b.plan_date||"9999")?1:(a.plan_time||"99")<(b.plan_time||"99")?-1:(a.plan_time||"99")>(b.plan_time||"99")?1:a.created_at<b.created_at?-1:1;
 const onThisDay=()=>{const t=today().slice(5),y=+today().slice(0,4);return S.memories.filter(m=>m.happened_on.slice(5)===t&&+m.happened_on.slice(0,4)<y)};
 function roomView(){
-  $("view").innerHTML=`<div class="stack"><div id="otd"></div><div class="room" id="room"></div><div class="upnext" id="tiles"></div></div>`;
+  $("view").innerHTML=`<div class="stack homew"><div id="otd"></div><div class="room" id="room"></div><div class="upnext" id="tiles"></div></div>`;
   drawRoom();
 }
 const PAGE={memories:"Memories",plans:"Calendar",list:"Home list"};
-function drawTitle(){const t=PAGE[S.tab];$("hname").textContent=t||S.home?.name||"Our home";document.querySelector("header .logo").style.display=t?"none":"";$("gear").hidden=!!t;document.title=(t?t+" · ":"")+(S.home?.name||"Our Home")}
+function drawTitle(){const t=PAGE[S.tab];document.body.dataset.page=S.tab;$("hname").textContent=t||S.home?.name||"Our home";document.querySelector("header .logo").style.display=t?"none":"";$("gear").hidden=!!t;document.title=(t?t+" · ":"")+(S.home?.name||"Our Home")}
 function drawRoom(){
   const otd=onThisDay(),mine=catOf(me());
   $("otd").innerHTML=mine&&!mine.picked?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="pickB">🐈 <span>Pick your cat so it can move in next to ${esc(catOf(byJoin()[0])?.name||"Jess")}</span></button>`:otd.length?`<button class="banner" style="width:100%;color:var(--ink);box-shadow:none;justify-content:flex-start;text-align:left" id="otdB">🕰️ <span><b>${yearsAgo(otd[0])} year${yearsAgo(otd[0])>1?"s":""} ago today:</b> ${esc(otd[0].caption||"a memory")}</span></button>`:(!partner()?`<div class="banner">💌 <span>Invite ${"your partner"} to move in: tap ⚙️ for your home code.</span></div>`:"");
@@ -815,7 +826,7 @@ function roomSVG({nxt,photo,notes}){
     <rect class="paper" x="638" y="186" width="66" height="60" rx="3" transform="rotate(4 671 216)"/><circle class="mag1" cx="671" cy="186" r="7"/>
     <path d="M648 206h44M648 218h36M648 230h40" stroke="#c9a27a" stroke-width="3" stroke-linecap="round" transform="rotate(4 671 216)"/>
     <circle class="mag2" cx="700" cy="300" r="10"/><rect class="mag3" x="636" y="320" width="22" height="22" rx="5"/>
-    ${notes?`<circle cx="724" cy="170" r="17" fill="#e8556d"/><text x="724" y="177" text-anchor="middle" font-family="Fredoka" font-size="19" fill="#fff">${notes>9?"9+":notes}</text>`:""}
+    ${notes?`<circle cx="724" cy="170" r="17" fill="#e8556d"/><text x="724" y="177" text-anchor="middle" style="font-family:var(--fh)" font-size="19" fill="#fff">${notes>9?"9+":notes}</text>`:""}
     ${tag(658,404,124,"Home list")}
   </g>
   <ellipse class="rg" cx="395" cy="535" rx="210" ry="48"/><ellipse class="rgs" cx="395" cy="535" rx="184" ry="35" stroke-width="5" stroke-dasharray="14 12"/>
@@ -823,7 +834,7 @@ function roomSVG({nxt,photo,notes}){
   <g transform="translate(110 476)"><path class="kib" d="M-24-6c7-9 41-9 48 0z"/><path class="bowl" d="M-33-6h66l-7 20h-52z"/></g>
   <ellipse cx="395" cy="512" rx="${roomCats().length>1?190:100}" ry="10" fill="#000" opacity=".12"/>
   ${roomCats().map((c,i)=>{const two=roomCats().length>1,cx=two?(i?485:305):395,w=Math.max(70,c.name.length*13+34);
-    return `<g data-cat="${i}">${catInner({},i)}</g><g pointer-events="none"><rect x="${cx-w/2}" y="528" width="${w}" height="30" rx="15" fill="#fffaf0" opacity=".92"/><text x="${cx}" y="549" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#2b1c12">${esc(c.name)}</text></g>`}).join("")}
+    return `<g data-cat="${i}">${catInner({},i)}</g><g pointer-events="none"><rect x="${cx-w/2}" y="528" width="${w}" height="30" rx="15" fill="#fffaf0" opacity=".92"/><text x="${cx}" y="549" text-anchor="middle" style="font-family:var(--fh)" font-size="18" fill="#2b1c12">${esc(c.name)}</text></g>`}).join("")}
   </svg>`;
 }
 
