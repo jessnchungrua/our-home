@@ -633,7 +633,9 @@ function viewer(m,start=0){
     const q=s=>bg.querySelector(s),vt=q("#vt");
     const idx=()=>Math.round(vt.scrollLeft/vt.clientWidth);
     const goTo=i=>vt.scrollTo({left:Math.max(0,Math.min(n-1,i))*vt.clientWidth,behavior:reduce()?"auto":"smooth"});
-    const upd=()=>{if(!q("#vc"))return;const i=idx();q("#vc").textContent=`${i+1} / ${n}`;q("#vp").disabled=i===0;q("#vn").disabled=i===n-1};
+    const upd=()=>{if(!q("#vc"))return;const i=idx();q("#vc").textContent=`${i+1} / ${n}`;q("#vp").disabled=i===0;q("#vn").disabled=i===n-1;
+      // a button that just turned off drops focus; keep it in the viewer so arrow keys and Escape still work
+      const f=document.activeElement;if(!f||f===document.body||f.disabled)bg.querySelector(".viewer").focus({preventScroll:true})};
     vt.onscroll=upd;requestAnimationFrame(()=>{vt.scrollLeft=start*vt.clientWidth;upd()});
     q("#vx").onclick=close;q("#vp")&&(q("#vp").onclick=()=>goTo(idx()-1));q("#vn")&&(q("#vn").onclick=()=>goTo(idx()+1));
     vt.onclick=e=>{if(e.target.classList.contains("vslide"))close()};
@@ -683,7 +685,7 @@ function memorySheet(m){
       if(k[0]==="k")keep.splice(i,1);else{URL.revokeObjectURL(adds[i].u);adds.splice(i,1)}grid();q("#padd")?.focus()};
     q("#pf").onchange=e=>{const fs=[...e.target.files||[]].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name));e.target.value="";
       if(!fs.length){q("#merr").textContent="That file isn't a photo.";return}q("#merr").textContent="";
-      const room=MAXP-keep.length-adds.length;if(fs.length>room)toast(`Only ${MAXP} photos per memory, so I kept the first ${room}`);
+      const room=MAXP-keep.length-adds.length;if(fs.length>room)toast(room?`Up to ${MAXP} photos per memory, so only ${room} more ${room>1?"were":"was"} added`:`This memory already has ${MAXP} photos`);
       for(const f of fs.slice(0,room))adds.push({f,u:URL.createObjectURL(f)});grid()};
     q("#mx").onclick=close;
     q("#msave").onclick=async()=>{
