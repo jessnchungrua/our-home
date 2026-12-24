@@ -125,17 +125,34 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 /* memories */
 .month{font:600 15px Fredoka,sans-serif;color:var(--mute);margin:18px 0 8px;letter-spacing:.02em}
 .memory{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 8px 22px var(--shadow);margin-bottom:14px}
-.memory .ph{display:block;width:100%;max-height:520px;object-fit:cover;background:var(--bg2);min-height:120px}
+.memory .ph{display:block;width:100%;object-fit:cover;background:var(--bg2);min-height:120px;max-height:calc(min(100vw - 32px,648px) * 1.25)}
 .memory .body{padding:12px 14px}
 .memory .cap{font:500 18px/1.3 Fredoka,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
-.memory .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
+.memory .cap.long{font:600 16px/1.5 Nunito,sans-serif}
+.memory .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:4px -6px -6px 0}
+.memory .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .album{position:relative}
+.album.multi .pics>*{aspect-ratio:1}.album.multi .ph{height:100%;max-height:none;min-height:0}
+.album .step{display:none;position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:#000a;color:#fff;box-shadow:none;font-size:24px;line-height:1}
+.album .step.prev{left:10px}.album .step.next{right:10px}.album .step:disabled{display:none!important}
+@media(hover:hover) and (pointer:fine){.album.multi .step{display:grid;place-items:center}}
+.otd{color:var(--heart);font-weight:800;font-size:14px;margin-bottom:4px}
+.notes{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.note{background:var(--field);border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;border:1.5px solid var(--line)}
+.note b{display:block;font:800 12px Nunito,sans-serif;color:var(--mute);margin-bottom:1px;white-space:normal}
+.note.mine{border-radius:16px 4px 16px 16px;background:light-dark(#fdebd3,#3d2c20)}
+.note .ed{float:right;margin:-6px -8px 0 6px}
+.addnote{align-self:flex-start;background:none;color:var(--pop);box-shadow:none;border:1.5px dashed currentColor;min-height:40px;padding:6px 14px;font-size:14px}
+.noteform textarea{min-height:72px;font-size:15px}
+.noteform .row{margin-top:8px}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.listhead .mute{font-size:14px;font-weight:600}
 .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pics::-webkit-scrollbar{display:none}
 .pics>*{flex:0 0 100%;scroll-snap-align:center}
 .phb{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;width:100%;cursor:zoom-in}
 .phb:active{transform:none}
-.album .count{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;pointer-events:none}
+.album .count{z-index:1;position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;pointer-events:none}
 .album .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .album .dots i{width:7px;height:7px;border-radius:50%;background:#fff9;box-shadow:0 0 3px #0006}.album .dots i.on{background:#fff;transform:scale(1.25)}
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -152,6 +169,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--mute);padding:6px 0}
 .viewer{position:absolute;inset:0;display:flex;flex-direction:column;color:#fff}
 .viewer:focus{outline:none}
 .vh{font:600 17px/1.3 Fredoka,sans-serif;color:#fff;margin:0;padding:calc(14px + env(safe-area-inset-top,0px)) 68px 6px 18px}
+.vh span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .vh small{display:block;font:600 13px Nunito,sans-serif;color:#fffb;margin-top:2px}
 .vtrack{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transition:transform .2s,opacity .2s}
 .vtrack::-webkit-scrollbar{display:none}
@@ -296,7 +314,7 @@ if(!CFG.url||!CFG.key||!window.supabase){$("app").innerHTML=`<div class="card"><
 const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:"oh-auth"}});
 
 /* ---------- state ---------- */
-const S={user:null,home:null,members:[],memories:[],plans:[],ideas:[],items:[],urls:{},tab:LS.get("tab","room"),listKind:LS.get("kind","grocery"),chan:null,ready:false};
+const S={user:null,home:null,members:[],memories:[],notes:[],plans:[],ideas:[],items:[],urls:{},tab:LS.get("tab","room"),listKind:LS.get("kind","grocery"),chan:null,ready:false};
 const me=()=>S.members.find(m=>m.user_id===S.user?.id);
 const partner=()=>S.members.find(m=>m.user_id!==S.user?.id);
 const nameOf=id=>id===S.user?.id?"you":(S.members.find(m=>m.user_id===id)?.display_name||"them");
@@ -324,7 +342,7 @@ async function boot(){
   await enterHome();
 }
 sb.auth.onAuthStateChange((ev,session)=>{
-  if(ev==="SIGNED_OUT"){if(S.user)LS.del(cacheKey());Object.assign(S,{user:null,home:null,members:[],memories:[],plans:[],ideas:[],items:[],urls:{},ready:false});leave();document.body.classList.remove("hasfab");authView()}
+  if(ev==="SIGNED_OUT"){if(S.user)LS.del(cacheKey());Object.assign(S,{user:null,home:null,members:[],memories:[],notes:[],plans:[],ideas:[],items:[],urls:{},ready:false});leave();document.body.classList.remove("hasfab");authView()}
   else if(session?.user&&!S.user){S.user=session.user}
 });
 
@@ -380,7 +398,7 @@ async function enterHome(){
   shell();
 }
 const cacheKey=()=>"cache-"+S.user?.id;
-function saveCache(){if(S.home)LS.set(cacheKey(),{home:S.home,members:S.members,memories:S.memories,plans:S.plans,ideas:S.ideas,items:S.items,urls:S.urls,t:S.urlsT||Date.now()})}
+function saveCache(){if(S.home)LS.set(cacheKey(),{home:S.home,members:S.members,memories:S.memories,notes:S.notes,plans:S.plans,ideas:S.ideas,items:S.items,urls:S.urls,t:S.urlsT||Date.now()})}
 function setupView(){
   $("tabs").hidden=true;
   const code=LS.get("join")||"";
@@ -410,8 +428,8 @@ function setupView(){
 }
 
 /* ---------- data ---------- */
-const TABLES={memories:"happened_on",plans:"plan_date",date_ideas:"created_at",items:"created_at"};
-const KEY={memories:"memories",plans:"plans",date_ideas:"ideas",items:"items"};
+const TABLES={memories:"happened_on",memory_notes:"updated_at",plans:"plan_date",date_ideas:"created_at",items:"created_at"};
+const KEY={memories:"memories",memory_notes:"notes",plans:"plans",date_ideas:"ideas",items:"items"};
 async function loadAll(homeId){
   const [h,m,...rest]=await Promise.all([
     sb.from("homes").select("*").eq("id",homeId).single(),
@@ -591,42 +609,80 @@ function roomSVG({nxt,photo,notes}){
 /* ---------- 🖼️ memories ---------- */
 function memoriesView(){
   $("view").innerHTML=`<div class="stack">
-    <h2 style="margin:0">Memories</h2>
+    <div class="listhead"><h2 style="margin:0">Memories</h2><span class="mute" id="mcount"></span></div>
     <div id="mlist"></div></div><button class="fab" id="addM">＋ Add memory</button>`;
   $("addM").onclick=()=>memorySheet();
   drawMemories();
 }
 const pathsOf=m=>m?.photo_paths?.length?m.photo_paths:(m?.photo_path?[m.photo_path]:[]);
 const MAXP=4;
+const fmtMem=s=>parseD(s).toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"});
+const yearsAgo=m=>+today().slice(0,4)-+m.happened_on.slice(0,4);
 function drawMemories(){
   const el=$("mlist");if(!el)return;
   const list=[...S.memories].sort((a,b)=>a.happened_on<b.happened_on?1:a.happened_on>b.happened_on?-1:a.created_at<b.created_at?1:-1);
-  if(!list.length){el.innerHTML=`<div class="card center"><p style="font-size:42px;margin:0">🖼️</p><h3>No memories yet</h3><p class="mute">Add photos and a line about a moment you want to keep, like "first ramen date 🍜". Tap <b>＋ Add memory</b> below.</p></div>`;return}
-  const otd=new Set(onThisDay().map(m=>m.id));let month="",h="";
+  $("mcount").textContent=list.length?`${list.length} ${list.length>1?"memories":"memory"}`:"";
+  if(!list.length){el.innerHTML=`<div class="card center"><div style="width:120px;margin:0 auto 4px">${cat({mood:"loving",coat:catOf(me())?.coat||"black"})}</div><h3>Your first memory goes here</h3><p class="mute" style="margin:0">Save a moment with a few photos and a line about it. Small ones count too, like "first ramen date 🍜".</p></div>`;return}
+  // keep what you were doing when the list redraws (a live update from your partner, say)
+  const pos={};el.querySelectorAll(".album[data-m]").forEach(a=>pos[a.dataset.m]=a.querySelector(".pics").scrollLeft);
+  const hadFocus=document.activeElement?.id==="nbody";
+  const otd=new Set(onThisDay().map(m=>m.id)),order=byJoin().map(x=>x.user_id);let month="",h="";
   for(const m of list){
     const mo=parseD(m.happened_on).toLocaleDateString([],{month:"long",year:"numeric"});
     if(mo!==month){month=mo;h+=`<div class="month">${esc(mo)}</div>`}
     const ps=pathsOf(m),n=ps.length,alt=i=>esc((m.caption||"Memory photo")+(n>1?` (photo ${i+1} of ${n})`:""));
-    const pics=n?`<div class="album"><div class="pics">${ps.map((p,i)=>{const u=S.urls[p];return u
+    const pics=n?`<div class="album ${n>1?"multi":""}" data-m="${m.id}"><div class="pics">${ps.map((p,i)=>{const u=S.urls[p];return u
         ?`<button class="phb" data-view="${m.id}" data-i="${i}" aria-label="Open ${alt(i)}"><img class="ph" src="${esc(u)}" alt="${alt(i)}" loading="lazy" onload="this.classList.add('in')" onerror="this.classList.add('in')"></button>`
         :`<div class="ph" role="img" aria-label="Photo loading"></div>`}).join("")}</div>
-      ${n>1?`<div class="count" aria-hidden="true">1 / ${n}</div><div class="dots" aria-hidden="true">${ps.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`:"";
+      ${n>1?`<div class="count" aria-hidden="true">1 / ${n}</div><div class="dots" aria-hidden="true">${ps.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+      <button class="step prev" data-step="-1" aria-label="Previous photo" disabled>‹</button><button class="step next" data-step="1" aria-label="Next photo">›</button>`:""}</div>`:"";
+    const ns=S.notes.filter(x=>x.memory_id===m.id).sort((a,b)=>order.indexOf(a.user_id)-order.indexOf(b.user_id));
+    const mine=ns.find(x=>x.user_id===S.user.id),editing=S.noteEdit?.mid===m.id;
+    const notes=ns.map(x=>x.user_id===S.user.id
+        ?(editing?"":`<div class="note mine"><button class="ghost small ed" data-note="${m.id}" aria-label="Edit your note">Edit</button><b>Your note</b>${esc(x.body)}</div>`)
+        :`<div class="note"><b>${esc(S.members.find(u=>u.user_id===x.user_id)?.display_name||"Your partner")}'s note</b>${esc(x.body)}</div>`).join("")
+      +(editing?`<div class="noteform"><label for="nbody" class="label" style="margin:0 0 6px">${mine?"Your note":"Your note on this memory"}</label><textarea id="nbody" maxlength="300" placeholder="${partner()?`What you'd want ${esc(pName())} to know about this day…`:"What you remember about this day…"}">${esc(S.noteEdit.text)}</textarea>
+          <div class="row"><button class="small" id="nsave">Save note</button><button class="soft small" id="ncancel">Cancel</button>${mine?`<button class="link" id="ndel" style="margin-left:auto">Remove</button>`:""}</div></div>`
+        :(mine?"":`<button class="addnote" data-note="${m.id}">✍️ Add your note</button>`));
+    const cap=m.caption?`<div class="cap ${m.caption.length>90?"long":""}">${esc(m.caption)}</div>`:"";
+    const ago=yearsAgo(m);
     h+=`<article class="memory">${pics}
-      <div class="body">${otd.has(m.id)?`<div class="small" style="color:var(--heart);font-weight:800">🕰️ On this day</div>`:""}${m.caption?`<div class="cap">${esc(m.caption)}</div>`:""}
-      <div class="meta"><span>${esc(fmtLong(m.happened_on))} · added by ${esc(nameOf(m.created_by))}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory">Edit</button></div></div></article>`;
+      <div class="body">${otd.has(m.id)?`<div class="otd">🕰️ ${ago} year${ago>1?"s":""} ago today</div>`:""}${cap}
+      <div class="meta"><span>${esc(fmtMem(m.happened_on))} · added by ${esc(nameOf(m.created_by))}</span><button class="ghost small" data-edit="${m.id}" aria-label="Edit memory${m.caption?": "+esc(m.caption.slice(0,40)):""}">Edit</button></div>
+      <div class="notes">${notes}</div></div></article>`;
   }
   el.innerHTML=h;
-  // swipe through a memory's photos: keep the dots and counter in step
-  el.querySelectorAll(".pics").forEach(pc=>{const al=pc.parentElement;pc.onscroll=()=>{const i=Math.round(pc.scrollLeft/pc.clientWidth),n=pc.children.length;
-    al.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));const c=al.querySelector(".count");if(c)c.textContent=`${i+1} / ${n}`}});
+  el.querySelectorAll(".album.multi").forEach(al=>{const pc=al.querySelector(".pics"),n=pc.children.length;
+    const upd=()=>{const i=Math.round(pc.scrollLeft/pc.clientWidth);al.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));
+      al.querySelector(".count").textContent=`${i+1} / ${n}`;al.querySelector(".prev").disabled=i===0;al.querySelector(".next").disabled=i===n-1};
+    pc.onscroll=upd;if(pos[al.dataset.m]){pc.scrollLeft=pos[al.dataset.m];upd()}});
+  const nb=$("nbody");
+  if(nb){nb.oninput=()=>S.noteEdit.text=nb.value;if(hadFocus||S.noteEdit.focus){S.noteEdit.focus=false;nb.focus({preventScroll:!S.noteEdit.scroll});nb.setSelectionRange(nb.value.length,nb.value.length)}
+    nb.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();$("ncancel").click()}};
+    $("nsave").onclick=saveNote;$("ncancel").onclick=()=>{const mid=S.noteEdit.mid;S.noteEdit=null;drawMemories();el.querySelector(`[data-note="${mid}"]`)?.focus({preventScroll:true})};
+    $("ndel")&&($("ndel").onclick=()=>{S.noteEdit.text="";saveNote()})}
   el.onclick=e=>{const b=e.target.closest("[data-edit]");if(b)return memorySheet(S.memories.find(m=>m.id===b.dataset.edit));
+    const st=e.target.closest("[data-step]");if(st){const pc=st.closest(".album").querySelector(".pics");pc.scrollBy({left:+st.dataset.step*pc.clientWidth,behavior:reduce()?"auto":"smooth"});return}
+    const nt=e.target.closest("[data-note]");if(nt){const mid=nt.dataset.note;S.noteEdit={mid,text:S.notes.find(x=>x.memory_id===mid&&x.user_id===S.user.id)?.body||"",focus:true};drawMemories();return}
     const v=e.target.closest("[data-view]");if(v)viewer(S.memories.find(m=>m.id===v.dataset.view),+v.dataset.i)};
+}
+async function saveNote(){
+  const ed=S.noteEdit;if(!ed)return;const body=ed.text.trim(),m=S.memories.find(x=>x.id===ed.mid);if(!m){S.noteEdit=null;return drawMemories()}
+  const old=S.notes.find(x=>x.memory_id===m.id&&x.user_id===S.user.id);
+  if(!body&&!old){S.noteEdit=null;return drawMemories()}
+  const btn=$("nsave");if(btn){btn.disabled=true;btn.textContent="Saving…"}
+  const r=body?await act(sb.from("memory_notes").upsert({memory_id:m.id,home_id:S.home.id,body,updated_at:new Date().toISOString()},{onConflict:"memory_id,user_id"}),old?"Note saved":"Note added 💬")
+             :await act(sb.from("memory_notes").delete().eq("memory_id",m.id).eq("user_id",S.user.id),"Note removed");
+  if(!r){if(btn){btn.disabled=false;btn.textContent="Save note"}return} // keep the draft so nothing is lost
+  S.noteEdit=null;buzz();
+  S.notes=S.notes.filter(x=>x!==old);if(body)S.notes.push({...(old||{id:"tmp-"+uuid(),user_id:S.user.id,memory_id:m.id,home_id:S.home.id}),body});
+  drawMemories();refresh("memory_notes");
 }
 // full-screen photos: swipe sideways for the next one, swipe down or tap × to close
 function viewer(m,start=0){
   if(!m)return;const ps=pathsOf(m).filter(p=>S.urls[p]);if(!ps.length)return;
   const n=ps.length;start=Math.min(start,n-1);
-  sheet(`<h2 class="vh">${esc(m.caption||"Memory")}<small>${esc(fmtLong(m.happened_on))}</small></h2>
+  sheet(`<h2 class="vh"><span>${esc(m.caption||"Memory")}</span><small>${esc(fmtLong(m.happened_on))}</small></h2>
     <div class="vtrack" id="vt">${ps.map((p,i)=>`<div class="vslide"><img src="${esc(S.urls[p])}" alt="${esc((m.caption||"Memory photo")+(n>1?` (photo ${i+1} of ${n})`:""))}" draggable="false"></div>`).join("")}</div>
     ${n>1?`<div class="vbar"><button class="vbtn" id="vp" aria-label="Previous photo">‹</button><span id="vc" aria-live="polite"></span><button class="vbtn" id="vn" aria-label="Next photo">›</button></div>`:""}
     <button class="vbtn vx" id="vx" aria-label="Close">×</button>`,(bg,close)=>{
@@ -647,16 +703,17 @@ function viewer(m,start=0){
       if(dy>100&&dx<dy)close();else{vt.style.transform="";vt.style.opacity=""}});
   },"viewer");
 }
-function sheet(html,onOpen,kind="sheet"){
+function sheet(html,onOpen,kind="sheet",guard=null){
   const prev=document.activeElement;
   const bg=document.createElement("div");bg.className=kind+"-bg";bg.innerHTML=`<div class="${kind}" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1">${html}</div>`;
   bg.querySelector("h2")?.setAttribute("id","shT");
   document.body.appendChild(bg);document.body.style.overflow="hidden";
   let open=true;
-  const done=()=>{if(!open)return;open=false;removeEventListener("popstate",done);bg.remove();document.body.style.overflow="";if(prev?.isConnected)prev.focus({preventScroll:true})};
+  const onPop=()=>{if(open&&guard&&!guard()){history.pushState({sheet:1},"");return}done()};
+  const done=()=>{if(!open)return;open=false;removeEventListener("popstate",onPop);bg.remove();document.body.style.overflow="";if(prev?.isConnected)prev.focus({preventScroll:true})};
   // the phone's back button closes the sheet instead of leaving the app
-  history.pushState({sheet:1},"");addEventListener("popstate",done);
-  const close=()=>{if(open)history.back()};
+  history.pushState({sheet:1},"");addEventListener("popstate",onPop);
+  const close=(force)=>{if(!open)return;if(force===true)guard=null;history.back()};
   bg.addEventListener("click",e=>{if(e.target===bg)close()});
   bg.addEventListener("keydown",e=>{
     if(e.key==="Escape"){e.preventDefault();close()}
@@ -668,18 +725,23 @@ function sheet(html,onOpen,kind="sheet"){
 function memorySheet(m){
   let keep=[...pathsOf(m)];const adds=[];
   let touched=!!m; // a new memory takes its date from the photos until you change it yourself
+  let saving=false,warned=0;
+  // a stray tap outside or the back button must not throw away a half-made memory
+  const dirty=()=>saving||adds.length>0||keep.length!==pathsOf(m).length||(document.getElementById("mc")?.value.trim()||"")!==(m?.caption||"")||(document.getElementById("md")?.value||"")!==(m?.happened_on||today())&&touched;
+  const guard=()=>{if(!dirty())return true;if(saving){toast("Still saving, one moment…");return false}if(Date.now()-warned<4000)return true;warned=Date.now();toast("You have unsaved changes. Tap again to discard them.");return false};
   sheet(`<h2>${m?"Edit memory":"New memory"}</h2>
     <div class="pgrid" id="pg"></div><input type="file" id="pf" accept="image/*" multiple hidden>
     <label for="mc">What happened?</label><textarea id="mc" maxlength="300" placeholder="First ramen date 🍜">${esc(m?.caption||"")}</textarea>
     <label for="md">When</label><input type="date" id="md" value="${esc(m?.happened_on||today())}" max="${today()}" aria-describedby="mdh"><div class="small mute" id="mdh" style="margin-top:6px"></div>
     <div class="err" id="merr" role="alert"></div>
-    <div class="row" style="margin-top:16px"><button id="msave" class="grow">${m?"Save":"Add memory"}</button><button class="soft" id="mx">Cancel</button></div>
+    <div class="row" style="margin-top:16px"><button id="msave" class="grow">${m?"Save changes":"Add memory"}</button><button class="soft" id="mx">Cancel</button></div>
     ${m?`<p class="center" style="margin:14px 0 0"><button class="link" id="mdel">Delete this memory</button></p>`:""}`,(bg,close)=>{
     const q=s=>bg.querySelector(s);
     const grid=()=>{const total=keep.length+adds.length;
       const tile=(src,k,i)=>`<div class="pt"><img src="${esc(src)}" alt="Photo ${i+1}">${i===0&&total>1?`<span class="cover">Cover</span>`:""}<button type="button" class="ptx" data-rm="${k}" aria-label="Remove photo ${i+1}">×</button></div>`;
+      const left=MAXP-total;
       q("#pg").innerHTML=[...keep.map((p,i)=>tile(S.urls[p]||"",`k${i}`,i)),...adds.map((a,i)=>tile(a.u,`a${i}`,keep.length+i))].join("")
-        +(total<MAXP?`<button type="button" class="padd ${total?"":"big"}" id="padd">📷<span>${total?"Add more":"Add photos"}</span><small>${total?`${MAXP-total} more`:`Up to ${MAXP}, optional`}</small></button>`:"");
+        +(left?`<button type="button" class="padd ${total?"":"big"}" id="padd">📷<span>${total?"Add more":"Add photos"}</span><small>${total?`${left} spot${left>1?"s":""} left`:`Up to ${MAXP} · optional`}</small></button>`:"");
       q("#padd")&&(q("#padd").onclick=()=>q("#pf").click())};
     grid();
     q("#pg").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const k=b.dataset.rm,i=+k.slice(1);
@@ -693,11 +755,11 @@ function memorySheet(m){
         const ds=adds.map(a=>a.d).filter(Boolean).sort();
         if(ds.length){q("#md").value=ds[0];q("#mdh").textContent=`📷 From ${adds.length>1?"your photos":"your photo"}. Tap the date to change it.`}})};
     q("#md").oninput=()=>{touched=true;q("#mdh").textContent=""};
-    q("#mx").onclick=close;
+    q("#mx").onclick=()=>close(true);
     q("#msave").onclick=async()=>{
       const caption=q("#mc").value.trim(),happened_on=q("#md").value||today();
       if(!caption&&!keep.length&&!adds.length){q("#merr").textContent="Add a photo or a few words.";return}
-      const b=q("#msave");b.disabled=true;q("#merr").textContent="";const uploaded=[];
+      const b=q("#msave");b.disabled=true;q("#mx").disabled=true;saving=true;q("#merr").textContent="";const uploaded=[];
       try{
         for(let i=0;i<adds.length;i++){
           b.textContent=adds.length>1?`Uploading ${i+1} of ${adds.length}…`:"Uploading…";
@@ -711,12 +773,12 @@ function memorySheet(m){
         if(r.error)throw r.error;
         const gone=pathsOf(m).filter(p=>!keep.includes(p));if(gone.length)sb.storage.from("memories").remove(gone);
         adds.forEach(a=>URL.revokeObjectURL(a.u));
-        close();toast(m?"Memory saved":"Memory added 💕");refresh("memories");
-      }catch(e){if(uploaded.length)sb.storage.from("memories").remove(uploaded);q("#merr").textContent=friendly(e);b.disabled=false;b.textContent=m?"Save":"Add memory"}
+        saving=false;close(true);toast(m?"Changes saved":"Memory added 💕");refresh("memories");
+      }catch(e){saving=false;if(uploaded.length)sb.storage.from("memories").remove(uploaded);q("#merr").textContent=friendly(e);b.disabled=false;q("#mx").disabled=false;b.textContent=m?"Save changes":"Add memory"}
     };
-    q("#mdel")&&(q("#mdel").onclick=()=>{close();const ps=pathsOf(m);removeLater("Memory deleted","memories",[m.id],()=>sb.from("memories").delete().eq("id",m.id),()=>{if(ps.length)sb.storage.from("memories").remove(ps)})});
+    q("#mdel")&&(q("#mdel").onclick=()=>{close(true);const ps=pathsOf(m);removeLater("Memory deleted","memories",[m.id],()=>sb.from("memories").delete().eq("id",m.id),()=>{if(ps.length)sb.storage.from("memories").remove(ps)})});
     if(!m)setTimeout(()=>q("#mc").focus({preventScroll:true}),50);
-  });
+  },"sheet",guard);
 }
 // the day a photo was taken: from the camera's EXIF data, else the file's own date
 async function photoDate(f){

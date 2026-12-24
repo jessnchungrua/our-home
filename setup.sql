@@ -170,5 +170,35 @@ alter table public.memories add column if not exists photo_paths text[] not null
 alter table public.memories drop constraint if exists memories_photo_paths_max;
 alter table public.memories add constraint memories_photo_paths_max check (cardinality(photo_paths) <= 4);
 update public.memories set photo_paths = array[photo_path] where photo_path is not null and cardinality(photo_paths) = 0;
+-- 8) One note each per memory
+create table if not exists public.memory_notes (
+  id uuid primary key default gen_random_uuid(),
+  memory_id uuid not null references public.memories on delete cascade,
+  home_id uuid not null references public.homes on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  body text not null check (char_length(body) between 1 and 300),
+  updated_at timestamptz not null default now(),
+  unique (memory_id, user_id)
+);
+create index if not exists memory_notes_home on public.memory_notes (home_id);
+alter table public.memory_notes enable row level security;
+drop policy if exists "notes read" on public.memory_notes;
+create policy "notes read" on public.memory_notes for select to authenticated using (public.is_member(home_id));
+drop policy if exists "notes write own" on public.memory_notes;
+create policy "notes write own" on public.memory_notes for insert to authenticated
+  with check (user_id = (select auth.uid()) and public.is_member(home_id) and exists (select 1 from public.memories m where m.id = memory_id and m.home_id = memory_notes.home_id));
+drop policy if exists "notes change own" on public.memory_notes;
+create policy "notes change own" on public.memory_notes for update to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()) and public.is_member(home_id) and exists (select 1 from public.memories m where m.id = memory_id and m.home_id = memory_notes.home_id));
+drop policy if exists "notes remove own" on public.memory_notes;
+create policy "notes remove own" on public.memory_notes for delete to authenticated using (user_id = (select auth.uid()));
+revoke all on public.memory_notes from anon;
+grant select, insert, update, delete on public.memory_notes to authenticated;
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'memory_notes') then
+    alter publication supabase_realtime add table public.memory_notes;
+  end if;
+end $$;
 
 select 'All set! 🏡' as result;
