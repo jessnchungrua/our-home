@@ -77,4 +77,5 @@ A 10-minute uncoached check, each on your own phone. Don't help each other.
 - A done plan (dated today or earlier) shows "＋ Photos"; the "Done 🎉" toast offers "Add photos". Both open a new memory with the plan's title and day filled in, linked to the plan (`memories.plan_id`, setup.sql section 10).
 - On that day the plan and its memory show as one item ("From your plan"); the plan dot disappears from the grid; tapping opens the memory. Deleting the memory brings the plan back as a done plan. Deleting the plan keeps the memory.
 - Without section 10 run, the photo calendar still works and "＋ Photos" stays hidden; nothing breaks.
-- Tested: merge.js 6/6 (column stood in by the browser), cal 27, cal3 23, rep 16, func 43, axe 0.
+- Tested against the real database after section 10: merge 6/6 three runs in a row, cal 27, cal3 23, rep 16, func 43, axe 0.
+- Fixed: a refresh from the server that was already loading when you ticked a plan could undo the tick on screen for ~2 s. Refreshes now wait for your own saves and reload if you changed something meanwhile.

@@ -607,10 +607,12 @@ async function loadAll(homeId){
   await signPhotos();
 }
 async function refresh(t){
-  if(!S.home)return;
+  if(!S.home)return;if(writing){later.add(t);return}
   if(t==="homes"){const {data}=await sb.from("homes").select("*").eq("id",S.home.id).single();if(data)S.home=data}
   else if(t==="members"){const {data}=await sb.from("members").select("*").eq("home_id",S.home.id);if(data)S.members=data}
-  else{const {data,error}=await sb.from(t).select("*").eq("home_id",S.home.id);if(!error)S[KEY[t]]=(data||[]).filter(r=>!hidden.has(r.id));if(t==="memories")await signPhotos()}
+  else{const seq=wseq,{data,error}=await sb.from(t).select("*").eq("home_id",S.home.id);
+    if(seq!==wseq){if(writing)later.add(t);else refresh(t);return} // you changed something while this was loading: load again
+    if(!error)S[KEY[t]]=(data||[]).filter(r=>!hidden.has(r.id));if(t==="memories")await signPhotos()}
   saveCache();draw();
 }
 async function signPhotos(){
@@ -656,7 +658,11 @@ let lastY=scrollY;
 addEventListener("scroll",()=>{const f=document.querySelector(".fab"),y=scrollY,atEnd=innerHeight+y>=document.documentElement.scrollHeight-80;
   if(f){if(y>lastY+6&&y>120&&!atEnd)f.classList.add("away");else if(y<lastY-6||y<120||atEnd)f.classList.remove("away")}lastY=y},{passive:true});
 // write helper: shows a friendly toast on failure
-async function act(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toast(ok);return r?.data??true}catch(e){
+// while one of your own changes is still saving, a refresh from the server could briefly undo it on screen;
+// hold those refreshes until your changes have landed
+let writing=0,wseq=0;const later=new Set();
+async function act(p,ok){writing++;wseq++;try{return await act0(p,ok)}finally{if(--writing===0&&later.size){const ts=[...later];later.clear();ts.forEach(refresh)}}}
+async function act0(p,ok){try{const r=await p;if(r?.error)throw r.error;if(ok)toast(ok);return r?.data??true}catch(e){
   if(/JWT|jwt|PGRST30/.test(String(e?.message||e?.code||e))){const {error}=await sb.auth.refreshSession();
     if(error){await sb.auth.signOut({scope:"local"});toast("Your sign-in expired. Please sign in again.");return null}
     toast("That didn't save. Please try again.");return null}
